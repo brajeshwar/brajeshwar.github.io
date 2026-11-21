@@ -492,7 +492,8 @@ all — overriding three declarations under a `.page-own` prefix.
 attribute must stay EXACTLY that, with no extra classes, or the arrows silently stop shipping.
 
 Naming: "Own" is the honest superset — it survives the first laptop or bicycle, where "Wear"
-named only one of three groups (Wear / Carry / Keep). `/devices/` stayed a separate page and is
+named only one of its groups (then Wear / Carry / Keep; Carry and Keep merged into Use on
+2026-11-21). `/devices/` stayed a separate page and is
 cross-linked, because it is the same objects in a different TENSE: a lineage since 1999 with
 dead hardware in it, against an inventory of what is in the house today.
 
