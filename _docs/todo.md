@@ -632,6 +632,28 @@ sidenotes for the kids-smartwatch post. These are what it left open:
       opening with a link, closing dry.
 
 ## Design system & performance
+- [ ] **Move to Oinam UI, eventually** *(decided 2026-11-22, not yet started)*. The site will
+      take [Oinam UI](https://oinam.dev/ui/) as its design base and build on it. It is parked
+      for now, while Oinam UI is still at 0.x and changing quickly. What an assessment against
+      v0.4.1 found:
+      - **It fits.** Both are grayscale and frameworkless, and both work with scripts off. Only
+        the four `--font-*` tokens share a name. The site's own CSS is unlayered, so it outranks
+        all of Oinam's cascade layers, and the move can go one partial at a time.
+      - **The pipeline holds.** Dart Sass folds Oinam's files into `site.css` with
+        `meta.load-css` inside `@layer`. One hashed, year-cached stylesheet stays; Oinam's
+        `ui.css` and its `@import` chain never ship.
+      - **The lint gap is small.** Over 400 built pages, nearly every finding comes from the
+        header and footer: the logo SVG's `style` attributes and the inline no-flash theme
+        script.
+      - **Most of the site has no counterpart there.** Sidenotes, the timeline, the strips,
+        the archive year bar, the anchors, keyboard help, and search stay in this site's
+        files, or go upstream as design needs.
+      - **To settle before starting:** where the installed copy lives (an underscore folder, so
+        its Markdown does not publish as pages), and whether to keep the auto theme state, the
+        uppercase page titles, the raised text contrast, and the inline theme script.
+      - **The plan:** first fold in Oinam's tokens, base, text, and layout beneath the existing
+        partials. Then retire partials one at a time, each in its own commit, checked in light
+        and dark.
 - [x] **Icon system in `_includes/icons/`.** Footer social icons (Simple Icons CC0 brands +
       hand-authored `oinam`/`memos`) and the header icons (`search`, `rss`, `theme`) all live
       there now — one filled family, `currentColor`, shared `rss.svg`. See [`styles.md`](styles.md) §4.
