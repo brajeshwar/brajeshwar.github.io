@@ -65,6 +65,27 @@
   font-display: optional;
 }
 
+/* Alumni Sans, tall and condensed, for the headings, on trial from
+   2026-11-27. It loads the way Geist does, preloaded and optional, and a
+   page that misses the window draws its headings in Geist, as before.
+
+   Its letters are small for their size, so size-adjust draws them a
+   third larger, and a heading keeps its step on the type scale.
+
+   Upstream: Alumni Sans from github.com/googlefonts/alumni, SIL OFL
+   (LICENSE.txt beside the file). Cut from AlumniSans[wght].ttf with the
+   two commands above, wght=300:700 and Geist's unicode list, so a title
+   with an accent does not borrow a letter from another face. There is no
+   italic file; an em inside a heading is slanted by the browser. */
+@font-face {
+  font-family: 'Alumni Sans';
+  src: url('/assets/fonts/alumni-sans/AlumniSans.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: optional;
+  size-adjust: 135%;
+}
+
 /* The fallback. size-adjust matches Geist's average width in running
    English text (letter frequencies, measured against Arial's hmtx), and
    the overrides are Geist's ascent 1005 and descent 295 per 1000, divided
