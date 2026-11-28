@@ -237,6 +237,24 @@ Originally absorbed from the 2027 planning braindump.
       and perhaps leaving Jekyll for a platform Cloudflare builds end to end, are for another
       day. The weighing and the way to move are in [`hosting.md`](hosting.md).
 - [ ] **YouTube videos** — move to `brajeshwar.com`, or embed and ignore, or self-host (PeerTube for Oinam or similar).
+- [ ] **Everything the site borrows from someone else** *(raised 2026-11-28, not started)*. A
+      page that embeds another site's content breaks when that site changes its mind, and the
+      reader blames this one. Counted on 2026-11-28 in the built site:
+      - **YouTube, 90 iframes on 75 pages; Vimeo, 6.** Eight no longer play (removed, private,
+        or embedding turned off), all in 2011-2012 posts: carrier-ethernet,
+        liveshare-from-cooliris, patent-violation-angry-birds-creator-defamed,
+        review-of-the-blackberry-playbook (two), android-opens-arms-for-google-chrome,
+        misstravel-the-next-frontier-of-digital-pimpery, and
+        tussle-between-goi-and-social-networking-sites.
+      - **One script from another host**: the newsletter sign-up on `/newsletter/`.
+      - **`cdn.oinam.com` and `media.oinam.com`**: images on 16 pages and two audio files. Ours,
+        but off this repository (see "Migrate `cdn.oinam.com`" above).
+      - A report that every YouTube embed said "This video is private" did not reproduce: in a
+        clean Chrome, on the live site and locally, the third-party embeds tried all loaded. A
+        browser's own extensions, sign-in, or privacy settings can do this; check a private
+        window first.
+      Options to weigh: a still image linking out (a click-to-load facade), self-hosting what we
+      have rights to, and replacing the dead eight with a line saying what the video was.
 
 ## CSS architecture (decided 2026-07-19 — see [`styles.md`](styles.md) §5)
 
