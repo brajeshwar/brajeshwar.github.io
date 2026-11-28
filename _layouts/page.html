@@ -3,24 +3,14 @@ layout: default
 ---
 
 {%- comment -%}
-  Merged 2026-07-19: page.html + page-full.html are one layout now.
-
-  EVERY page now fills the standard site width. The `full:` branch is gone
-  (2026-07-27, Brajeshwar: "for all pages, content should extend the full width
-  of the body content area"), because there is nothing left for it to switch —
-  wrapping the article in .container-ideal is what used to hold prose pages at
-  665px inside a 1024px band, and that was the inconsistency.
-
-  Prose is still readable: page.css caps the TEXT elements at --measure rather
-  than caging the whole article. So a grid, a table or a gallery spans the band
-  while paragraphs keep their ~66 characters. `full: true` left in a page's
-  front matter is now simply inert.
+  Every page fills the standard site width. page.scss holds the text at
+  --measure, so a grid, a table, or a gallery spans the band while the
+  paragraphs keep a reading width.
 {%- endcomment -%}
 
 {%- comment -%}
-  `edited:` — an OPT-IN last-edited date for pages, which unlike posts carry no
-  date of their own. Renders only when the key is present, so no existing page
-  changes. Brajeshwar maintains the value by hand:
+  `edited:` is an optional last-edited date, since pages carry no date of
+  their own. It shows only when the key is set, by hand:
 
       ---
       layout: page
@@ -28,9 +18,9 @@ layout: default
       edited: 2026-07-27
       ---
 
-  A plain YAML date is safest (`2026-07-27`); a quoted string works too, but
-  then Liquid's `date:` filter has to parse it, and anything ambiguous will
-  format oddly. Output is "Edited: Jul 27, 2026".
+  A plain YAML date is safest. A quoted string has to be parsed by Liquid's
+  `date:` filter, and anything ambiguous formats oddly. It reads
+  "Edited: Jul 27, 2026".
 {%- endcomment -%}
 {%- capture page_edited -%}
 {%- if page.edited -%}
@@ -39,95 +29,51 @@ layout: default
 {%- endcapture -%}
 
 {%- comment -%}
-  A page with footnotes gets .container-ideal back on its <article>.
+  A page with footnotes gets .container-ideal on its <article>. Sidenotes hang
+  just past the right edge of the measure, so that column has to exist as a
+  box, or the notes quietly stay at the foot. The test reads the rendered
+  content, so it cannot drift from whether the page has footnotes.
 
-  Sidenotes are positioned just past the RIGHT EDGE of the measure column, so
-  they need that column to exist as a box. Making every page full-width
-  (2026-07-27) removed it and silently cost /books/ and /about/brajeshwar.com/
-  their margin notes — footnotes still rendered at the foot, which is the
-  designed fallback, so nothing looked broken. Caught by measuring: 2 refs, 0
-  sidenotes.
+  The cost: such a page is measure-wide throughout, so a grid or a gallery on
+  it will not span the band. `page_full: true` opts out, for a page that must
+  stay wide; it can give its notes a column itself by wrapping just the
+  footnoted part in `<div class="container-ideal">`, which sidenotes.js finds.
 
-  Detected from the rendered content rather than a front-matter flag, so it
-  cannot drift out of sync with whether the page really has footnotes.
-
-  [WARNING] `full: true` OPTS OUT, and /about/ is why (2026-08-08). That page is a
-  full-band timeline; adding ONE footnote example to it put `class="footnotes"`
-  in the content, this condition fired, and the entire timeline collapsed from
-  1024px to the 665px measure. Measured, not guessed — the entry's right edge
-  went from 1268 to 909.
-
-  The clamp exists so a sidenote has a column to hang off. A page can provide
-  that column itself instead: /about/ wraps just its notes block in a
-  `<div class="container-ideal">`, which is exactly what sidenotes.js looks
-  for, and keeps the timeline at full width. `full: true` says "I have handled
-  it" — it was a dead front-matter key from the page/page-full merge, and this
-  gives it a job again rather than inventing a second flag.
-
-  [WARNING] The test is inline in the `if`, NOT hoisted into an `assign`. Liquid's
-  `assign` takes a value or a filtered value — it does NOT evaluate operators
-  like `contains`, and it fails silently: `assign x = content contains '…'`
-  produced a truthy value on EVERY page, so all 22 got the class. Only `if`,
-  `unless` and `case` evaluate `contains`.
-
-  [WARNING] Trade-off: such a page is measure-width throughout, so a grid or gallery
-  on it will not span the band. Prose pages look identical either way (the text
-  is capped at the measure regardless), and both current users are pure prose.
-  A page that needs both wants a .container-ideal wrapper around just the
-  footnoted part instead — see the sidenote example in _pages/about.md.
+  [WARNING] Keep the test inline in the `if`, not in an `assign`; see the
+  sidenotes note in default.html.
 {%- endcomment -%}
 {%- comment -%}
-  `class="page"` mirrors `class="post"` on a post's article, and page.css hangs
-  its prose-measure rules off it. Added 2026-07-27 when the CSS moved to one
-  shared bundle: those rules used to be `main > article > p` and friends, which
-  was only ever safe while page.css loaded on this layout alone. A post is also
-  `main > article`, so unscoped they would have reached every post — see the
-  note at the top of that rule.
+  `class="page"` mirrors `class="post"`, and page.scss scopes its measure
+  rules to it. Every stylesheet reaches every page, and a post is also
+  `main > article`, so an unscoped rule would reach every post too.
 {%- endcomment -%}
 <main role="main" class="{{ page.style }}">
   <article class="page{% if page.page_full %}{% elsif content contains 'class="footnotes"' %} container-ideal{% endif %}">
 {%- comment -%}
-  THE TITLE, EMITTED HERE RATHER THAN PER PAGE (2026-08-08).
+  The title comes from the layout, not from each page.
 
-  Three decisions, in order:
+  It is written unless the page has rendered an h1 of its own, as /hire/,
+  /random/, and /styleguide/ do. By now `content` is HTML, so the test is
+  exact and needs no opt-out to keep in step.
 
-  1. WHETHER to emit. The default is "unless the page already rendered an h1",
-     which keeps /hire/, /random/ and /styleguide/ — pages that write their own
-     — from getting two. `content` is rendered HTML by the time a layout sees
-     it, so the test is exact and needs no per-page opt-out to keep in sync.
+  `force_title: true`, or any `title_style:`, asks for it anyway. /now/ writes
+  its years as `# YYYY`, for easy editing, and /legal/ has two `#` headings;
+  both still want a title, so both ship more than one h1. That is a choice,
+  and `## YYYY` would be the way to change it.
 
-  2. EXCEPT when the page asks explicitly. /now/ is eleven `# YYYY` sections
-     (2026-08-08: "I have used '# YYYY' for me to edit easily, we can still
-     have another on the top as the title") and /legal/ carries `# Privacy
-     Policy` and `# Terms of Use`. Both trip the content test and both still
-     want a title, so `force_title: true` or any `title_style:` overrides it.
-
-     [WARNING] That means those pages ship MORE THAN ONE h1, which is his call and
-     worth knowing: the fix that keeps the markup honest is `## YYYY` in
-     now/*.md, and he has said he prefers the single hash for editing.
-
-  3. ONE treatment. `title_style: vertical` once added a huge vertical title
-     down the left gutter; that went on 2026-11-15. The key still sits in a
-     few pages' front matter, where it now only asks for a title, as above.
+  `title_style: vertical` once drew a tall title down the left gutter. Where
+  the key remains, it only asks for a title.
 {%- endcomment -%}
 {%- assign wants_title = false -%}
 {%- unless content contains '<h1' -%}{%- assign wants_title = true -%}{%- endunless -%}
 {%- if page.title_style or page.force_title -%}{%- assign wants_title = true -%}{%- endif -%}
 {%- comment -%}
-  4. THE "Open in …" BAR RIDES THE TITLE LINE, which is why it is emitted here
-     and not from the page body (2026-08-09: "Make the whole content of the
-     'Open in' family to be at the same line as the title and flushed
-     right-aligned"). The h1 comes from this layout, so the only way the two can
-     be flex siblings on one row is for the bar to come from here too — a page
-     including it in its own body puts it in a different box, one line down,
-     and no amount of CSS reunites them without absolute positioning.
+  The "Open in" bar shares the title's line, so it is written here, as the
+  title's flex sibling. Included from a page's body it would land a line
+  below, and no CSS short of absolute positioning would bring it back.
+  `page_actions: true` turns it on, on any page or post.
 
-     Opt in with `page_actions: true` in front matter. It works on any page, and
-     on posts, without further change.
-
-     [WARNING] The wrapper only appears WITH the bar. Without it the h1 stays a bare
-     sibling exactly as before, so none of the ~1,470 pages that do not opt in
-     gain a div or a flex context.
+  The wrapper comes only with the bar, so a page without it keeps a bare h1.
 {%- endcomment -%}
 {%- if wants_title -%}
 {%- capture page_title_el -%}

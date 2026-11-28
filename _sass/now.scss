@@ -1,41 +1,19 @@
 /* ============================================================
-   Now — /now/ only.
+   Now: /now/ only.
    ------------------------------------------------------------
-   Almost nothing lives here any more.
-
-   /now/ wears the /about/ timeline's visuals (Brajeshwar,
-   2026-07-27: "copy the timeline visuals and design from /about/
-   — they are very similar with different contents"). The two
-   pages ARE the same shape: a year, then dated entries under it.
-
-   [WARNING] MERGED INTO timeline.css 2026-07-27. This file used to hold
-   a deliberate COPY of the spine, the marker, the period heading
-   and the § anchor — about 90 lines — and explained why: the two
-   were tier-2 page bundles, never loaded together, so sharing
-   "would mean promoting them into base.css and charging all
-   ~1,456 pages for something two pages use".
-
-   Externalising the CSS the same day killed that reason. Every
-   stylesheet is concatenated into one cached file now, so there
-   is no promotion and no charge; the copies were only copies.
-   They were still pixel-identical when merged — 11px dot, 2px
-   rule, -46.5px offset, 40px gutter, all measured — which is
-   luck rather than discipline. Keeping two hand-copied blocks in
-   step is the trap, and it had already sprung once: the third
-   copy of .headerlink, in post.css, was silently deleted and
-   nobody noticed until 453 posts were rendering a bare §.
-
-   The shared component lives in timeline.css and carries this
-   page's hooks in its grouped selectors:
+   /now/ wears the /about/ timeline. The two pages are the same
+   shape, a year and then dated entries under it, so they share
+   one component in timeline.scss, which carries this page's
+   hooks in its grouped selectors:
 
        ## 2024  →  .page-now h2      (the period heading)
        <ul>     →  .page-now ul      (carries the spine)
        <li>     →  .page-now ul li   (dot on the spine)
 
-   The § anchor styling lives in base.css.
+   The heading anchor is styled in base.scss.
 
-   What remains below is only what /now/ does DIFFERENTLY. If you
-   are looking for the timeline's look, it is not in this file.
+   What remains here is only what /now/ does differently. Do not
+   copy the timeline's rules in; two hand-kept copies drift.
    ============================================================ */
 
 /* Air between years. /about/ has one continuous spine per period; /now/ stacks

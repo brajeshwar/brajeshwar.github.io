@@ -1,68 +1,45 @@
 /* ============================================================
-   Bookplate — a typeset stand-in for a book with no cover picture.
+   Bookplate: a typeset stand-in for a book with no cover picture.
    ------------------------------------------------------------
-   Brajeshwar 2026-08-04: "I want to start adding more books but I don't want
-   to spend time editing the book cover pictures now. Can we do a clean, nice
-   book-esque design in CSS or SVG as the placeholder for books listing
-   without a picture?"
+   So a book can be added as a title, an author, and a url, and the
+   picture can arrive later with no other change. card-grid.html and
+   home-strip.html both emit a plate for an entry with no `img`.
 
-   This answers the question parked in todo.md since 2026-07-27 — "SVG covers
-   vs a plain text block". It is neither, quite: it is CSS, and the reason is
-   the homepage budget. An inline SVG repeats its whole markup in every card,
-   on a page held under 100 KB; this is ONE rule set, shared by every plate,
-   inside a stylesheet already fetched and cached for a year. The other half of
-   the reason is that SVG text does not wrap — "Genghis Khan and the Making of
-   the Modern World" would need a hand-placed line break per title, which is
-   exactly the per-item maintenance he is trying not to take on.
+   CSS rather than SVG. An inline SVG repeats its markup in every card,
+   on a home page held under 100 KB; this is one rule set in a
+   stylesheet already cached. And SVG text does not wrap, so every long
+   title would need a hand-placed line break.
 
-   WHERE IT COMES FROM
-   Both includes emit it: card-grid.html (used by /books/ and /album/) and
-   home-strip.html (the home page shelf). An entry with no `img` gets a plate
-   instead of an <img>; an entry with one is untouched. So adding a book to
-   _data/books.yaml is now a title, an author and a url — no image work — and
-   the picture can arrive later with no other change.
+   It draws a plain bound front board, seen flat: the spine down the
+   left with its hinge, the title in a serif, a short rule, and the
+   author in letterspaced caps. A shelf of these reads as a library's
+   unjacketed stock rather than a wall of missing images.
 
-   WHAT IT DRAWS
-   A plain bound front board, seen flat: the spine down the left with its hinge
-   line, the title set in a serif on the paper face, a short rule under it, and
-   the author beneath in letterspaced caps. Nothing is invented — that is the
-   plainest binding a book can have, which is the point. A shelf of these reads
-   as a library's unjacketed stock rather than as a wall of missing images.
+   The title is also in the caption, on purpose: one is the cover, one
+   is the label, as in any real book grid. The plate is aria-hidden, so
+   a screen reader hears it once.
 
-   [WARNING] THE TITLE IS ALSO IN THE CAPTION, AND THAT IS DELIBERATE.
-   card-grid.html prints a <figcaption> and the home strip prints
-   .strip__caption, so an img-less card says the title twice. Checked at the
-   sizes it actually renders at before shipping: the two read as different
-   objects — one is the cover, one is the label — which is what every real book
-   grid does. The plate is aria-hidden, so a screen reader hears it once.
-
-   [WARNING] AND THE INNER SELECTORS NEED TWO CLASSES. On /books/ the plate sits
-   inside a <figure>, and album.scss carries `.album figure span`, which is
-   (0,1,2) — one class and two elements. A lone `.bookplate__title` is (0,1,0)
-   and LOSES to it, silently: the title would render at --step--2 in
-   --text-color-low, i.e. as a second caption, and the CSS would read as
-   applied. `.bookplate .bookplate__title` is (0,2,0) and wins, because the
-   class count is compared before the element count. Same trap as
+   [WARNING] The inner selectors need two classes. On /books/ the plate
+   sits inside a <figure>, and album.scss carries `.album figure span`
+   at (0,1,2). A lone `.bookplate__title` at (0,1,0) loses to it
+   silently, and the title renders as a second caption.
+   `.bookplate .bookplate__title` at (0,2,0) wins. The same trap as
    `.item__cards.card-grid--masonry` in page.scss.
    ============================================================ */
 
 .bookplate {
-  /* THE PLATE IS ITS OWN CONTAINER, which is the whole trick to the type.
-     The type below is sized in `cqi` — 1% of the plate's own width — so one
-     rule set covers a 146px card on a phone, a 193px card in the /books/ grid
-     and a 192px thumbnail on the home shelf, and the cover looks typeset at
-     each of them rather than shrunk. A book cover scales as a whole; so does
-     this.
+  /* The plate is its own container, which is the whole trick to the type.
+     The type is sized in `cqi`, 1% of the plate's own width, so one rule set
+     covers a small card on a phone and a large one on the shelf, and the cover
+     looks typeset at each size rather than shrunk.
 
-     `inline-size` and not `size`: block-size containment would ignore the
+     `inline-size`, not `size`: block-size containment would ignore the
      aspect-ratio below and collapse the plate to nothing. */
   container-type: inline-size;
 
-  /* 3:4 — the shape card-grid.html reserves for a book and the shape
-     .strip--books gives the shelf. Declared here rather than inherited from
-     those rules because a plate is not an <img>: none of the img selectors in
-     page.scss, cards.scss, album.scss or home.scss reach it, so it carries its
-     own sizing and nothing had to be widened to accommodate it. */
+  /* 3:4, the shape card-grid.html reserves for a book and the shelf gives
+     it. Declared here because a plate is not an <img>, so none of the img
+     sizing rules elsewhere reach it. */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -71,106 +48,64 @@
   width: 100%;
   aspect-ratio: 3 / 4;
 
-  /* [WARNING] NO PADDING HERE, AND IT IS THE ONE RULE THIS COMPONENT CANNOT BREAK.
-     A query container cannot read its OWN container units — that would be
-     circular — so a `cqi` in the plate's own padding silently resolves against
-     the NEXT container up, which on /books/ is the 1024px page. Measured
-     before the fix: `padding: 10cqi 9cqi 10cqi …` computed to 102px and 164px
-     inside a 193px card, the plate blew out to 257px, its content box
-     collapsed to 1px — and because the content box is what a container query
-     measures, every plate then reported itself as 1px wide, so the title fell
-     to its clamp floor and the author's `max-width: 150px` query matched at
-     full size. All of it looked like the units were unsupported. They were not.
+  /* [WARNING] No padding here; it is the one rule this component cannot
+     break. A query container cannot read its own container units, so a `cqi`
+     in the plate's padding resolves against the next container up, the page.
+     The padding then blows the plate out, its content box collapses, and
+     because the content box is what a container query measures, every plate
+     reports itself as about 1px wide. It looks as though the units are
+     unsupported. They are not.
 
-     The inset lives on the two text spans instead; they are descendants and
-     resolve correctly. Keeping the plate padding-free pays twice: its content
-     box then equals its border box, so 1cqi is exactly 1% of the visible
-     plate and every number below reads as a percentage of the cover. */
+     The inset lives on the two text spans instead. A padding-free plate also
+     has its content box equal to its border box, so 1cqi is exactly 1% of the
+     visible cover. */
 
-  /* EVERY LINE ON THE PLATE READS THIS ONE VALUE — the outer board edge, the
-     spine's hinge, and the short rule under the title. That is what lets the
-     hover at the foot of this file darken the whole thing by setting a single
-     custom property, rather than restating three border-colors. Custom
-     properties inherit, so the ::before and the ::after pick it up for free. */
+  /* Every line on the plate reads this one value: the board edge, the
+     spine's hinge, and the rule under the title. So the hover at the foot of
+     this file darkens all three with one custom property. */
   --bookplate-rule: var(--rule-strong);
 
-  /* The board. --bg-color-lowest is the surface token — a step off the page
-     background in every palette and both modes, so the plate reads as an
-     object laid on the page rather than a hole cut in it. The hairline is what
-     keeps that edge honest when the two values are close, which in the default
-     light palette they are (gray-100 page, white surface).
-
-     [WARNING] THE STEP IS NOT ALWAYS UPWARD, and that is not a bug to fix. Measured
-     across all six palette/mode combinations: the board is lighter than the
-     page in five of them, and DARKER in Warm light, where Flexoki's page is
-     paper (255,252,240) and its surface is base-50 (242,240,229). A cream page
-     with a slightly deeper board is what an unjacketed cloth binding actually
-     looks like, so the odd one out is the one that reads best. Do not "fix" it
-     by hardcoding a lighter value; that would break the monotone contract and
-     the other five. */
+  /* The board. --bg-color-lowest is the surface token, a step off the page
+     in both modes, so the plate reads as an object laid on the page rather
+     than a hole cut in it. The hairline keeps that edge honest where the two
+     are close, as they are in light mode. */
   background-color: var(--bg-color-lowest);
   border: var(--border-size-hairline) solid var(--bookplate-rule);
 
-  /* [WARNING] MATCHES THE COVERS, and it has to be declared because the rule that
-     rounds them cannot reach a plate. base.scss carries
-     `main :where(img, video, iframe) { border-radius: var(--border-radius) }`,
-     so every real cover on the site is 7px rounded — a square-cornered plate
-     would be the one hard-edged card in a grid of soft ones, which reads as a
-     mistake at a glance. The home shelf rounds .strip__img on its own account
-     as well, to the same token. */
+  /* Rounded to match the covers. base.scss rounds `main :where(img, video,
+     iframe)`, which cannot reach a plate, and a square plate in a grid of
+     soft corners reads as a mistake. */
   border-radius: var(--border-radius);
 
-  /* [WARNING] TRANSITIONS THE BORDER, AND IT MUST BE DECLARED AT REST rather than in
-     the hover block at the foot of this file. A transition is read from the
-     element's state BEFORE the change: put it only under :hover and the colour
-     snaps on the way in and fades on the way out, which reads as a glitch.
-     120ms matches what the strip's background wash used to use, so the shelf
-     feels the same even though nothing about it is the same.
+  /* [WARNING] The transition is declared at rest, not in the hover block. A
+     transition is read from the state before the change, so one declared only
+     under :hover snaps on the way in and fades on the way out.
 
-     [WARNING] IF YOU MEASURE THIS AND GET `transition-duration: 0s`, NOTHING IS
-     WRONG. base.scss carries a global `prefers-reduced-motion: reduce` block
-     that zeroes transition-duration on everything with !important, and
-     Brajeshwar browses with reduced motion ON — so the reading he will get,
-     and the reading a devtools probe on his machine will get, is 0s and an
-     instant change. The 120ms is in the compiled stylesheet and is what
-     everyone else sees. Verified both: `transition:border-color 120ms
-     ease-out` in site.css, `0s` computed in a reduced-motion browser. */
+     If devtools shows `transition-duration: 0s`, nothing is wrong: base.scss
+     zeroes every transition under `prefers-reduced-motion: reduce`. */
   transition: border-color 120ms ease-out;
 
-  /* The backstop for a pathological title. Nothing in the data comes close —
-     the longest today is 46 characters and sets in three lines — but a title
-     long enough to outgrow the board should be clipped BY the board rather
-     than printed over the card below it. */
+  /* The backstop for a pathological title. Nothing in the data comes close,
+     but a title that outgrows the board should be clipped by it rather than
+     printed over the card below. */
   overflow: hidden;
 }
 
 /* ---- The spine ------------------------------------------------------------
-   A front cover seen flat shows the spine on the LEFT, and the one detail that
-   makes it read as a spine rather than as a stripe is the hinge: the shallow
-   crease where the board folds away from the binding. That is the gradient —
-   deepest at the bound edge, easing off across the band — and the hairline at
-   its end is the crease itself.
+   A front cover seen flat shows the spine on the left, and what makes it read
+   as a spine rather than a stripe is the hinge, the crease where the board
+   folds away from the binding. The gradient is deepest at the bound edge,
+   and the hairline at its end is the crease.
 
-   Built from a color-mix rather than a fixed value so it holds in every
-   palette and both modes: --text-color is the far end of the ramp everywhere,
-   so a small percentage of it is always a step away from the board.
+   A mix of --text-color, the far end of the ramp, so it is always a step off
+   the board. In dark mode that step goes the other way: the band paints
+   lighter and reads as light catching the binding of a dark book. Keep it;
+   a mode-specific value would put a raw color outside themes.scss.
 
-   [WARNING] AND IN DARK MODE THAT STEP GOES THE OTHER WAY — CHECKED, AND KEPT.
-   --text-color is near-white there, so the band paints LIGHTER than the board
-   and the crease reads as a highlight rather than a shadow. Looked at in the
-   browser rather than reasoned about: it reads as light catching the binding
-   edge of a dark book, which is a real thing a book does, and the hinge stays
-   the same distance from the board as it is in light mode because both ends
-   are mixes of the same two tokens. Do not "correct" it with a mode-specific
-   value — that would put a raw color outside themes.scss for no gain.
-
-   [WARNING] `width` IS A PERCENTAGE, not the cqi the text spans use, and for the same
-   reason the plate carries no padding: a pseudo-element belongs to the
-   container rather than sitting inside it, so `7cqi` here would resolve
-   against the page. A percentage on an absolutely-positioned box resolves
-   against its containing block — the plate — which is what is wanted. It is
-   the same 7% either way, because a padding-free plate has one width and not
-   two. */
+   [WARNING] `width` is a percentage, not cqi, for the same reason the plate
+   has no padding: a pseudo-element belongs to the container rather than
+   sitting inside it, so `7cqi` would resolve against the page. A percentage
+   resolves against the plate, and on a padding-free plate it is the same 7%. */
 .bookplate::before {
   content: '';
   position: absolute;
@@ -188,25 +123,17 @@
 }
 
 /* ---- The type -------------------------------------------------------------
-   var(--font-serif) is the SYSTEM serif stack, and it is deliberate on both
-   counts.
+   The system serif. Serif, because the plate stands in for a printed cover;
+   the caption stays in the page's own font, which helps the two read as
+   different things. System, because it costs nothing on the home page.
 
-   Serif, because the plate stands in for a printed object and printed book
-   covers are set in one. The caption below it stays in the page's own font,
-   which is part of what keeps the two from reading as the same line twice.
+   [WARNING] Never chain a webfont in front of --font-serif here. During
+   font-display's swap interim the browser renders, and downloads, the next
+   matching family.
 
-   System, because it costs nothing. [data-font] swaps --font-body, never
-   --font-serif, so a reader on the Serif option gets Source Serif 4 for the
-   page while the plate stays on Georgia — a distinction invisible at this size,
-   and it saves the home page from pulling a webfont it would otherwise not
-   need. Never chain a webfont in front of it: during font-display's swap
-   interim the browser renders, and downloads, the next matching family
-   (themes.scss).
-
-   The inset is padding-inline on the spans themselves — see the plate above
-   for why it cannot live on the plate. Asymmetric on purpose: the spine eats
-   the left edge, so the text clears it and the type block still looks centred
-   on the visible board. */
+   The inset is padding on the spans, since it cannot live on the plate.
+   Asymmetric on purpose: the spine takes the left edge, so the text clears it
+   and still looks centered on the visible board. */
 .bookplate .bookplate__title,
 .bookplate .bookplate__author {
   display: block;
@@ -218,19 +145,17 @@
 }
 
 .bookplate .bookplate__title {
-  /* clamp() around the cqi, because a container unit has neither floor nor
-     ceiling of its own: at the 128px --card-min that album.scss drops to below
-     480px, a bare 9.5cqi sets 12px, and on a wide shelf it would keep growing
-     past the caption it sits above. */
+  /* clamp() around the cqi, because a container unit has no floor or ceiling
+     of its own: on the smallest phone cards a bare 9.5cqi sets 12px, and on a
+     wide shelf it would keep growing past the caption below it. */
   font-size: clamp(0.75rem, 9.5cqi, 1.375rem);
   line-height: var(--scale-small);
   font-weight: var(--font-weight);
   color: var(--text-color);
 
-  /* `balance` and not the `pretty` used elsewhere on the site: a cover title is
-     a short ragged block where even line lengths are the whole point, which is
-     what balance is for. Pretty only protects the last line — right for a
-     paragraph, wrong for three words. */
+  /* `balance`, not the `pretty` used elsewhere. A cover title is a short
+     block where even line lengths are the point; pretty only protects the
+     last line. */
   text-wrap: balance;
 }
 
@@ -255,16 +180,14 @@
   color: var(--text-color-lower);
 }
 
-/* [WARNING] A CONTAINER QUERY ON THE PLATE'S OWN WIDTH, not a media query.
-   The plate's size does not follow the viewport: /books/ gives it 193px in a
-   1024px band and about 146px on a 320px phone, while the home shelf gives it
-   192px at every width down to 480px and 120px below that. A breakpoint would
-   therefore be right for one of those and wrong for the others.
+/* A container query on the plate's own width, not a media query. The plate's
+   size does not follow the viewport: the /books/ grid and the home shelf size
+   it differently at the same width, so a breakpoint would suit one and not the
+   other.
 
-   Below 150px the author line is 8px of letterspaced caps under a 14px title —
-   texture, not information — and it is printed in full in the caption directly
-   beneath either way. The title and its rule carry the plate alone at that
-   size. */
+   Below 150px the author line is a few pixels of letterspaced caps, texture
+   rather than information, and it is printed in full in the caption below.
+   The title and its rule carry the plate alone at that size. */
 @container (max-width: 150px) {
   .bookplate .bookplate__author {
     display: none;
@@ -276,38 +199,20 @@
 }
 
 /* ---- Hover -----------------------------------------------------------------
-   Brajeshwar 2026-08-04: "With this new style, the hover on the homepage looks
-   really ugly. Remove the background and on hover, darken the borders of the
-   books design."
+   No background wash; the plate's own lines darken. Setting --bookplate-rule
+   moves all three at once, so they cannot drift apart.
 
-   So the plate's own lines are the affordance now. Setting --bookplate-rule is
-   the whole change: the board edge, the spine's hinge and the rule under the
-   title all read that property, so one declaration moves three lines at once
-   and they cannot drift apart.
-
-   [WARNING] THE HOVER LIVES HERE, NOT IN home.scss, AND THAT IS DELIBERATE. A plate
-   is hovered on /books/ too, where the card is an <a> inside the grid. Keying
-   this to .strip__link would have given the same component two different hover
-   states on two pages for no reason a reader could see.
+   The hover lives here, not in home.scss, because a plate is hovered on
+   /books/ too, and one component should have one hover.
 
    `:is(a, .strip__link)` rather than a bare `a`, because a book with no `url`
-   renders its strip item as a <span class="strip__link"> — an empty href is a
-   link to the current page, so both includes guard on the field. The span is
-   not navigable, but it is still hovered, and a card that highlights on hover
-   and then does nothing on click is worse than one that never highlights. This
-   is what keeps the two in step: only the <a> form ever gets here in practice
-   today, because every book carries a url.
+   renders its strip item as a <span class="strip__link">; an empty href would
+   link to the current page. That keeps the two forms in step.
 
-   The mix is on --text-color, the far end of the ramp in every palette and
-   both modes, so "darker" is guaranteed to mean darker — the same reasoning as
-   the link-hover rule in base.scss. 60% lands the light-mode edge at about
-   rgb(108) against rgb(176) at rest: clearly a state change, still a hairline
-   and not a stroke.
-
-   [WARNING] The transition is declared on the PLATE, not here, and it has to be — a
-   transition only runs if the property is already transitionable on the
-   element BEFORE the state changes. Declaring it inside the hover block gives
-   you an instant snap on the way in and a fade only on the way out. */
+   The mix is on --text-color, the far end of the ramp in both modes, so the
+   edge always gains contrast, as with the link hover in base.scss. 60% is a
+   clear change of state and still a hairline, not a stroke. The transition
+   is on the plate, above. */
 :is(a, .strip__link):hover .bookplate,
 :is(a, .strip__link):focus-visible .bookplate {
   --bookplate-rule: color-mix(in oklch, var(--text-color) 60%, transparent);

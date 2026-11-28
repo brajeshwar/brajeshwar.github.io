@@ -1,98 +1,43 @@
 @use 'breakpoints' as bp; // emits nothing; see _sass/breakpoints.scss
 
 /* ============================================================
-   Timeline — the shared component, and the /about/ storyline.
+   Timeline: the shared component.
    ------------------------------------------------------------
-   TWO PAGES WEAR THIS: /about/ (the life/work storyline) and
-   /now/ (the year-by-year log). Authoring convention for the
-   former is documented in _docs/timeline.md.
+   Three pages wear it: /about/ and /cv/, as a heading flow from
+   Markdown, and /now/, as the bullet lists kramdown already
+   emits. The authoring convention is in _docs/timeline.md.
 
-   [WARNING] MERGED 2026-07-27. now.css used to hold a deliberate COPY of
-   the spine, the marker and the period heading, and said why:
-   both were tier-2 page bundles, never loaded together, so
-   sharing "would mean promoting them into base.css and charging
-   all ~1,456 pages for something two pages use".
-
-   That reason died the same day the CSS went external. Every
-   stylesheet is now concatenated into one cached file, so nothing
-   is "promoted" and nothing is "charged" — the two copies were
-   simply two copies. They were still pixel-identical when merged
-   (11px dot, 2px rule, -46.5px offset, 40px gutter, all measured),
-   which is luck: keeping two hand-copied blocks in step is the
-   trap, not the cost. Now there is one.
-
-   /now/ drives it from the markup kramdown already emits, NOT by
-   rewriting content into timeline markup. now.md include_relative's
-   eleven year fragments, each `# YYYY` plus a bullet list:
+   /now/ is driven from its existing markup, not rewritten into
+   timeline markup. now.md includes a fragment per year, each a
+   `## YYYY` and a bullet list:
 
        ## 2024  →  .page-now h2      (the period heading)
        <ul>     →  .page-now ul      (carries the spine)
        <li>     →  .page-now ul li   (dot on the spine)
 
    So the grouped selectors below carry both vocabularies. Add a
-   third user by adding its hooks to these groups.
-
-   [WARNING] THE LIFE/WORK FILTER WAS DELETED 2026-08-09, at his word:
-   "The Life/Work goes away including the code that powers it."
-   About 160 lines went from this file — a .pill-based fieldset,
-   the :has() + :checked rules that did the filtering, the
-   :target fallback that made #work and #life work with
-   JavaScript off, and the .timeline-js handover class. So did
-   assets/scripts/timeline.js and every data-track attribute.
-
-   Do not reconstruct it from this note. It is recorded because
-   the :has() + :target pattern was a genuinely good no-JS
-   filter and may be worth reaching for elsewhere — not because
-   this page is coming back to it.
-
-   [WARNING] THE LIST-SHAPE VOCABULARY WENT ON 2026-08-10, 130 lines of it.
-   Converting /about/ and /cv/ to Markdown sources the day before
-   left every `<li class="timeline-entry">` selector matching
-   nothing; verified against the built HTML, not the source, before
-   removing. Gone: .timeline-entries, .timeline-entry (and its ::before,
-   :last-child and `p` rules), .timeline-title, .timeline-meta,
-   .timeline-period, .timeline-intro, .timeline-title-a11y, and the
-   whole scroll-driven .timeline-progress experiment with its
-   @supports and prefers-reduced-motion blocks.
-
-   [WARNING] .timeline-when WENT WITH THEM, and _docs/todo.md was wrong to
-   list it as live with "9 period labels" — the built site has zero.
-   It died with the period headings on 2026-08-09.
-
-   [WARNING] THE SHARED RULES WERE THE TRAP, and are why an earlier attempt
-   was reverted. Seven of them paired a dead selector with a live one
-   (`.timeline-entries, .page-now ul { … }`), so a regex sweep took
-   /now/'s spine out with them. Each was edited by hand and the built
-   `.page-now` declarations diffed after. If more ever goes from here,
-   do it the same way — the two vocabularies still share this file.
+   new user by adding its hooks to these groups, never by copying
+   the rules; two hand-kept copies drift.
    ============================================================ */
 
 .timeline,
 .page-now {
-  /* [WARNING] 0.75px SINCE 2026-08-09, down from 2px. Brajeshwar: "is it possible
-     that this can be about 0.75px (thin, sleek, and clean)?" — and it is his
-     own number, not a new one: --border-size-hairline was settled earlier by
-     rendering options for him after his first ask (0.1pt) measured out to
-     0.133px, which rounds to nothing on any display. 0.75px is one-and-a-half
-     device pixels on retina and a clean single pixel at dpr 1.
+  /* The spine is the site's one hairline value, so it follows that token
+     rather than forking it.
 
-     Reusing the token rather than typing 0.75px keeps the spine tied to the
-     site's one hairline value instead of quietly forking it.
-
-     [WARNING] THIS TOKEN IS LOAD-BEARING GEOMETRY, not just a width. It also sets the
-     list's padding (which absorbs it so entries do not shift) and half of the
-     dot's left offset (which centres the dot on the line). Change it and all
-     three move together — that is the design. Verify dot-centre and
-     spine-centre still share an x after any change. */
+     [WARNING] This token is geometry, not just a width. It also sets the
+     list's padding, which absorbs it so entries do not shift, and half of the
+     dot's left offset, which centers the dot on the line. Change it and all
+     three move together; check afterward that the dot and the spine still
+     share an x. */
   --timeline-rule: var(--border-size-hairline);
   --timeline-dot: 11px; /* marker diameter */
   --timeline-gutter: var(--space-l); /* space the spine lives in */
 
-  /* Gap between entries. The one value the two users genuinely
-     disagree on, so it is a token rather than a second rule: an
-     /about/ entry is a title + meta + prose and needs the air; a
-     /now/ entry is a single paragraph and looks adrift with it.
-     Deliberate, not drift — which is what it was before. */
+  /* Gap between entries, the one value the users genuinely disagree on, so
+     it is a token rather than a second rule: an /about/ entry is a title,
+     a sub-title, and prose and needs the air; a /now/ entry is one paragraph
+     and looks adrift with it. */
   --timeline-entry-gap: var(--space-m);
 }
 
@@ -100,135 +45,67 @@
   --timeline-entry-gap: var(--space-s);
 }
 
-/* [WARNING] THE PERIOD LABEL IS GONE (2026-08-09: "we should get rid of the '##' with
-   the years"). /about/ grouped its entries under year headings; it does not any
-   more, and every entry carries its own date on the line under its title.
+/* Entries carry their own dates; /about/ has no period headings. If grouping
+   ever comes back, use the heading level (`##` group, `###` entry), not a
+   label class, and let the entry selectors below take h3 as well. */
 
-   Removed with it: the `.page-about .timeline h2` label styling, the
-   `content: none` that suppressed that label's dot, and the
-   --timeline-spine-top offset that pushed the spine past it. The spine starts
-   at the first entry's dot again, which is the default.
+/* /now/'s year headings, the loudest thing on that page.
 
-   Do not reintroduce a label CLASS if grouping ever comes back — the heading
-   LEVEL is the mechanism (`##` group, `###` entry), and the entry selectors
-   below would need to take h3 as well.
-   ------------------------------------------------------------ */
+   Typography comes from base.scss: it is an <h2>, and takes the same size
+   and weight as every other h2. To change the size, change the heading level
+   or the shared scale, not this rule.
 
-/* /now/'s year headings, which are still headings and still the loudest thing
-   on that page — it has no events to promote, only years, so there was nothing
-   for the /about/ inversion to do here. Left exactly as the shared rule had it.
-
-   TYPOGRAPHY COMES FROM base.css. It is an <h2>, so it takes --step-2 at
-   --font-weight-light like every other h2 on the site. This block used to set
-   its own size, weight, color, letter-spacing and tabular figures, and that is
-   exactly how the timeline drifted out of step with pages and posts
-   (Brajeshwar, 2026-07-27: "we already have a common style for all titles …
-   all Hx styles should be the same"). To change the size, change the heading
-   LEVEL or the shared scale — not this rule.
-
-   What remains is structural, not typographic: the positioning context for the
-   § anchor, the spacing, the sticky-bar clearance, and the optical nudge. That
-   last is an alignment correction, not a style: larger digits carry more left
-   side bearing, so the painted glyph drifts right of the spine it should line
-   up with, and -0.06em pulls it back. Em-based, so it tracks whatever size the
-   shared scale hands it. */
+   What remains is structure: the anchor's positioning context, the spacing,
+   and an optical nudge. Larger digits carry more left side bearing, so the
+   painted glyph drifts right of the spine; -0.06em pulls it back, and being
+   em-based it tracks whatever size the scale hands it. */
 .page-now h2 {
-  position: relative; /* anchor for the § headerlink */
+  position: relative; /* anchor for the headerlink */
   margin: 0 0 var(--space-xs);
   margin-left: -0.06em;
 
-  /* Clear the sticky filter bar when jumped to via #id. */
+  /* A little air above a year jumped to via #id. */
   scroll-margin-top: var(--space-l);
 }
 
-/* [WARNING] THE `# 2024` -> `## 2024` CHANGE THIS NOTE USED TO ASK FOR HAPPENED on
-   2026-08-08. It said /now/'s years rendered one step larger than /about/'s
-   because they were h1 against h2, that this was the type scale behaving
-   correctly rather than a styling difference, and that matching would take a
-   content change. Brajeshwar made it: "Should we just let the years be
-   '## YYYY' and hence correct Markup hierarchy and better dealing with the
-   styles?"
-
-   Three things fell out. The page now has ONE h1 — its own title — instead of
-   twelve, so `force_title: true` came off now.md and the ordinary
-   content-guard in the layout handles it. The two timeline pages agree on
-   level, so this file stops needing a per-page exception. And the border reset
-   that lived here is gone with it: base.css underlines h1, not h2, so there is
-   nothing left to undo.
-
-   The ids survive: kramdown derives them from the heading TEXT, not its level,
-   so /now/#2024 still resolves. */
-
 /* ---- Heading anchors ---------------------------------------
-   MOVED TO base.css 2026-07-27. anchors.js still prepends a § link
-   — its selector is `.timeline h2[id], .timeline h3[id],
-   .page-now h2[id]`, so hovering an entry gives a copyable link
-   straight to it — but the styling is no longer here.
-
-   [WARNING] This said `.timeline-when[id]` until 2026-08-10 and had been
-   wrong for a while: anchors.js has never named that class, and
-   nothing on the built site carries it. Read the script, not this
-   comment, if the two ever disagree again.
-
-   There were THREE copies of .headerlink (post.css, timeline.css,
-   now.css), each justified by bundles that "are never loaded
-   together". They all load together now. Worse, the post.css copy
-   had already been deleted by accident, so every post with a
-   heading rendered a bare, permanently visible § — see the note
-   in base.css.
-
-   One class, applied by one script, to three page types: it is a
-   site-wide component and now lives in exactly one place.
+   anchors.js gives these headings their links; the styling is in base.scss.
+   Read the script for which selectors it names.
    ------------------------------------------------------------ */
 
 /* ============================================================
-   HEADING-FLOW TIMELINE — /cv/ and /about/, from a MARKDOWN source
+   Heading-flow timeline: /about/ and /cv/, from Markdown
    ------------------------------------------------------------
-   [WARNING] ADDED 2026-08-09, AND IT REVERSES THIS REPO'S "HTML, NOT MARKDOWN"
-   DECISION for these two pages. That decision rested on a real parser fact —
-   kramdown does not parse Markdown inside block-level HTML — and on the
-   belief that every entry therefore needed its own `markdown="1"` wrapper,
-   which is more markup than the HTML it would save.
-
-   The belief was wrong. ONE `markdown="1"` on the outer <div> makes the whole
-   body Markdown; the per-entry wrappers were only ever needed because the CSS
-   demanded `<li class="timeline-entry">`. Take that demand away and an entry
-   is just a heading followed by paragraphs, which is what Markdown is for.
-
-   His ask (2026-08-09): "will it not be better off as an original Markdown
-   file … 'film' will never need a view as Markdown, hence HTML but about, cv,
-   and now can definitely be just Markdown."
-
-   THE SHAPE, and it is all of it:
+   kramdown does not parse Markdown inside block-level HTML, but
+   one `markdown="1"` on the outer <div> makes the whole body
+   Markdown. An entry is then a heading followed by paragraphs:
 
        <div class="timeline" markdown="1">
        ## Valinor Earth                     <- entry title, dot hangs off it
-       2021 Jan — Present · Co-Founder      <- FIRST paragraph = the sub-title
+       2021 Jan — Present · Co-Founder      <- first paragraph = the sub-title
        Prose…                               <- every later paragraph
        </div>
 
-   [WARNING] THE ids COME FREE, and that is what made this safe. kramdown derives a
-   heading id from its TEXT, so `## Razorfish` is `id="razorfish"` — every one
-   of /cv/'s thirteen shared anchors resolves unchanged, with nothing written
-   by hand. Verified against all thirteen before converting.
+   The ids come free: kramdown derives a heading id from its text,
+   so `## Razorfish` is `id="razorfish"`, and nothing is written by
+   hand.
 
-   [WARNING] /now/ DOES NOT USE THIS. It keeps the `ul`/`li` shape below, because its
-   entries are bullets with no titles. This file carries two vocabularies on
-   purpose; the older one is not dead.
+   /now/ does not use this; its entries are bullets with no titles,
+   so it keeps the `ul`/`li` shape below. Both vocabularies are live.
    ============================================================ */
 
 .timeline {
   position: relative;
-  /* The rule's width is absorbed here so entries line up exactly as they did
-     under the old `.timeline-entries` padding — see the note on the spine. */
+  /* The rule's width is absorbed here, as on the /now/ list; see the note on
+     that spine. */
   padding-left: calc(var(--timeline-gutter) + var(--timeline-rule));
 }
 
-/* The spine. Starts at the first dot's centre, ends with the container.
+/* The spine. Starts at the first dot's center, ends with the container.
 
-   [WARNING] `top` IS THE FIRST DOT'S CENTRE, which only equals --timeline-dot-center
-   because the first heading's top margin is zeroed just below. Leave that rule
-   in place or the line detaches from the dot it is supposed to start at. */
+   [WARNING] `top` equals the first dot's center only because the first
+   heading's top margin is zeroed just below. Keep that rule, or the line
+   detaches from the dot it should start at. */
 .timeline::before {
   content: '';
   position: absolute;
@@ -239,64 +116,48 @@
   background: var(--border-color-high);
 }
 
-/* [WARNING] /about/ BREAKS OUT OF THE READING COLUMN, and that is what lets it have
-   sidenotes AND a full-width timeline at once.
+/* /about/ breaks out of the reading column, which is what lets it have
+   sidenotes and a full-width timeline at once. sidenotes.js needs the
+   footnote references and the `.footnotes` list inside a `.container-ideal`,
+   and kramdown puts `.footnotes` at the end of the document, so the article
+   stays the reading column and the timeline widens to the band. The column
+   is left-aligned, so the timeline simply extends right, with no negative
+   margin.
 
-   The page used to set `page_full: true`, which drops `.container-ideal` from
-   the article so the timeline gets the whole band. But sidenotes.js needs the
-   reference and the `.footnotes` list inside a `.container-ideal`, and kramdown
-   appends `.footnotes` at the very END of the document — so with the opt-out on,
-   ordinary `[^1]` footnotes could never become sidenotes, and the page carried a
-   hand-written HTML block instead.
+   [WARNING] `max-width: none` is required, or the parent's cap wins and the
+   width does nothing.
 
-   Inverted instead: the article IS the reading column again, and the TIMELINE
-   widens back to the band. `.container-ideal` is left-aligned, so a child simply
-   extending right needs no negative margin and overflows nothing — measured, the
-   timeline's right edge lands exactly on <main>'s. Prose and footnotes keep the
-   measure; the timeline gets 1024px; the sidenote works.
-
-   [WARNING] `max-width: none` is required. Without it the parent's cap wins and the
-   width declaration does nothing at all.
-
-   [WARNING] `100cqi`, NOT `var(--body-width-max)` (fixed 2026-11-05). The token is
-   the band's CAP, 1024px, but the band is `min(96%, 1024px)`, so below a
-   ~1067px window it shrinks and the token does not: at 1000px the timeline
-   ran 68px past the band and gave the page a sideways scroll. `main` is the
-   inline-size container, so 100cqi is the band itself at every width — the
-   same idiom as the wide images. "Measured, the right edge lands on main's"
-   above was true only at the widths it was measured at. */
+   [WARNING] `100cqi`, not `var(--body-width-max)`. The token is the band's
+   cap, but the band is `min(96%, 1024px)`, so in a narrower window the band
+   shrinks and the token does not, and the page scrolls sideways. `main` is
+   the inline-size container, so 100cqi is the band at every width, the same
+   idiom as the wide images. */
 .page-about .timeline {
   width: 100cqi;
   max-width: none;
 }
 
-/* An entry title. `position: relative` anchors its dot; the top margin is the
-   gap between entries, and is what --timeline-entry-gap used to do on the li. */
+/* An entry title. `position: relative` anchors its dot; the top margin is
+   the gap between entries. */
 .timeline h2 {
   position: relative;
-  /* [WARNING] NO font-size HERE. An entry takes base.scss's h2 like every other
-     heading on the site — "the styling should be the default '##' styling like
-     other titles of Headings-2". It briefly carried a pin, back when /about/'s
-     entries were h3s and its h2 was a period label. --timeline-dot-center is
-     derived from --step-2, which is exactly what a default h2 renders at, so
-     the dot arithmetic still holds with nothing set here.
+  /* No font-size here. An entry takes base.scss's h2 like every other
+     heading, and --timeline-dot-center is derived from --step-2, which is
+     what a default h2 renders at, so the dot arithmetic holds with nothing
+     set.
 
-     [WARNING] THIS COMMENT LOST ITS CLOSING MARKER ONCE, on 2026-08-09, and the build
-     stayed green: an unterminated block comment is still valid CSS, it just
-     runs on and ate `margin` and `max-width` below. The symptom was the
-     sub-title drifting away from its heading, because the h2 fell back to
-     base.scss's much larger heading margin. Nothing errored, nothing warned.
-     Check the BUILT rule, not the build's exit code. */
+     [WARNING] Keep this comment closed. An unterminated block comment is
+     still valid CSS: it runs on and swallows the margin and max-width below,
+     the build stays green, and the sub-title drifts away from its heading.
+     Check the built rule, not the build's exit code. */
   margin: var(--space-m) 0 var(--space-3xs);
   max-width: var(--measure);
 
-  /* [WARNING] CONTAINS THE FLOATED .timeline-figure, and this replaces the
-     `display: flow-root` the old <li> carried. With no per-entry element there
-     is nothing to establish a formatting context around the picture, so
-     containment moves to the NEXT entry instead: `clear: right` starts each
-     heading below any figure still hanging beside the one above it. Without
-     it the Mixercast picture spills into the following period, which is the
-     exact bug flow-root was added for on 2026-08-08. */
+  /* [WARNING] Contains the floated .timeline-figure. There is no per-entry
+     element to wrap the picture in a formatting context, so containment
+     moves to the next entry: `clear: right` starts each heading below any
+     figure still hanging beside the one above. Without it a tall picture
+     spills into the following entry. */
   clear: right;
 }
 
@@ -304,11 +165,9 @@
   margin-top: 0;
 }
 
-/* THE SUB-TITLE — the first paragraph after a heading, and no authoring syntax
-   for it. This was `<p class="timeline-meta">` in the HTML; as a Markdown page
-   there is nothing to hang a class on, and nothing needs to be: "the line
-   right under the title" is exactly what `h2 + p` means. Guardrail 5's spirit
-   — no new authoring syntax — applied to a component rather than to notes. */
+/* The sub-title: the first paragraph after a heading. No class and no
+   authoring syntax; "the line right under the title" is what `h2 + p`
+   means. */
 .timeline h2 + p {
   margin: 0 0 var(--space-2xs);
   font-size: var(--step--1);
@@ -322,8 +181,8 @@
   max-width: var(--measure);
 }
 
-/* The dot, hanging off the heading. Same arithmetic as the list version below
-   — it has to be, since both must centre on the same spine. */
+/* The dot, hanging off the heading. The same arithmetic as the list version
+   below, since both must center on the same spine. */
 .timeline h2::before {
   content: '';
   position: absolute;
@@ -336,59 +195,43 @@
   height: var(--timeline-dot);
   border-radius: 50%;
 
-  /* A solid disc — see the note on the list-shape dot below, which carries the
-     reasoning. Kept identical here: the two shapes must render the same marker
-     or the three pages stop looking like one component. */
+  /* Identical to the list-shape dot below, which carries the reasoning; the
+     two must render the same marker, or the three pages stop looking like
+     one component. */
   border: var(--border-size) var(--border-style) var(--rule-strong);
   background: var(--bg-color-lower);
 }
 
-/* --timeline-dot-center for the heading flow. Same definition the list shape
-   uses, restated because it must resolve against .timeline rather than a list. */
+/* --timeline-dot-center for the heading flow, restated because it must
+   resolve against .timeline rather than a list. */
 .timeline {
   --timeline-dot-center: calc(var(--step-2) * var(--scale-small) / 2);
 }
 
 /* ---- Where a dot sits, and therefore where the spine starts ------
-   [WARNING] ONE NUMBER DRIVES TWO THINGS: the dot's vertical position and the top of
-   the spine. (It drove a third — the top of the scroll-driven progress fill —
-   until that experiment was deleted on 2026-08-10.) Define it once, here, as
-   the MIDDLE OF THE FIRST LINE of whatever leads an entry, measured from the
-   entry's top.
+   One number drives both: the dot's vertical position and the top of the
+   spine. It is the middle of the first line of whatever leads an entry,
+   measured from the entry's top. It is a token, not a constant, because
+   /about/ and /cv/ lead with an h2 and /now/ with body text, and the two have
+   different first lines. Each sets its own; everything downstream reads it.
 
-   Brajeshwar, 2026-08-09: "Vertically position the dots in the middle of the
-   title that follows it (if there are as in the /about/)". His parenthesis is
-   the whole reason this is a variable and not a constant — /about/ and /cv/
-   lead with an h2, /now/ leads with body text, and the two have different
-   first lines. Each page sets its own; everything downstream reads the token.
-
-   It replaced a hardcoded `top: 0.55em` on the dot. That happened to be right
-   for /now/ (0.55 x 20px = 11px against a true 10.7px) and 2.25px high on
-   /about/, which is exactly the kind of drift a magic number produces.
-
-   [WARNING] Not `em`. A custom property inherits as an unresolved token, so `0.55em`
-   set here would resolve against the FONT SIZE OF WHATEVER USES IT — one value
-   on the <ol>, another on the <li>. The spine and the dots would disagree.
-   Absolute math on the scale tokens has no such trap. */
+   [WARNING] Not `em`. A custom property inherits as an unresolved token, so
+   an em here would resolve against the font size of whatever uses it, and
+   the spine and the dots would disagree. Absolute math on the scale tokens
+   has no such trap. */
 .page-now ul {
   --timeline-dot-center: calc(var(--step-0) * var(--scale) / 2);
 }
 
 /* The spine.
 
-   [WARNING] A ::before SINCE 2026-08-09, NOT `border-left` ("For the first dot in the
-   timeline vertical line, can the line start from the dot. So, no hanging tip
-   at the top."). A border spans the whole box and cannot start partway down;
-   16.5px of line hung above the first dot. A pseudo-element can be offset, so
-   it now begins exactly at the first dot's centre.
+   A ::before, not `border-left`, so the line can start at the first dot's
+   center; a border spans the whole box and would leave a tip hanging above
+   the first dot. It ends with the last entry, because it is on the list.
 
-   [WARNING] THE PADDING ABSORBS THE BORDER'S 2px. With `border-left` the entries sat
-   at border(2) + padding(gutter); with no border, padding alone has to make up
-   the same 42px or every entry shifts left and the dots lose the spine. That
-   is what the `+ var(--timeline-rule)` is for — do not "simplify" it away.
-
-   It still stops with the last entry, which was the original reason for
-   putting the line on the list rather than the container. */
+   [WARNING] The padding absorbs the rule's width, so entries sit exactly
+   where they would beside a border. That is what the
+   `+ var(--timeline-rule)` is for; do not simplify it away. */
 .page-now ul {
   position: relative;
   list-style: none;
@@ -404,26 +247,11 @@
   bottom: 0;
   width: var(--timeline-rule);
 
-  /* [WARNING] --border-color-high (18%), THE SAME TIER AS THE MENU SEPARATOR — not
-     --rule-strong (32%), which is what this was until 2026-08-09.
-
-     He offered two ways to make the dot read darker than the line: "push the
-     darkness of the dot a tad more or try doing the vertical line to the same
-     as the vertical bar that separates the menu." This is the second, and it
-     is the better one for reasons past the look:
-
-       1. LIKE FOR LIKE. The menu separator is a vertical hairline; so is this.
-          Both now sit on the tier that a vertical hairline actually needs —
-          see the note on that separator in chrome.scss.
-       2. IT RETIRES AN EXCEPTION. themes.scss reserves --rule-strong for the
-          header and footer, "and no more without a reason as good"; the spine
-          was a third user added the same morning. It is back to two.
-       3. It widens the gap to the dot's border (60%) without touching the
-          dot, which has been retuned five times and did not need a sixth.
-
-     [WARNING] The line got LIGHTER to make the dot read darker. If someone later
-     "fixes" the contrast by darkening this back toward --rule-strong, they
-     undo the change and the dot goes flat against it again. */
+  /* [WARNING] --border-color-high (18%), not --rule-strong (32%). A vertical
+     hairline needs that tier to show at all (see the separator note in
+     page-actions.scss), and keeping the line lighter is what makes the dot
+     read darker. Darken this toward --rule-strong and the dot goes flat
+     against it. */
   background: var(--border-color-high);
 }
 
@@ -432,16 +260,12 @@
   margin: 0 0 var(--timeline-entry-gap);
   padding: 0;
 
-  /* [WARNING] CONTAINS A FLOATED .timeline-figure. Without this the picture is taller
-     than its entry's text and spills into the NEXT period — measured on the
-     Mixercast entry: the figure ran to y=490 against an entry ending at 403,
-     so it appeared beside 2003-2004 instead.
+  /* [WARNING] Contains a floated .timeline-figure, which is otherwise taller
+     than its entry's text and spills into the next one.
 
-     `flow-root` and not `overflow: hidden`: the dot on the spine is an
-     absolutely positioned ::before sitting OUTSIDE this box to the left, and
-     `hidden` would clip it away. flow-root establishes the block formatting
-     context that contains the float and clips nothing. `position: relative`
-     above still does the containing-block job for the dot. */
+     `flow-root`, not `overflow: hidden`: the dot is an absolutely positioned
+     ::before outside this box to the left, and `hidden` would clip it.
+     flow-root contains the float and clips nothing. */
   display: flow-root;
 }
 
@@ -449,21 +273,9 @@
   margin-bottom: 0;
 }
 
-/* Marker on the spine. Sits ON the rule, centred over it both ways.
-
-   [WARNING] SOLID, IN --accent, SINCE 2026-08-09 ("Make the dots solid and a little
-   more accented color"). It was an open dot — page-coloured fill with a
-   10%-alpha border — which at 11px read as a gap in the line rather than a
-   point on it.
-
-   --accent and not --text-color-lower: it is the token literally named in the
-   ask, the progress fill below already uses it, and it is monochrome by
-   default (oklch(20.5% 0 0), chroma 0), so nothing turns colourful unless the
-   reader picks an accent in the appearance panel — at which point the dots
-   picking it up is the point. Border kept at the same colour so the disc stays
-   exactly --timeline-dot across, box-sizing being border-box.
-
-   `top` is derived, not typed — see --timeline-dot-center above. */
+/* The marker on the spine, centered over it both ways. One marker for all
+   three pages: an open dot whose opaque fill hides the line behind it.
+   `top` is derived; see --timeline-dot-center above. */
 .page-now ul li::before {
   content: '';
   position: absolute;
@@ -476,110 +288,57 @@
   height: var(--timeline-dot);
   border-radius: 50%;
 
-  /* [WARNING] SIX TREATMENTS ON 2026-08-09, and the sequence is kept so a seventh
-     starts from what is already ruled out — not as a war story, but because
-     four of the six were rejected for reasons that still apply:
-
-       solid --accent          read heavy against a hairline
-       75/25 mix toward page   still too dark
-       twice the spine (64%)   defensible arithmetic, "accent too high"
-       one rung up (46%)       looked LIGHTER than the line — see below
-       ring + filled centre    read as the line BREAKING at each entry
-       this                    an existing tier, opaque fill, no bespoke colour
-
-     [WARNING] THE 46% LESSON IS THE ONE THAT GENERALISES. It was numerically darker
-     than the 32% line and painted lighter, because a border at
-     --timeline-rule (0.75px) computes to 0.5px and antialiases to about half
-     coverage — halving its effective alpha. A background width does not.
-     **Never compare a border tier to a background tier by their numbers.**
-
-     [WARNING] It no longer tracks --accent. A dot defined against the line cannot
-     also follow a colour the reader picks; his instruction named the line.
-
-     [WARNING] EVERY VALUE HERE IS AN EXISTING TIER — there is no bespoke colour left
-     ("We should standardize on these values"):
+  /* Every value is an existing tier, with no bespoke color:
 
        border  --rule-strong        32%, the strongest tier
-       fill    --bg-color-lower     the page itself, OPAQUE
-       spine   --border-color-high  18%, the menu separator's tier
+       fill    --bg-color-lower     the page itself, opaque
+       spine   --border-color-high  18%
 
-     `--color-marker`/`--marker` used to sit between them at 60% and is DELETED
-     — a tier invented for one border, retuned five times, and finally not
-     needed once the spine moved down to 18% and opened the gap.
+     Ruled out before, for reasons that still apply: a solid --accent disc
+     (heavy against a hairline), mixes toward the page (still too dark), a
+     ring with a filled center (reads as the line breaking at each entry).
 
-     [WARNING] THE FILL MUST STAY OPAQUE. --rule-strong and friends are mixes with
-     TRANSPARENT, so filling with one lets the spine show straight through the
-     dot — the defect that took three rounds to name. If this ever becomes a
-     filled disc again, mix toward --color-bg, never toward transparent.
+     [WARNING] The fill must stay opaque. --rule-strong and its kin are mixes
+     with transparent, so a fill of one lets the spine show through the dot.
+     A filled disc, if ever wanted, mixes toward --color-bg, never toward
+     transparent.
 
-     [WARNING] The dot is darker than the line on purpose (32% against 18%), and the
-     line is the one that moved. Pushing the spine back up flattens the dot
-     against it again.
+     [WARNING] The border is --border-size (1px), not --timeline-rule, and
+     that is the point. A 0.75px border computes to 0.5px and antialiases to
+     about half coverage, so a ring numerically darker than the spine can
+     paint lighter. A 1px border keeps its alpha and out-reads the line. If
+     the dot ever reads too weak or too strong, reach for this width before
+     inventing a color tier: sub-pixel borders lie about their own alpha, and
+     a border tier and a background tier cannot be compared by their numbers.
 
-     [WARNING] THE BORDER IS --border-size (1px), NOT --timeline-rule (0.75px), AND
-     THAT IS THE POINT. At 0.75px a border computes to 0.5px and antialiases
-     to about half coverage, so the ring painted 0.32 alpha x 0.5px = 0.16 ink
-     per column against the spine's 0.18 x 0.75px = 0.135 — a 1.19x margin
-     where the colour tiers promised 1.8x. A full 1px border keeps its alpha:
-     0.32 ink, about 2.4x the spine.
-
-     [WARNING] SO THIS WAS ALWAYS A WIDTH PROBLEM, AND FIVE COLOUR RETUNES COULD NOT
-     FIX IT. If the dot ever reads too weak or too strong again, reach for this
-     width before inventing a sixth colour tier. Sub-pixel borders lie about
-     their own alpha; background widths do not.
-
-     The dot's edge no longer matches the spine's weight, which was the reason
-     it used --timeline-rule. That tie is deliberately traded away — the dot
-     needs to out-read the line it sits on, not match it.
-
-     box-sizing keeps the disc at --timeline-dot regardless of the border,
-     so widening it costs no diameter. */
+     box-sizing keeps the disc at --timeline-dot whatever the border. */
   border: var(--border-size) var(--border-style) var(--rule-strong);
   background: var(--bg-color-lower);
 }
 
-/* [WARNING] THERE USED TO BE TWO MARKERS — work filled, life open — as a second,
-   colorless signal telling the two tracks apart in the merged view. With the
-   filter gone there are no tracks to tell apart, so there is ONE marker.
-
-   That is not just a deletion: the open dot above is what /now/ has always
-   rendered, so unifying on it is what makes /about/, /cv/ and /now/ read as
-   the same timeline. Item 1 of his 2026-08-09 queue ("the same visual timeline
-   treatment") falls out of item 2's work rather than needing its own change. */
-
-/* The timeline SPANS the standard site width, but its prose does not: entry
-   text is still capped at the reading measure, the same rule articles follow.
-   Without this, a 1296px-wide entry gives ~190-character lines — the structure
-   wants the width, the sentences do not. */
+/* The timeline spans the site width, but its prose keeps the reading
+   measure, as articles do. The structure wants the width; the sentences do
+   not. */
 .page-now ul li {
   max-width: var(--measure);
 }
 
 /* ---- A picture in an entry, flush to the band's right edge -------
-   Brajeshwar, 2026-08-08: "I also want to add some imagery in some of the
-   timeline. Add an example using any of the images from our assets and flushed
-   it all the way to the right side of the body-width."
+   No breakout is needed, and that is the whole trick. The entry already runs
+   to the band's right edge, while `.timeline p` caps prose at --measure, so
+   every entry has an empty margin on the right. A plain `float: right` drops
+   the picture into it: no negative margins, no 100cqi, nothing to keep in
+   step with the band. The prose is already narrower than the space beside
+   the float, so it only reflows when the window is small.
 
-   [WARNING] NO BREAKOUT IS NEEDED, and that is the whole trick. Measured at a 1512
-   viewport: the entry already runs 286 -> 1268, which IS the band's right edge,
-   while `.timeline p` above caps prose at --measure and so stops at 951.
-   That leaves 317px of empty margin inside every entry. A plain `float: right`
-   drops the picture straight into it — no negative margins, no 100cqi, nothing
-   to keep in step with the band if it ever changes.
+   A `<figure>`, not a bare <img>, beyond the caption: sidenotes.js counts
+   `figure` among its obstacles, and this margin is where sidenotes live, so
+   a note that would land on the picture is pushed below it. See
+   _docs/sidenotes.md.
 
-   The prose does not reflow around it either: the paragraph's max-width is
-   already narrower than the space left beside a float this size, so the two
-   sit side by side and the float only pushes text when the window is small
-   enough to matter.
-
-   `<figure>` and not a bare <img>, for two reasons beyond the caption:
-   sidenotes.js reads `figure` in its obstacle list, so a note that would have
-   landed on top of a picture is pushed below it instead — and this margin is
-   exactly where sidenotes live. See _docs/sidenotes.md.
-
-   Below bp.$medium it stops floating and runs full width above the text: at
-   that size there is no margin to sit in, and a 40% float beside a 60% column
-   gives two things too narrow to read. */
+   Below bp.$medium it stops floating and runs full width above the text;
+   there is no margin to sit in, and a 40% float beside a 60% column gives
+   two things too narrow to read. */
 .timeline-figure {
   float: right;
   width: min(18rem, 38%);
@@ -606,14 +365,6 @@
     margin: 0 0 var(--space-s);
   }
 }
-
-/* Prev/next stepping between periods. Plain anchors — they work with JS off
-   and are keyboard-reachable by default. */
-/* .timeline-step is gone (2026-07-27). The per-period "earlier / back to the
-   start" links were hand-maintained — each one named a sibling id, so adding or
-   reordering a period silently pointed them at the wrong place — and they only
-   ever existed on this page. Replaced by the site-wide Back to Top control in
-   chrome.css, which needs no ids and no upkeep. */
 
 /* ---- Narrow -------------------------------------------------
    Tighter gutter so the prose keeps its measure on a phone. */

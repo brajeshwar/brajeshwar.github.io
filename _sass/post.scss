@@ -1,73 +1,43 @@
 @use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
 
 /* ============================================================
-   Post — article layout.
+   Post: the article layout.
    ------------------------------------------------------------
-   Concatenated into assets/styles/site.scss with everything else
-   and shipped to every page (2026-07-27; it used to be gated to
-   the post layout by styles-posts.html, which no longer exists).
-   Every selector here is anchored to `.post`, `.post-nav` or a
-   custom element, so nothing leaks — see the note on page.scss
-   for what happened to the one file that got that wrong.
+   Ships to every page, like every partial. Every selector is
+   anchored to `.post`, `.post-nav`, or a custom element, so nothing
+   leaks; page.scss has the note on what an unanchored rule costs.
    ============================================================ */
 
-/* ---- The cover image: the site's ONE full-bleed element ---------
-   The optional `image:` in a post's front matter. Brajeshwar, 2026-07-27:
-   *"I wanted it to be an optional addition of beauty. I used to style that so
-   that it sticks to the header border-bottom and spans with width of the
-   browser viewport or a max of 1600px. Can we bring that back?"*
+/* ---- The cover image: the site's one full-bleed element ---------
+   The optional `image:` in a post's front matter, a flourish rather than
+   content, so it is the deliberate exception to the right-only breakout rule
+   (styles.md §6). The article below still starts on the band's left edge.
 
-   So this is the deliberate exception to the right-only breakout rule that
-   governs everything else (styles.md §6). It is a flourish, not content —
-   the article below it still starts on the band's left edge like every other
-   page. It was briefly brought onto the band earlier the same day, as part of
-   bringing everything inside the site width; that was wrong for this one
-   element and is reverted.
+   `width: 100%` of <body>, not `100vw`: 100vw includes the scrollbar and
+   would overflow by its width. Capped at --body-width-full.
 
-   `width: 100%` of <body>, NOT `100vw`: 100vw includes the scrollbar and would
-   overflow horizontally by its width. Capped at --body-width-full (1600px),
-   the only place that token is used.
+   `margin-top` cancels the header's bottom margin so the image meets the
+   header's border-bottom, and then one more --border-size, so it covers the
+   rule rather than stopping under it.
 
-   `margin-top` cancels the header's own `margin: 0 auto var(--space-l)` so the
-   image meets the header's border-bottom with no seam — "sticks to the header
-   border-bottom" — AND THEN ONE MORE --border-size, so it rises over the rule
-   itself rather than stopping under it.
+   [WARNING] That second term is exactly the border it hides. The header rule
+   stops at the content band while the image bleeds the full width, so a rule
+   left showing reads as a line across the photo. Written as
+   `var(--border-size)`, not `1px`, so the two stay on the same device-pixel
+   row at any zoom, and so it keeps covering if the rule ever thickens. The
+   background is `fixed`, so the box growing 1px upward does not shift the
+   picture.
 
-   [WARNING] THAT SECOND TERM IS NOT A NUDGE, it is exactly the border it hides
-   (2026-08-01). Brajeshwar: *"Since the border-bottom of the header is darker,
-   when there are cover pictures for articles, I can sometimes see the line on
-   top of the picture. Can we move up the picture -1px to cover that up."*
-   Measured before changing anything: the border band occupied CSS y 80→81 and
-   the image began at exactly 81, so the whole 1px rule sat on the picture with
-   zero overlap. It reads as a line ACROSS the photo rather than under the
-   header because the header rule stops at the content band (244→1268 here)
-   while the image bleeds the full width (0→1512) — a rule that runs only part
-   way across a photo has no way of looking deliberate.
+   [WARNING] Do not overshoot to be safe. More than one border width pulls
+   the photo into the header's own padding.
 
-   Written as `var(--border-size)` and not `1px` on purpose: the two now have
-   to agree, and a literal would silently stop covering if the rule ever got
-   thicker. Because both edges derive from the same header bottom and the same
-   token, they stay on the same device-pixel row at any zoom — which is what
-   fixes the "sometimes".
+   [WARNING] Keep the first term in step with the header's margin-bottom in
+   chrome.scss. `.archive-strip` cancels the same margin and deliberately
+   does not take the second term: it is a tray of links, and the rule above
+   it is doing its job. Do not make one match the other.
 
-   It costs nothing of the picture: the background is `fixed`, so it is
-   positioned against the viewport and does not shift when the box moves. The
-   box grows 1px upward and paints there; the image content does not budge.
-   Verified by forcing the border red — fully covered, no sliver.
-
-   [WARNING] Do NOT overshoot to be safe. Anything more than one border width pulls
-   the photo up into the header's own padding, where it paints over the header
-   background instead of the rule.
-
-   [WARNING] Keep the FIRST term in step with the header's margin-bottom in
-   chrome.css. `.archive-strip` cancels the same margin and is deliberately NOT
-   getting the second term: it is a tray of year links, not a picture, so the
-   rule above it is the separator doing its job. The two are no longer the same
-   trick — do not "fix" one to match the other.
-
-   No `border-radius` HERE: it runs to the window edge, and a curve against the
-   edge of the viewport reads as a rendering fault. Past 1600px it stops running
-   to the edge and does get one — see the media query below the caption rule. */
+   No `border-radius` here: a curve against the edge of the viewport reads as
+   a rendering fault. Past 1600px it gets one; see below the caption rule. */
 photo-cover {
   display: block;
 
@@ -89,16 +59,10 @@ photo-cover:has(+ photo-cover__desc) {
   margin-bottom: var(--space-3xs);
 }
 
-/* The cover's caption stays on the BODY WIDTH even though the image above it
-   does not (Brajeshwar: "For such image with a caption, make the caption span
-   only the width of the posts width").
-
-   That is the right split: the image is a bleed and the caption is text, so
-   the caption lines up with the prose it belongs to rather than with the
-   flourish it describes. It was the one place on the site where a caption did
-   NOT match its own figure until 2026-08-02, when `.gallery figcaption` in
-   base.scss joined it for the same reason — both exceptions are bleeds. See
-   the `figcaption` rule in base.css for the general case. */
+/* The cover's caption stays on the body width though the image does not. The
+   image is a bleed and the caption is text, so it lines up with the prose it
+   belongs to. `.gallery figcaption` in base.scss does the same for the same
+   reason; the `figcaption` rule there is the general case. */
 photo-cover__desc {
   display: block;
   width: var(--body-width);
@@ -112,55 +76,27 @@ photo-cover__desc {
 }
 
 /* ---- ...except past 1600px, where it stops being full-bleed -----
-   Brajeshwar, 2026-08-06: *"For the cover-picture in posts, for oversized
-   viewports, say above 1600px, can we added the default image border-radius
-   to it. It makes sense when it is 1600px and below as it covers the whole
-   width of the browser but bigger than that, it would be nice to have smooth
-   rounded corners."*
+   The same argument carried one step further: a curve reads as a fault only
+   while the box touches the window. Past --body-width-full there is page
+   either side, so it is a picture with edges and takes the same
+   --border-radius as `main :where(img, video, iframe)` in base.scss.
 
-   This does not contradict the "no border-radius" note above; it is the same
-   argument carried one step further. A curve reads as a fault only while the
-   box is against the window. At --body-width-full the box stops growing, so
-   from the next pixel on there is page either side of it — it is a picture
-   with edges, not a bleed, and it should look like every other picture.
+   `+ 1`, not bp.$extralarge itself: at exactly 1600 the box still touches
+   both edges. Sass folds it to 1601px, and the arithmetic keeps the number
+   tied to the breakpoint.
 
-   Which is exactly what it now does: the same `--border-radius` as
-   `main :where(img, video, iframe)` in base.css, whose own comment names
-   photo-cover as the one deliberate exclusion. That exclusion is now
-   width-gated rather than absolute; the reason given there still stands
-   verbatim for the widths it was written about.
-
-   `+ 1`, not bp.$extralarge itself: at exactly 1600 the box IS 1600 and
-   touches both edges, which is the case being excluded. Sass folds it to a
-   plain `1601px` — the arithmetic is here so the number stays tied to the
-   breakpoint instead of being a second literal that can drift.
-
-   Two things it leaves alone, checked on 2026-08-06 rather than assumed:
+   Two things it leaves alone:
 
    1. The `fixed` background is still clipped by the curve. Attachment moves
-      the positioning AREA to the viewport; it does not move the painting
-      area, which is the border box and is rounded with it. Verified on the
-      real cover with `background-attachment: fixed` forced on — the corner
-      clipped cleanly.
+      the positioning area to the viewport, not the painting area, which is
+      the rounded border box.
 
-      [WARNING] Do not expect to see `fixed` when you inspect this. base.css zeroes
-      it under `prefers-reduced-motion: reduce` (`background-attachment:
-      initial !important`), so on a machine with Reduce Motion on the cover
-      computes to `scroll`. The radius clips either way; it is the box that
-      is rounded, not the paint.
+      Do not expect to see `fixed` when you inspect this with reduced motion
+      on: base.scss turns it off there. The radius clips either way.
 
-   2. The 1px of header rule that the negative margin-top hides stays hidden.
-      The header is --body-width-max (1024px) and this box is 1600, both
+   2. The header rule the negative margin hides stays hidden. Both boxes are
       centered, so the rule's ends sit (1600 - 1024) / 2 = 288px inside the
-      cover's corners at ANY width past the breakpoint — the curve is 7px and
-      nowhere near them. Rounding the top corners exposes page background in
-      the corners and nothing else.
-
-   Both of those were checked at 1512, the widest display available to the
-   agent that wrote this — by narrowing the cover and applying the same
-   radius, which is the geometry a wider window produces. **Brajeshwar
-   confirmed it on a real >1600px monitor on 2026-08-07**, which is the only
-   test that counts here and the reason this paragraph is not a caveat. */
+      cover's corners, far from a 7px curve. */
 @media (min-width: bp.$extralarge + 1) {
   photo-cover {
     border-radius: var(--border-radius);
@@ -168,16 +104,12 @@ photo-cover__desc {
 }
 
 .post {
-  /* Inline margins must mirror .container-ideal's `0 auto` (left 0, right
-     auto), because .post carries that class and post.css loads AFTER base.css
-     at equal specificity — whatever is written here wins. Getting this wrong is
-     invisible in the CSS and obvious on the page: an earlier `margin: X 0`
-     canceled the auto entirely, and `margin: X auto` re-centered the article
-     and collapsed the sidenote gutter. */
+  /* [WARNING] The inline margins must mirror .container-ideal's `0 auto`
+     (left 0, right auto). .post carries that class, and this file loads
+     after base.scss at equal specificity, so whatever is written here wins.
+     `margin: X 0` cancels the auto; `margin: X auto` re-centers the article
+     and collapses the sidenote gutter. */
   margin: var(--space-s) auto var(--space-s) 0;
-  /* font-size removed 2026-07-27: `main` sets --step-0 for all content now, so
-     this was a restatement — and being the ONLY such declaration is exactly why
-     posts read larger than pages for so long. */
 }
 
 .post h1,
@@ -191,47 +123,30 @@ photo-cover__desc {
   line-height: var(--scale-small);
 }
 
-/* The post title spans the CONTENT BAND, not the reading measure
-   (Brajeshwar, 2026-07-27: "Posts titles should extend the full length of
-   the body width").
+/* The post title spans the content band, not the reading measure, with the
+   same `100cqi` idiom as the wide images, so it ends on the line of the
+   header rule, the footer rule, and any wide image. The measure constrains
+   reading; a title is scanned once, so a longer line costs nothing and buys
+   fewer wrapped lines.
 
-   Same `100cqi` idiom as the wide images — `main` is the inline-size
-   container, so this is the band exactly, and the title now ends on the
-   same line as the header rule, the footer rule and any wide image in the
-   article. The measure is a constraint on READING, and a title is not read
-   the way a paragraph is: it is scanned once, so a longer line costs
-   nothing and the extra width buys fewer wrapped lines.
-
-   `margin-inline: 0` keeps the left edge where the prose starts. */
+   `margin: 0` keeps the left edge where the prose starts. */
 .post h1 {
   width: 100cqi;
   max-width: 100cqi;
   margin: 0;
 }
 
-/* [WARNING] A POST TITLE IS NOT UPPERCASED, and this is the only property of the
-   shared treatment it opts out of (2026-08-08: "For posts, Let's not uppercase
-   the titles, Let it be what is in the article's title").
+/* A post title is not uppercased; the only part of the shared title
+   treatment it opts out of. A page title is a label, one or two words, where
+   caps read as a marker. An article title is a sentence, and its own
+   capitalization carries meaning that caps erase.
 
-   The reason holds up: a page title is a LABEL — Books, Album, Archives — one
-   or two words naming a thing, and caps read as a marker there. An article
-   title is a sentence, often a long one, and uppercasing it takes the author's
-   own capitalisation away: "How to Read a Book" and "BODD - Digital
-   Doppelgänger for your AI" both carry meaning in their case that caps erase.
-
-   Everything else stays — the weight, the tracking, the size step — so posts
-   and pages still read as one family. post.css loads after base.css, so this
-   wins on source order at equal specificity, the same mechanism as the note
-   below. */
+   [WARNING] Opt out of this one property only. This file loads after
+   base.scss, so anything else set here (a font-weight, say) would beat the
+   shared `.page-title` and split posts from pages. */
 .post h1.page-title {
   text-transform: none;
 }
-
-/* [WARNING] `font-weight: var(--font-weight)` USED TO BE IN THE RULE ABOVE and had
-   to go. post.css loads after base.css, so it beat the shared `.page-title`
-   weight and post titles alone stayed at 400 while every page title went
-   thin — the exact split the one-class treatment exists to prevent. The
-   width breakout stays here because it IS post-specific; the type does not. */
 
 .post time {
   display: block;
@@ -242,18 +157,14 @@ photo-cover__desc {
   font-size: var(--step--2);
 }
 
-/* Fill the column — EXCEPT the breakout classes, which base.css sizes to
-   the band.
+/* Fill the column, except the breakout classes, which base.scss sizes to the
+   band.
 
-   The exclusion is load-bearing, not defensive. `.post img` and `img.full`
-   are both (0,1,1), and post.css loads after base.css, so a bare
-   `.post img { width: 100% }` silently won: img.full measured 665px, the
-   column width, instead of the band's 1024px — so an `img.full` did not
-   break out at all, while a `figure.full` did, because `.post img` does not
-   match a <figure>. Two authoring forms, two different results, no error.
-
-   Same class of bug as `.post { margin }` and `.post-nav { margin }` above:
-   base.css sets the geometry and post.css quietly overrides it. */
+   [WARNING] The exclusion is load-bearing. `.post img` and `img.full` are both
+   (0,1,1), and this file loads later, so a bare `.post img { width: 100% }`
+   would win and an `img.full` would not break out, while a `figure.full`
+   still would. Two authoring forms, two results, no error. Same class of bug
+   as the `.post` margin above. */
 .post img:not(.full):not(.large) {
   width: 100%;
   height: auto;
@@ -265,55 +176,33 @@ photo-cover__desc {
 }
 
 /* ---- Figures take the band -------------------------------------
-   Brajeshwar, 2026-07-28: "For images in posts in FIGURE tags should extend
-   the whole body width."
+   The same right-only breakout and `100cqi` as `.full` and `.large` images
+   and `main :where(iframe, video)`, so a figure, a wide image, a video, and
+   the header and footer rules all end on the same line.
 
-   Same right-only breakout, same `100cqi`, as `.full` / `.large` images and as
-   `main :where(iframe, video)` — so a figure, a wide image, a video, the header
-   rule and the footer rule all end on the same line. `100cqi` resolves against
-   `main`, which declares `container: main / inline-size`; it is NOT the article,
-   and if `.post` ever gains a `container-type` this silently becomes the 665px
-   column with no error. Verified 2026-07-28: a plain figure measures 1024.
+   [WARNING] `100cqi` resolves against `main`, which declares `container: main
+   / inline-size`, not the article. If `.post` ever gains a `container-type`,
+   this silently becomes the reading column.
 
-   ALL figures, not `figure:has(img)`, and that is deliberate on two counts.
+   All figures, not `figure:has(img)`, for two reasons. The selector has to
+   match the one sidenotes.js uses for obstacles; if they differ, they agree
+   only by accident. And the figures without an <img> are media, an audio
+   player and a YouTube embed, and an embed already goes to the band, so its
+   figure must too or the video overflows its own caption.
 
-   First, the selector has to match the one sidenotes.js uses for obstacles
-   (below) — if CSS widened `:has(img)` while JS looked for `figure`, they would
-   agree only by accident, and narrowing either later would desynchronise them
-   silently. Same failure the `.post img` note above records: two authoring
-   forms, two results, no error.
+   No sidenote gate here, unlike the blockquote below. A quote would sit
+   under a note; wide media does not, because sidenotes.js
+   `collectObstacles()` measures elements that protrude into the gutter and
+   pushes overlapping notes below them.
 
-   Second, the two figures in the archive with no <img> are not text — they are
-   an <audio> player and a YouTube <iframe>. The iframe case was already broken:
-   `main :where(iframe, video)` sends the embed to 100cqi while its own <figure>
-   stayed at the measure, so the video overflowed its own figure and its caption
-   lined up with neither. This fixes that rather than working around it.
+   Upscaling a few small images is accepted. Capping figures at the image's
+   own width would make some shipped figures narrower than they are.
 
-   [WARNING] NO GATE HERE, unlike the blockquote above — and the difference is the
-   point. A blockquote near a sidenote had to stay narrow because nothing moves
-   it. Wide media does not need to: sidenotes.js `collectObstacles()` already
-   measures wide elements that protrude into the gutter and pushes overlapping
-   notes below them. `figure` is added to that selector in the same commit;
-   without it, notes would sit on top of these 19 newly-wide figures.
-
-   Upscaling is accepted, not overlooked. 5 of the 17 local images inside plain
-   figures are narrower than 1024 and will soften: hiring-horror.jpg (555 — the
-   only one that will read as poor), printing-pressing-16th-century.jpg (800),
-   amara-art-hello-world.webp (800), amara-art-business-card.webp (800),
-   metarefresh-2014.jpg (1000, imperceptible). Capping figures at the image's
-   intrinsic width via `width: fit-content` was the alternative and was rejected:
-   it would make the 555px one NARROWER than it is today, a regression to a
-   shipped post that nobody asked for.
-
-   [WARNING] `:not(.gallery)` is load-bearing (2026-08-02). base.scss bleeds a
-   gallery PAST the band — min(100vw, 1600px), centered — and this rule
-   loads after base at higher specificity, so without the exclusion it
-   would quietly pull a figure.gallery back to 100cqi and pin it left.
-   Verified on real markup: the phone post carried exactly that figure
-   while this was built (it is `.large` now, Brajeshwar's same-day edit).
-   Same idiom as `.post img:not(.full):not(.large)` above: a class
-   base.scss sizes must be excluded here. sidenotes.js is unaffected — its
-   obstacle list names `.gallery` on its own, beside `figure`. */
+   [WARNING] `:not(.gallery)` is load-bearing. base.scss bleeds a gallery past
+   the band, and this rule loads later at higher specificity, so without the
+   exclusion it would pull a figure.gallery back to 100cqi and pin it left.
+   The same idiom as `.post img:not(.full):not(.large)`: a class base.scss
+   sizes must be excluded here. */
 .post figure:not(.gallery) {
   margin-inline: 0;
   width: 100cqi;
@@ -321,53 +210,28 @@ photo-cover__desc {
 }
 
 /* ---- Blockquote breakout ---------------------------------------
-   Yale e360 runs its pull quotes wider than the reading column. Adapted
-   rather than copied: e360 CENTERS its quote, widening in both directions,
-   which it can do because its column is centered. Ours is not — .container-ideal
-   is `margin-inline: 0 auto`, so the article's left edge is pinned to the
-   band edge that the header rule, the footer rule and the logo all align to.
-   So the quote grows to the RIGHT only and keeps that left edge, which is what
-   Brajeshwar asked for: "constrained on the left of the article while moving
-   beyond the width of the readable article."
+   Pull quotes run wider than the reading column, to the right only, keeping
+   the article's left edge, which the header rule, the footer rule, and the
+   logo all align to.
 
-   [WARNING] WHY THIS IS GATED ON :not(.has-sidenotes) — the gutter it grows into is
-   the SIDENOTE gutter. `.sidenote` is `position: absolute; left: 100%` with a
-   --sidenote-gap margin, measured off the article, so it sits in exactly the
-   space a full-band quote wants. A widened blockquote does not push a sidenote
-   anywhere; it lands underneath it, and both become unreadable.
+   [WARNING] Gated on :not(.has-sidenotes), because the gutter it grows into
+   is the sidenote gutter. A sidenote is positioned off the article, so a
+   widened quote does not push it; it lands underneath, and both become
+   unreadable. To widen this further, measure rendered geometry, every quote
+   box against every placed note; nearness in the Markdown overstates the
+   overlap badly.
 
-   Measured 2026-07-28, in the browser and not by eye: 176 posts carry a
-   blockquote, 85 carry footnotes, 32 carry both. Of those, 21 have a
-   blockquote within six lines of a footnote reference in the Markdown — but
-   source proximity is NOT overlap, and checking rendered geometry instead
-   (every blockquote box against every placed sidenote box, with the breakout
-   forced on) put the true figure at 13 posts and 16 overlapping pairs. With
-   the gate, all 21 come back clean. Re-run that probe before widening this
-   further; the Markdown heuristic overstated it by 60%.
+   sidenotes.js adds .has-sidenotes only after gutterFits() passes, so the
+   class means "the gutter is occupied right now", which is exactly the flag
+   this needs. It degrades both ways (guardrail 4): with JS off there is no
+   class, the quote breaks out, and footnotes sit at the article foot; on a
+   narrow screen there is no class either, but the band is the column, so
+   the breakout comes to nothing.
 
-   sidenotes.js adds .has-sidenotes only after gutterFits() passes, which makes
-   it precisely the flag this needs: "the gutter is occupied right now." So the
-   breakout is automatic where the gutter is free and simply does not happen
-   where it is not — no JS change, no per-post markup, no content edit.
-
-   It degrades correctly in both directions, which is the test that matters
-   (guardrail 4). JS off: no .has-sidenotes is ever added, the quote breaks out,
-   and the footnotes render at the article foot where they always did — nothing
-   to collide with. Narrow screens: gutterFits() fails, so again no class — but
-   there the band IS the column, so `min(96vw, --body-width-max)` evaluates to
-   the article's own width and the breakout silently amounts to nothing.
-
-   The width expression is deliberately the same one `.sidenote` bounds itself
-   with — min(96vw, --body-width-max) is THE band. Since the article's left edge
-   is the band's left edge, setting the quote to the band's width lands its
-   right edge exactly on the band's right edge, next to nothing and past
-   nothing. Not `--body-width-full` (1600px): that is the photo-cover bleed,
-   and prose has no business out there.
-
-   Stopping instead at calc(100% + var(--sidenote-gap)) was the safe-everywhere
-   alternative — 56px of guaranteed-empty gap, no gate needed. Rejected as too
-   timid to read as intentional: 665px to 721px is under nine percent, which
-   looks like a mistake rather than a break. */
+   The width is the same expression `.sidenote` bounds itself with, the band,
+   so the quote's right edge lands on the band's. Not --body-width-full;
+   prose has no business out there. Stopping at the sidenote gap alone
+   would be too small a step to read as intentional. */
 .post:not(.has-sidenotes) blockquote {
   width: min(96vw, var(--body-width-max));
 }
@@ -376,12 +240,10 @@ photo-cover__desc {
    One bar under the article. Prev sits hard left, Next hard right, and
    whichever exists fills the width it is given.
 
-   flex + `flex: 1`, not a 2-column grid (changed 2026-07-27). The grid
-   always reserved two equal tracks, so the FIRST and LAST posts — the only
-   ones with a single link — left half the bar visibly empty. With flex,
-   one child takes all of it and two split it, with no special case to
-   write. It is also what makes the divider possible: `a + a` matches only
-   when there are two, so the rule is self-limiting.
+   flex and `flex: 1`, not a two-column grid. A grid reserves two tracks, so
+   the first and last posts, with a single link, would leave half the bar
+   empty. With flex, one child takes all of it and two split it, with no
+   special case.
    ------------------------------------------------------------------ */
 .post-nav {
   display: flex;
@@ -389,53 +251,28 @@ photo-cover__desc {
   /* Containing block for the absolutely-centered random button below. */
   position: relative;
 
-  /* Its resting fill. --color-primary straight was too heavy (Brajeshwar,
-     2026-07-27: "The Random's button is too dark") — in light mode that is
-     gray-900, a near-black disc in a quiet gray bar, which shouts on a page
-     whose whole argument is restraint.
-
-     Eased 45% toward the bar it sits in, rather than swapped for a fixed
-     gray. That keeps it derived from the same token the selected pill uses,
-     and it stays correct in every theme without a second rule: in light it
-     lands between gray-500 and gray-600, in dark just under gray-400. A hardcoded
-     gray would have had to be re-picked per palette.
-
-     It was 22% until 2026-11-18, when the disc still stood out from PREV
-     and NEXT, most of all in dark mode, where it was a near-white circle in
-     a dark bar. The icon keeps better than 5:1 against the disc in both.
-
-     2026-11-28: down to 12%, just a step darker than the bar, with a ring of
-     the bar's own color to part it from PREV and NEXT and a dark icon, since
-     a light icon would vanish on so light a disc.
-
-     The full --color-primary is still used — on hover, where the extra weight
-     now reads as activation instead of as the default state. */
+  /* The random button's resting fill: just a step darker than the bar, eased
+     toward it from --color-primary rather than a fixed gray, so it stays
+     right in both modes with no second rule. Full --color-primary is kept
+     for hover, where the weight reads as activation. */
   --post-nav-random-bg: color-mix(in oklab, var(--color-primary) 12%, var(--bg-color-low));
 
-  /* The nav spans the CONTENT BAND — it is a direct child of `main` and
-     carries no width of its own, so it fills it. (From 1024px, where the
-     column line stands, it keeps to the column instead; see chrome.scss.) It used to wear
-     .container-ideal, held at the reading measure to match the article;
-     dropped 2026-07-27, because wide media now breaks out to the band and
-     the measure is the width of the PROSE rather than of the content.
+  /* The nav spans the content band: it is a direct child of `main` and has
+     no width of its own. (From 1024px, where the column line stands, it
+     keeps to the column; see chrome.scss.) The measure is the width of the
+     prose, not of the content.
 
-     margin-BLOCK, never the `margin: X auto` shorthand. While this did wear
-     .container-ideal (`margin-inline: 0 auto`), a shorthand here set
-     margin-left too — and post.css loads after base.css at equal
-     specificity, so `auto` won and the bar was CENTERED while the article was
-     left-aligned, 179px out of step with the prose it belongs to. The class
-     is gone but the habit stays: set only the axis this rule has business
-     setting. */
-  /* No margin of its own, in either direction (2026-07-27).
-     Above: the Back to Top row now sits immediately before this bar and its
-     --space-m bottom margin is the gap.
-     Below: the footer supplies it, via `main:has(.post-nav) + footer` in
-     chrome.css — because this bar's own bottom margin cannot do the job.
-     `main` is `container-type: inline-size`, which establishes an independent
-     formatting context, so the last child's bottom margin is TRAPPED inside
-     rather than merging with what follows: it would stack on top of whatever
-     the footer sets instead of collapsing into it. That trapped margin was 40
-     of the 182px this seam used to be. */
+     margin-block, never the `margin: X auto` shorthand. This file loads after
+     base.scss, so a shorthand that sets margin-inline wins over anything
+     there. Set only the axis this rule has business setting. */
+  /* No margin of its own, in either direction. Above, the Back to Top row's
+     bottom margin is the gap. Below, the footer supplies it, via
+     `main:has(.post-nav) + footer` in chrome.scss.
+
+     [WARNING] This bar's own bottom margin cannot do that job. `main` is
+     `container-type: inline-size`, an independent formatting context, so a
+     last child's bottom margin is trapped inside and stacks on the footer's
+     instead of collapsing into it. */
   margin-block: 0;
   padding: 0;
 
@@ -470,41 +307,21 @@ photo-cover__desc {
   justify-content: flex-end;
 }
 
-/* The per-half `border-radius` rules that briefly stood in for
-   `overflow: hidden` are gone (2026-07-27). They existed only because the
-   circle was taller than the bar and could not be clipped; inverting its
-   colors removed the need for the extra height, and the clip came back —
-   one declaration doing what four rules and two :has() selectors were
-   doing, with no first/last-post special case to maintain. */
-
 /* ---- The random button ------------------------------------------
-   A third piece in the bar (2026-07-27, Brajeshwar): a circle in the middle
-   that goes to /random/, which then sends the reader to a random post.
+   A circle in the middle of the bar that goes to /random/, which sends the
+   reader to a random post.
 
-   ABSOLUTELY CENTERED, not laid out in flow. The bar's links are `flex: 1`,
-   so on the first and last post — the only ones with a single neighbor —
-   the one remaining link takes the whole width and a normal-flow button
-   would be pushed to whichever end was free. Centering it against the bar
-   itself means it sits in the same place on every post, and the links keep
-   the flex behavior they already had, untouched.
+   Absolutely centered, not in flow. The links are `flex: 1`, so on the first
+   and last posts the one link takes the whole width, and an in-flow button
+   would be pushed to whichever end was free. Centered on the bar, it sits in
+   the same place on every post. The links justify their text to the outer
+   edges, so the middle is always empty for it.
 
-   The links justify their text to the outer edges, so the middle of the bar
-   is empty on every variant and there is nothing for the circle to cover.
-
-   THE RING IS THE SPACING (Brajeshwar: "its border is the 1px transparent
-   that we thought earlier. Now that there is a third piece in the NAV, it
-   makes sense to have the spacing.").
-
-   It is drawn in the PAGE background, not in `transparent` — a literally
-   transparent border would show the bar through it and separate nothing.
-   This is the second of the two dividers tried and rejected back when the
-   bar had only two halves: a hairline read as a rule drawn ON the bar, and
-   inverting it to the page color read as a slit cut THROUGH it. The slit
-   was the better of the two and was still wrong for a straight line, which
-   is a mark asking to be noticed on an element whose job is to be quiet.
-   Around a circle it is not a mark — it is the button reading as punched
-   out of the bar, which is exactly what it is. Same idea, and the shape is
-   what makes it work.
+   The ring is the spacing. It is drawn in the page's color, not
+   `transparent`, which would show the bar through it and separate nothing.
+   A straight divider in the page's color reads as a slit cut through the
+   bar; around a circle it reads as the button punched out of it, which is
+   what it is.
    ------------------------------------------------------------------ */
 .post-nav__random {
   position: absolute;
@@ -520,24 +337,17 @@ photo-cover__desc {
   align-items: center;
   justify-content: center;
 
-  /* As tall as the bar, so its ring meets the bar's top and bottom edges
-     and cuts it in two (2026-11-28). It never stands proud of the bar: that
-     was tried at 56px in 2026-07 and only made a bigger, vaguer shape. */
+  /* As tall as the bar, so its ring meets the bar's edges and cuts it in two.
+     Do not let it stand proud of the bar; that is only a bigger, vaguer
+     shape. */
   height: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
 
-  /* INVERTED, and not with new colors. --color-primary / --color-primary-fg
-     is the pair the appearance panel's and the /about/ filter's SELECTED pill
-     already use, so this reads as the same "on" state the site uses
-     everywhere else rather than as a one-off. It inverts correctly on its own
-     in every theme — gray-900 on gray-50 in light, gray-50 on gray-900 in
-     dark, and the accent when a reader has picked one — so there is no
-     per-theme rule here and none is needed.
-
-     The ring came back with the lighter disc (2026-11-28), in the page's own
-     color: with the disc as tall as the bar, it reaches the bar's edges and
-     parts PREV from NEXT like a gap in the bar. */
+  /* A soft disc at rest, with a ring of the page's color that reaches the
+     bar's edges and parts PREV from NEXT. On hover it takes the full
+     --color-primary and --color-primary-fg pair, the site's "on" state,
+     which inverts correctly in both modes on its own. */
   background-color: var(--post-nav-random-bg);
   border: 4px solid var(--bg-color-lower);
   box-sizing: border-box;
@@ -546,20 +356,12 @@ photo-cover__desc {
   transition: background-color var(--transition-duration) ease;
 }
 
-/* This button is where the site-wide :visited bug was FOUND: the icon went
-   invisible because a bare `.post-nav__random` (0,1,0) lost `color` to
-   base.css's `a:visited` (0,1,1), and /random/ becomes a visited link the
-   first time anyone clicks it. It turned out to affect the header nav,
-   PREV/NEXT, the § anchors, the header tools and more, and it is fixed at the
-   root now — base.css wraps its link rules in :where(), so any component rule
-   wins. No `:visited` restatement is needed here or anywhere else.
+/* At rest the icon wears the bar's own text color; it reads on a disc this
+   close to the bar in both modes. base.scss wraps its link rules in :where(), so this wins over `a:visited`
+   with no restatement.
 
-   Hover goes to the FULL --color-primary rather than easing opacity. The rest
-   state is deliberately softened (above), so "press toward the strong value"
-   is available as an affordance and reads as activation. Opacity was the
-   earlier approach and was wrong twice over: it faded the icon along with the
-   disc, and leaving `color` unset is what let base.css win in the first
-   place. */
+   Hover goes to the full --color-primary rather than easing opacity, which
+   would fade the icon along with the disc. */
 .post-nav__random {
   color: var(--text-color-low);
 }
@@ -572,20 +374,14 @@ photo-cover__desc {
   text-decoration: none;
 }
 
-/* The SVG ships at 16px, which is right in a 32px header tool and a little
-   small in a 38px one. */
+/* The SVG ships at 16px, a little small for this button. */
 .post-nav__random svg {
   width: 18px;
   height: 18px;
 }
 
-/* The bar keeps its natural height — set by the links' own padding and
-   font-size — and the circle is allowed to exceed it. There was a min-height
-   here while the circle was smaller than the bar and had to fit inside it;
-   that constraint is now the opposite of what is wanted, so it is gone.
-
-   `align-items: stretch` keeps each half full-height so its hover tint fills
-   the bar rather than hugging its text. */
+/* `align-items: stretch` keeps each half full height, so its hover tint
+   fills the bar rather than hugging its text. */
 .post-nav {
   align-items: stretch;
 }
@@ -600,39 +396,24 @@ photo-cover__desc {
   }
 }
 
-/* NO DIVIDER. The two halves touch (Brajeshwar, 2026-07-27: "I don't think
-   the vertical separation is working. Remove that and let them touch each
-   other. The hover will do its own magic.").
-
-   Two versions were tried and both were wrong for the same reason. A
-   `--border-color` hairline read as a rule drawn ON the bar, which is right
-   between paragraphs and wrong inside a filled control. Inverting it to the
-   page background read as a slit cut THROUGH the bar — better, but still a
-   mark asking to be noticed on an element whose whole job is quiet.
-
-   Nothing is the right answer: the halves are the same color, so there is
-   no seam to see until the pointer is over one of them, and then the hover
-   tint draws the boundary exactly where it matters and only while it
-   matters. It also removes the first/last-post special case entirely —
-   there is no rule left that needs to know how many links there are.
-
-*/
+/* No divider; the two halves touch. They are the same color, so there is no
+   seam until the pointer is over one, and then the hover tint draws the
+   boundary exactly where and while it matters. A hairline read as a rule
+   drawn on the bar, and a slit as a mark asking to be noticed. */
 
 .post-nav__link:hover,
 .post-nav__link:focus-visible {
   color: var(--text-color-higher);
-  /* Mixed INTO the bar's own background rather than into `transparent`, so
+  /* Mixed into the bar's own background rather than into `transparent`, so
      the half being hovered reads as a solid step up from the bar instead of
      a translucent patch over the page. */
   background-color: color-mix(in oklch, var(--text-color) 8%, var(--bg-color-low));
   text-decoration: none;
 }
 
-/* The arrow leans the way it points, and only on hover — a small,
-   direction-carrying motion rather than decoration. Transform only, so it
-   never reflows the label beside it. Suppressed under
-   prefers-reduced-motion by the global block in base.css, which zeroes
-   transition-duration. */
+/* The arrow leans the way it points, on hover only: a small motion that
+   carries direction. Transform only, so it never reflows the label beside
+   it. base.scss zeroes it under prefers-reduced-motion. */
 .post-nav__arrow {
   display: inline-block;
   transition: transform var(--transition-duration) ease;

@@ -1,26 +1,17 @@
-/* Tufte sidenotes — see _docs/sidenotes.md
+/* Sidenotes, made from the footnotes kramdown already writes.
+ * See _docs/sidenotes.md.
  *
- * Builds margin sidenotes from the footnotes kramdown already emits. No content
- * or markup changes. Progressive enhancement:
- *   - wide screens with enough right-margin space → footnotes become <aside>
- *     sidenotes aligned to their references; the bottom .footnotes block hides.
- *     Hovering/focusing a reference spotlights its sidenote and dims the rest
- *     (and the reverse, from the sidenote back to the reference).
- *   - narrow screens / not enough space → sidenotes fold back to footnotes;
- *     tapping a reference reveals the note in place, right below the current
- *     block. Tapping again (or tapping the panel) dismisses it.
- *   - JS disabled → nothing runs; plain kramdown footnotes render at the foot.
- * Scoped to the reading column. That used to be `.container-ideal article`,
- * back when .container-ideal sat on <main> and wrapped the article. On
- * 2026-07-27 the class moved ONTO the article itself (one standard site width
- * for every `main`), so that descendant selector stopped matching anything and
- * would have silently killed sidenotes on every footnoted post. It now matches
- * the article directly.
+ * Where the reading column has room to its right, each footnote becomes an
+ * <aside> beside its reference, and the block at the foot hides. Hovering or
+ * focusing a reference lights up its note and dims the rest, and the other
+ * way round. Where there is no room, a tapped reference opens its note just
+ * below the paragraph, and a second tap closes it. With JavaScript off, the
+ * footnotes stay at the foot.
  */
 (function () {
   'use strict';
 
-  var MIN_GUTTER_REM = 17; // keep in sync with --sidenote-min-gutter
+  var MIN_GUTTER_REM = 17; // the room a note needs beside the column
   var FLASH_MS = 1500; // spotlight duration when a reference is clicked
   var items = [];
 
@@ -38,11 +29,9 @@
 
   function collect() {
     items = [];
-    /* Any element carrying the reading measure, not just <article>. Posts use
-       article.post.container-ideal; a hand-written page can wrap prose in a
-       <div class="container-ideal"> and get sidenotes the same way. Elements
-       without a .footnotes block are skipped below, so .post-nav (which also
-       carries the class) costs nothing. */
+    /* Anything at the reading measure, not only a post's <article>, so a
+       hand-written page gets sidenotes the same way. One without footnotes,
+       like .post-nav, is skipped. */
     var articles = document.querySelectorAll('.container-ideal');
     Array.prototype.forEach.call(articles, function (article) {
       var fnBlock = article.querySelector('.footnotes');
@@ -72,14 +61,9 @@
     item.el.classList.remove('has-sidenotes');
   }
 
-  /* Is there room for notes to the right of the column?
-     Measured against the CONTENT BAND (the article's offsetParent-ish
-     container, i.e. <main>), not window.innerWidth. It used to use the
-     viewport, which was right while the column was centered and the gutter was
-     just viewport margin. The column is left-aligned in the band now and the
-     gutter lives INSIDE it, so the viewport says nothing useful — on a wide
-     screen it would report hundreds of pixels of room that the band does not
-     actually offer, and notes would be placed and then clamped to nothing. */
+  /* Is there room for notes to the right of the column? Measured against the
+     article's parent, the band the gutter lives in, not the viewport, which
+     on a wide screen reports room the band does not have. */
   function gutterFits(article) {
     var rect = article.getBoundingClientRect();
     var band = (article.parentElement || document.body).getBoundingClientRect();
@@ -115,19 +99,14 @@
     return aside;
   }
 
-  /* Wide media (.full/.large images, galleries, right asides) grows past the
-     reading column into the sidenote gutter — notes must not sit on top of it.
-     Returns the vertical ranges (relative to the article top) such elements
-     occupy, so placement can push overlapping notes below them. */
+  /* Wide media reaches past the column into the gutter, and a note must not
+     sit on it. This returns the vertical ranges that media takes, relative to
+     the article's top, so a note can be pushed below. */
   function collectObstacles(item, articleRect) {
     var edge = articleRect.right + rem(1); // past this line = in the gutter
-    /* `figure` added 2026-07-28, when post.css sent every figure to the band.
-       Safe to list unconditionally: the `r.right <= edge` test below already
-       discards anything that does not actually protrude into the gutter, so a
-       column-width figure on a page costs one getBoundingClientRect and is
-       then ignored. Keep this selector in step with the `.post figure` rule in
-       post.css — CSS widens the media, this is the only thing that moves the
-       notes out of its way, and neither half is any use alone. */
+    /* Keep this in step with the `.post figure` rule in post.scss: the CSS
+       widens the media, and only this moves the notes out of its way. A
+       figure that stays in the column is dropped by the edge test below. */
     var els = item.el.querySelectorAll(
       'figure, .full, .large, .gallery, aside.right, .aside.right'
     );
@@ -183,9 +162,9 @@
     });
   }
 
-  /* --- Cross-focus: reference ↔ sidenote. Hover/focus either side and the
-         pair lights up while the other sidenotes dim (CSS: .sidenote-focus,
-         .is-active in 2.1-footnotes.css). --- */
+  /* ---- Reference and note light up together ----
+     Hover or focus either one; the others dim (.sidenote-focus and .is-active
+     in base.scss). */
 
   function activate(item, id) {
     if (item.activeId === id) return;
@@ -240,9 +219,9 @@
     deactivate(item);
   }
 
-  /* --- Reveal-in-place: on narrow screens (no margin) a tapped reference
-         opens its note as an inline panel after the current block instead of
-         jumping to the foot of the page. The foot block stays as-is. --- */
+  /* ---- The note in place, where there is no margin ----
+     A tapped reference opens its note after the current block instead of
+     jumping to the foot of the page. */
 
   function toggleInline(item, sup, id) {
     if (item.inlines[id]) {
@@ -257,7 +236,7 @@
     var panel = buildNote(li, (sup.textContent || '').trim(), 'sidenote-inline');
     panel.setAttribute('data-note', id);
 
-    // After the nearest block — never inside a list/table where <aside> is invalid.
+    // After the nearest block, never inside a list or table, where <aside> is invalid.
     var block =
       sup.closest('p, ul, ol, blockquote, figure, table, h1, h2, h3, h4, h5, h6') || sup.parentNode;
     block.insertAdjacentElement('afterend', panel);
@@ -305,7 +284,7 @@
 
     e.preventDefault();
     if (item.el.classList.contains('has-sidenotes')) {
-      flash(item, id); // note is already in the margin — spotlight it
+      flash(item, id); // the note is already in the margin
     } else {
       toggleInline(item, sup, id);
     }
@@ -350,25 +329,13 @@
       document.fonts.ready.then(render); // fonts settled
     }
 
-    /* Re-place when an IMAGE changes size.
-       The two lines above are not enough. Images here carry no width/height
-       attributes, so they contribute almost no height at first layout — a
-       note placed beside one lands where the image is ABOUT to be, and then
-       the image grows underneath it. Measured on /2005/mumbai-marooned/: the
-       figure was 79px tall when the note was positioned and 675px once the
-       image decoded, leaving the note sitting on top of the picture with
-       `readyState: complete` and `img.complete === true`. `load` can fire
-       before a cached image has been laid out, so it is a race this only
-       usually won.
+    /* Place again whenever an image changes size. The images here carry no
+       width or height, so at first layout they are nearly flat, and `load`
+       can fire before a cached one is laid out: a note placed then lands on
+       the picture once it grows.
 
-       It matters more since 2026-07-27, when wide media stopped breaking out
-       into both margins and started extending RIGHT — straight into the
-       gutter these notes live in.
-
-       Observe the IMAGES, not the article: placing a note changes the
-       article's size, so observing the article would re-trigger this on its
-       own output. An image's size does not depend on where a note sits, so
-       there is no loop to debounce away. */
+       Watch the images, not the article. Placing a note changes the
+       article's size, so watching it would loop. */
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(onResize);
       items.forEach(function (item) {

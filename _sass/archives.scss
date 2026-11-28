@@ -1,27 +1,20 @@
 @use 'breakpoints' as bp; // emits nothing; see _sass/breakpoints.scss
 
 /* ============================================================
-   Archives — /archives/ only.
-   ------------------------------------------------------------
-   Loaded via the styles: key in _pages/archives.html.
+   Archives: /archives/ only.
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Year jump-nav — a horizontal strip hanging off the header rule
+   Year jump-nav: a horizontal strip hanging off the header rule
    ------------------------------------------------------------
-   ONE presentation at every width (Brajeshwar, 2026-07-27, after
-   trying a top bar, then a left rail, then a right rail):
-   a horizontal band spanning the content width, whose TOP EDGE
-   IS the header's border-bottom.
+   One presentation at every width: a band across the content
+   width whose top edge is the header's border-bottom.
 
-   Laid out as an auto-fit grid rather than a flex row. That is
-   what lets it "expand to fit all the years" on a small screen:
-   the tracks are equal and as many fit per row as the width
-   allows, so 26 years are one row on a desktop and wrap into
-   even rows on a phone — no horizontal scrolling, nothing
-   hidden, and no ragged last row (which is what flex-grow would
-   have produced: two leftover items stretched to half the width
-   each).
+   An auto-fit grid rather than a flex row. The tracks are equal
+   and as many fit per row as the width allows, so the years are
+   one row on a desktop and even rows on a phone, with no
+   horizontal scrolling and no ragged last row (flex-grow would
+   stretch two leftovers to half the width each).
    ------------------------------------------------------------ */
 
 /* The wrapper owns the position: the tray and the century mark must travel
@@ -29,44 +22,33 @@
 .archive-strip {
   /* Hangs off the header rule: `main` begins one --space-l below the
      header's border-bottom, so cancel exactly that to rise and meet it.
-     [WARNING] Keep in step with the header's margin-bottom in chrome.css — if that
-     changes and this doesn't, the strip detaches and floats. */
+     [WARNING] Keep in step with the header's margin-bottom in chrome.scss;
+     if that changes and this does not, the strip detaches and floats. */
   margin-top: calc(-1 * var(--space-l));
   margin-bottom: var(--space-m);
   position: relative;
 }
 
 /* ---- The shared century -------------------------------------
-   A big "20" set in the margin to the left of the tray, reading as the common
-   prefix for every 2-digit label beside it: 20|26, 20|25, 20|24.
+   A big "20" in the margin left of the tray, read as the common prefix of
+   every two-digit label beside it: 20|26, 20|25, 20|24.
 
-   [WARNING] It used to be the whole "2026", centered on the tray's LEFT EDGE so that
-   the opaque tray hid the second half. That looked identical but could not be
-   spaced: the four digits are one string, so nudging it left to open a gap
-   beside the "0" dragged the "2" of "26" out into the margin with it.
+   [WARNING] The markup emits only those two digits (Liquid `slice: 0, 2`),
+   and this positions by the right edge. Setting the whole "2026" and letting
+   the opaque tray hide half of it looks the same but cannot be spaced: the
+   digits are one string, and the next digit's ink sits a fraction of a pixel
+   from the "0", so any gap drags it into view.
 
-   Measured, at 36px with -0.02em tracking: the "0" ink ended at 242.14 and the
-   next digit's ink began at 242.49 — 0.35px apart, and the tray edge was at
-   244, so 1.51px of that third digit was already showing. THAT was what read
-   as the "20" touching the tray, not the "0" being clipped. No translate could
-   fix it; 0.35px was the most daylight any cut line could yield.
-
-   So the markup now emits only the two digits that were ever visible (Liquid
-   `slice: 0, 2`) and this positions by the RIGHT EDGE. The gap is now just a
-   margin — say what you want and get it.
-
-   Quiet on purpose — it is a wayfinding device, not content, and it sits
-   behind the thing people actually click.
+   Quiet on purpose: a wayfinding device, behind the thing people click.
    ------------------------------------------------------------ */
 .archive-century {
   position: absolute;
   top: 50%;
 
-  /* Right edge meets the tray's left edge (the strip is the containing block
-     and the tray fills it), then back off for the daylight Brajeshwar asked
-     for: "at-least 1px of space with the year container". 2px of box margin
-     renders as ~2.9px of visible gap, because the italic "0" carries a little
-     right side bearing of its own. */
+  /* The right edge meets the tray's left edge (the strip is the containing
+     block and the tray fills it), then backs off for a little daylight.
+     2px renders as about 3px, because the italic "0" carries some right side
+     bearing of its own. */
   right: 100%;
   margin-right: 2px;
 
@@ -75,27 +57,19 @@
 
   font-family: var(--font-family-monospace);
   font-variant-numeric: tabular-nums;
-  /* Capped so the mark is never TALLER than the tray it hides behind. At
-     3.25rem it stood 52px against a 42px tray and overhung by ~5px top and
-     bottom, which is invisible at rest but clipped by the viewport edge the
-     moment the strip sticks at top: 0. Taken down a step again on request;
-     2.25rem/36px sits comfortably inside 42px. */
+  /* Capped so the mark is never taller than the tray it hides behind. An
+     overhang is invisible at rest but is clipped by the viewport edge the
+     moment the strip sticks at top: 0. */
   font-size: clamp(1.5rem, 4vw, 2.25rem);
 
-  /* Italic echoes the slant of the beta directly above it in the same margin —
-     the two marginal marks now lean the same way. Oblique keeps the advance
-     widths, so the exact two-digits-out / two-digits-under split still holds. */
+  /* Italic echoes the slant of the beta above it in the same margin. Oblique
+     keeps the advance widths, so the right-edge placement still holds. */
   font-style: italic;
   font-weight: var(--font-weight-bold);
   line-height: 1;
   letter-spacing: -0.02em;
-  /* Two knobs doing one job, and both were turned down too far: at 9% mixed
-     and 0.28 opacity the mark was effectively 2.5% of the foreground, which
-     went from restrained to absent once the spine arrived beside it in the
-     same margin (2026-08-08: "the common '20' for the years have become too
-     thin and light. Increase its accent a tad more"). Opacity alone is moved,
-     leaving the mix matching the spine's so the two marginal marks stay
-     related. */
+  /* Two knobs doing one job: tune the opacity and leave the mix. Turned
+     down together, they make the mark vanish. */
   color: color-mix(in oklch, var(--text-color) 9%, var(--bg-color-lower));
   opacity: 0.45;
 
@@ -104,13 +78,9 @@
   user-select: none;
 }
 
-/* Only where the margin can hold the mark. The band caps at --body-width-max,
-   so the margin is (100vw − band) / 2, and the mark needs ~44px of it (42px of
-   "20" plus the 2px gap) without colliding with the viewport edge. Unchanged
-   by the four-digits-to-two switch above: the string got shorter, but what it
-   occupies in the margin is the same two digits it always showed. Below this
-   the mark is simply not drawn — the labels still work, they just lose the
-   flourish. */
+/* Only where the margin can hold the mark. The margin is (100vw − band) / 2,
+   and the mark needs about 44px of it. Below this it is not drawn; the labels
+   work without it. */
 @media (max-width: 1250px) {
   .archive-century {
     display: none;
@@ -122,11 +92,11 @@
   z-index: 1; /* paints over .archive-century */
 
   display: grid;
-  /* 2rem tracks, down from 2.5rem on 2026-07-27 when the site width came down
-     to 64rem. At 1024px the band gives ~1002px of content: 26 tracks x 32px
-     plus 25 gaps = 957px, so the whole scrubber is back to ONE row. At 2.5rem
-     it needed 1165px and wrapped to two. Still well over the WCAG 2.2 24x24
-     target minimum — the rendered track is ~33px. */
+  /* 2rem tracks, so the whole strip fits one row in the 1024px band: 26
+     tracks of 32px plus 25 gaps is about 957px of the band's 1002px of
+     content. A new year or a wider track wraps it to two; check the
+     scroll-margin values below if it does. Still clear of the WCAG 2.2
+     24x24 target minimum. */
   grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
   gap: var(--space-3xs);
 
@@ -140,10 +110,9 @@
   border-top: 0;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
 
-  /* Tightened with the narrower site width. The padding is what keeps a link's
-     hover background INSIDE the tray instead of bleeding onto its border —
-     the hover fills the whole grid track, so whatever is here is the only
-     margin the highlight has. */
+  /* The padding keeps a link's hover background inside the tray instead of
+     bleeding onto its border; the hover fills the whole track, so this is
+     the only margin the highlight has. */
   padding: var(--space-3xs);
 }
 
@@ -156,30 +125,21 @@
   text-decoration: none;
   border-radius: var(--border-radius-small);
 
-  /* Subdued at rest — the scrubber is a wayfinding aid, not the content.
-     --text-color-low (--color-fg-muted), not --text-color-lower
-     (--color-fg-subtle): fg-subtle used to measure 4.49:1 in Warm-light, and
-     these are small, so AA wants 4.5:1. (Warm became Flexoki on 2026-07-27 and
-     its fg-subtle is now 4.97:1, so that particular near-miss is gone — but
-     fg-muted is still the right tier for a control, so this stands.) Contrast
-     is checked against the STRIP's background, not the page background. */
+  /* Subdued at rest; the strip is a wayfinding aid. --text-color-low, not
+     --text-color-lower: these are small controls and want AA's 4.5:1 with
+     room to spare. Contrast is checked against the strip's background, not
+     the page's. */
   color: var(--text-color-low);
   transition:
     color 0.12s ease,
     background-color 0.12s ease;
 }
 
-/* Sticky from tablet up; static on phones.
-   Re-measured 2026-07-27 after the 64rem site width and the 2rem tracks (row
-   counts against `main`'s width, list hidden so only the strip reflowed):
-       band 983-1024 -> 1 row,   42px   (viewport >= 1024)
-       band 500-900  -> 2 rows,  77px
-       band 346-400  -> 3 rows, 113px
-       band 307      -> 4 rows, 149px
-   One and two rows are fine to stick — 77px of a laptop viewport is about 9%.
-   Three or four is not: on a phone that is a fifth of the screen held
-   permanently, which is worse than simply scrolling past it. At 768px the strip
-   is still 2 rows, so that is the cut. */
+/* Sticky from tablet up; static on phones. The strip wraps as the band
+   narrows: about one row (42px) at 1024px, two (77px) down to 500px, then
+   three or four (113 to 149px). One or two rows are fine to hold on screen;
+   three or four would hold a fifth of a phone permanently, worse than
+   scrolling past. At 768px it is still two rows, so that is the cut. */
 @media (min-width: 768px) {
   .archive-strip {
     position: sticky;
@@ -188,15 +148,14 @@
   }
 }
 
-/* Hover/focus: darken the text AND give it a background.
-   The background is a color-mix of the foreground into transparency rather
-   than any --bg-* token, because there is no token that differs from the
-   strip's own background in BOTH modes — --color-surface collapses onto it in
-   dark. Mixing the text color works in every mode and palette by
-   construction, and stays monotone by default (design.md).
-   NOTE: --bg-color-high is NOT a raised background — it bridges to
-   --color-primary, the FOREGROUND. Using it here painted a near-black chip
-   under dark text. Safe background steps are --bg-color-lowest/-lower/-low. */
+/* Hover and focus: darker text and a background. The background mixes the
+   foreground into transparency, because no --bg-* token differs from the
+   strip's own background in both modes; --color-surface collapses onto it in
+   dark. A mix of the text color works in every mode by construction.
+
+   [WARNING] --bg-color-high is not a raised background. It bridges to
+   --color-primary, the foreground, and paints a near-black chip under dark
+   text. The safe background steps are --bg-color-lowest, -lower, and -low. */
 .archive-years a:hover,
 .archive-years a:focus-visible {
   color: var(--text-color-higher);
@@ -236,47 +195,39 @@ page-archives table caption {
   background: var(--bg-color);
   border-bottom: 1px solid var(--border-color);
 
-  /* Land clear of the sticky year strip when jumped to via #YYYY, rather than
-     under it. MUST EXCEED the strip's rendered height, which is VARIABLE
-     because the strip wraps — 42px at one row, 77px at two. The overrides below
-     track that. This base value covers the un-stuck case (phones), where there
-     is nothing overhead to clear at all.
+  /* Land clear of the sticky year strip when jumped to via #YYYY. It must
+     exceed the strip's rendered height, which varies because the strip wraps;
+     the overrides below track it. This base value is for phones, where the
+     strip does not stick.
 
-     [WARNING] This has now been wrong three times, each after something changed the
-     strip's height: 52px against a 57px bar, then 72px against 98px, then a
-     stale one-row override against a two-row strip. It is not derivable from a
-     token — measure it in a browser after touching the strip's padding, font
-     size, track width or the site width. */
+     [WARNING] It is not derivable from a token, and it has gone stale before
+     each time the strip's height changed. Measure it in a browser after
+     touching the strip's padding, font size, track width, or the site width. */
   scroll-margin-top: 4.5rem;
 }
 
-/* Sticky and TWO rows here (77px), so the 4.5rem base would drop the caption
-   underneath. Must come after the caption rule above: equal specificity means
-   source order decides. */
+/* Sticky and two rows here (77px). Must come after the caption rule above:
+   equal specificity, so source order decides. */
 @media (min-width: 768px) {
   page-archives table caption {
     scroll-margin-top: 5.5rem;
   } /* 88px > 77px */
 }
 
-/* ONE row again from 1024px (42px strip), so the two-row clearance is now just
-   wasted screen. The 2rem tracks brought this case back — at 2.5rem the strip
-   could not fit one row inside a 1024px band at all. */
+/* One row from 1024px (42px), so the two-row clearance would be wasted. */
 @media (min-width: 1024px) {
   page-archives table caption {
     scroll-margin-top: 3.5rem;
   } /* 56px > 42px */
 }
 
-/* "You are here" after a jump — CSS-only, no scroll-spy JS. Marks the year you
-   actually clicked, which is what the reader is looking for.
+/* "You are here" after a jump, with CSS alone: it marks the year the reader
+   clicked.
 
-   An accent rule + weight rather than a background: the caption already sits on
-   --bg-color (--color-bg-muted), and the only distinguishable background step,
-   --color-surface, collapses to the SAME value as the caption in dark mode
-   (both gray-800) — a highlight invisible in half the themes. Weight and a rule
-   read in every mode, and match design.md's "spacing and typography, not
-   decoration". inset box-shadow, not border-left, so nothing shifts by 3px. */
+   A rule and weight rather than a background. The caption already sits on
+   --bg-color, and the only other background step, --color-surface, is the
+   same value in dark mode, so a highlight would vanish there. An inset
+   box-shadow, not border-left, so nothing shifts by 3px. */
 page-archives table caption:target {
   font-weight: var(--font-weight);
   box-shadow: inset 3px 0 0 var(--accent);
@@ -300,32 +251,21 @@ page-archives table:last-child tr:last-child td:last-child {
   border-bottom-right-radius: var(--border-radius);
 }
 
-/* The date column — "JUL 07", always on one line, at any text size.
+/* The date column: "JUL 07", always on one line, at any text size.
    ------------------------------------------------------------
-   It was `width: 5rem`, and that broke on 2026-07-27 when the base font-size
-   went up. `rem` is the ROOT font size, and the reader's Text Size axis never
-   touches the root — it scales `--step-*`. So the text in the cell grew while
-   the box holding it did not. Measured against the old 60px content box:
-   XS had 8.8px to spare, M was already at −0.2px, XL was 9.2px over. Hence the
-   two squashed lines.
+   [WARNING] base.scss sets `table { table-layout: fixed }`, and under fixed
+   layout the specified width is used literally; a cell's content is never
+   consulted. So `width: auto` splits the table evenly, and the `width: 1%`
+   plus `nowrap` shrink-to-fit idiom gives a sliver the date overflows. Fixed
+   layout needs an explicit number; the only question is the unit.
 
-   [WARNING] The obvious fixes do not work here, because `base.css` sets
-   `table { table-layout: fixed }`. Under fixed layout the specified width is
-   used LITERALLY — a cell's content is never consulted, so neither
-   `width: auto` (which just split the table 50/50, giving the date 510px) nor
-   the `width: 1%` + `nowrap` shrink-to-fit idiom (which gave it 10px and let
-   the date overflow across the title) does anything useful. Fixed layout means
-   an explicit number; the only question is what unit.
+   Not rem: the cell's text is fluid and grows past a rem box. `ch` resolves
+   against the element's own font, and in a monospaced cell 1ch is exactly
+   one character. "MMM DD" is 6, and the extra half is slack against
+   sub-pixel rounding.
 
-   `ch` is that unit. It resolves against the ELEMENT'S OWN font, which is
-   `smaller` of whatever the reader has chosen, so the column tracks the text
-   automatically — and because this cell is monospaced, 1ch is exactly one
-   character. "MMM DD" is 6, so 6ch fits to the pixel at every step (measured:
-   slack 0.0 at XS, M and XL alike). The extra half-character is deliberate
-   slack against sub-pixel rounding; it costs 4–6px and never grows.
-
-   `box-sizing: border-box` is global, so the padding has to be added back in
-   or it would eat into the 6.5ch. */
+   `box-sizing: border-box` is global, so the padding is added back or it
+   would eat into the 6.5ch. */
 page-archives table tr td:first-child {
   width: calc(6.5ch + 2 * var(--space-2xs));
   white-space: nowrap;

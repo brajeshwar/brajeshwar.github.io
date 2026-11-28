@@ -1,33 +1,19 @@
 /* ============================================================
-   Cards — the fluid thumbnail grid (ul.item__cards).
+   Cards: the fluid thumbnail grid (ul.item__cards).
    ------------------------------------------------------------
-   Split out of base.css on 2026-07-27. It had been in base — i.e. on all
-   ~1,456 posts and every page — because the home books list and the album
-   layout both use it.
-
-   Measured: **0 posts use it. 3 pages do** (`/film/`, `/devices/`, and the
-   home page's books row). 737 bytes on 1,456 pages to serve 3.
-
-   Now included by the two bundles that need it: `styles-album.html` and
-   `css/home.css`. One source, two includes — not a copy.
+   Used by the album layout (/film/, /devices/), /books/, and the
+   home page's books row. No post uses it.
    ============================================================ */
 
-/* ---- Cards grid ---------------------------------------------------- */
-
-/* FLUID, and it fills the content width. Was `flex-flow: row wrap` with a fixed
-   220px cap on each card, which meant the row packed from the left and left a
-   ragged gap on the right that grew as the window did.
-
-   auto-fill + 1fr instead: the browser fits as many equal columns of at least
-   --card-min as the row allows and stretches them to consume what is left, so
-   the grid always meets both edges of the band. Cards get WIDER as space
-   allows rather than the row getting emptier.
+/* Fluid, and it fills the content width. The browser fits as many equal
+   columns of at least --card-min as the row allows and stretches them to take
+   what is left, so the grid always meets both edges of the band. Cards get
+   wider as space allows, rather than the row getting emptier.
 
    auto-fill, not auto-fit: auto-fit collapses the empty tracks, so a section
    with two items would stretch them across the whole band. auto-fill keeps the
-   empty columns, so a short section's cards stay card-sized. (The archives year
-   strip wants the opposite and uses auto-fit — the difference is whether a
-   short row should fill or stay put.) */
+   empty columns, so a short section's cards stay card-sized. The archives year
+   strip wants the opposite and uses auto-fit. */
 ul.item__cards {
   --card-min: 11rem; /* 176px — the narrowest a thumbnail reads at */
 
@@ -41,35 +27,19 @@ ul.item__cards {
   gap: var(--space-m) var(--space-xs);
 }
 
-/* ---- /books/ runs SIX across -------------------------------------
-   Brajeshwar, 2026-08-08: "make it 6 thumbnails per column, I believe
-   this is a flex layout and they are justified so that they are
-   distributed equally to fill the width of the body-width."
+/* /books/ runs six across.
 
-   Grid, not flex — but the behaviour he describes is exactly right:
-   `1fr` distributes the leftover space equally, so a row always fills
-   the band however many columns land in it.
+   The count is not set directly; it falls out of --card-min, because
+   auto-fill fits floor((band + gap) / (card-min + gap)) columns. At the 1024
+   band with a 15px gutter, that is six for any card-min between 133.5px and
+   158.1px. 9.5rem (152px) sits mid-window rather than on an edge, so a change
+   to the gutter token cannot quietly flip it. 1fr then stretches each cover
+   to about 158px; the files are 360px wide, so they stay sharp.
 
-   The column count is not set directly; it falls out of --card-min,
-   because `auto-fill` fits floor((band + gap) / (card-min + gap))
-   columns. At the 1024 band with a 15px gutter that is
-   floor(1039 / (card-min + 15)), which gives SIX for any card-min
-   between 133.5px and 158.1px — below 133.5 it tips to seven, at the
-   old 176px it was five. 9.5rem (152px) sits mid-window rather than on
-   an edge, so a change to the gutter token cannot quietly flip it.
-
-   The thumbnails then render at 158.2px each — (1024 - 15×5) / 6 —
-   because 1fr stretches them past the minimum to fill the row.
-
-   [WARNING] SCOPED TO THE PAGE, not to `.card-grid--3x4`. That class is
-   books-only TODAY, which makes it a tempting hook and the wrong one:
-   it describes an aspect ratio, so a 3x4 grid added to another page
-   would silently inherit six columns it never asked for. `page-books`
-   comes from `style:` in the front matter, the same way /film/ and
-   /devices/ carry theirs.
-
-   Not a resolution problem: the cover files are 360px wide, so at
-   158 CSS px they are sharper than they were at 193. */
+   [WARNING] Scoped to the page, not to `.card-grid--3x4`. That class names an
+   aspect ratio, so a 3x4 grid on another page would silently inherit six
+   columns it never asked for. `page-books` comes from `style:` in the front
+   matter, as /film/ and /devices/ carry theirs. */
 .page-books ul.item__cards {
   --card-min: 9.5rem;
 }

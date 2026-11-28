@@ -1,13 +1,9 @@
 @use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
 
-/* ============================================================
-   Base — default element styling, every page.
-   ------------------------------------------------------------
-   Footnotes live here, not in post.css: two PAGES use them too
-   (_pages/about-brajeshwar.com.md, _pages/books.md).
-   ul.item__cards lives here because the homepage books list and
-   the album layout both use the same grid.
-   ============================================================ */
+/* Base: default element styling, on every page.
+
+   Footnotes live here rather than in post.scss because pages use them too,
+   /about/ among them. */
 
 :root {
   color-scheme: light dark;
@@ -19,13 +15,11 @@
   font-optical-sizing: auto;
 }
 
-/* An explicit mode pins the UA's scheme too (2026-11-15). `light dark` lets
-   the browser pick from the OS, so Dark chosen on a light OS still got a
-   WHITE canvas — and the canvas is what shows between pages, so every link
-   or button click in Dark flashed white before the next page painted. The
-   no-flash snippet in default.html sets the <meta name="color-scheme"> to
-   match, for the moment before this stylesheet arrives. Auto keeps the
-   `light dark` above, which is correct for it. */
+/* An explicit mode pins the browser's scheme too. With `light dark` alone,
+   Dark chosen on a light OS still got a white canvas, and the canvas is what
+   shows between pages, so every click flashed white. The no-flash snippet in
+   default.html sets <meta name="color-scheme"> to match until this
+   stylesheet arrives. */
 :root[data-theme='dark'] {
   color-scheme: dark;
 }
@@ -55,18 +49,10 @@ body {
   margin: 0;
   padding: 0;
 
-  /* min-height, NOT height (changed 2026-07-27). `height: 100%` made the body
-     BOX exactly one viewport tall on every page — content simply overflowed it
-     visibly, so nothing looked wrong. But a sticky element's travel is clamped
-     to its containing block, and for anything parented to <body> that box was
-     the containing block: Back to Top could not float past the first screen.
-     min-height keeps the original intent (fill the viewport on a short page)
-     and lets the box grow with the content. Nothing depended on the definite
-     height — the four other `height: 100%` rules in the CSS are all deep in
-     the tree with their own sized parents. */
+  /* min-height, not height. A sticky element can only travel within its
+     containing block, and a body exactly one viewport tall kept Back to Top
+     from floating past the first screen. */
   min-height: 100%;
-  /* scroll-behavior is on <html>, which is the scrolling element — the copy
-     that used to sit here did nothing. Removed 2026-07-27. */
 
   font-family: var(
     --font-body
@@ -89,74 +75,49 @@ main {
   container: main / inline-size;
 }
 
-/* ONE STANDARD WIDTH (2026-07-27). Every `main` on the site is this box —
-   posts, pages, archives, albums, home. Nothing renders its content band at
-   any other width, so the header rule, the footer rule and the content edges
-   line up on every page type.
-
-   Before this, posts and 22 pages put .container-ideal on `main` itself, so
-   their content band was 665px while listing pages were 1296px — two visibly
-   different site widths depending on which page you landed on. */
+/* One standard width. Every `main` on the site is this box, so the header
+   rule, the footer rule, and the content edges line up on every page. */
 main {
   width: var(--body-width);
   max-width: var(--body-width-max);
   margin-inline: auto;
 }
 
-/* The reading measure is a constraint on PROSE, not a second site width.
-   It now sits on the <article> INSIDE that standard box, centered, so the text
-   still wraps at ~66 characters while its container matches every other page.
-   Widen --measure if the lines should be longer; do not widen this by moving
-   the class back up onto `main`, or the two-widths problem returns.
+/* The reading measure constrains prose; it is not a second site width. It
+   sits on the <article> inside the standard box. Widen --measure for longer
+   lines; do not move this class back onto `main`, or pages split into two
+   widths again.
 
-   [WARNING] Moving this class off `main` broke two things that were scoped to
-   `.container-ideal article` — sidenotes.js's selector and the sidenote CSS
-   below. Both were repointed at `article.post, .container-ideal`. If this
-   class moves again, re-check those. */
+   [WARNING] sidenotes.js and the sidenote rules below select
+   `article.post, .container-ideal`. If this class moves, check both. */
 .container-ideal {
   width: var(--body-width);
   max-width: var(--body-width-ideal);
 
-  /* LEFT of the band, not centered — `0 auto` is margin-left 0, margin-right
-     auto. This is what makes the narrow site width possible: the sidenote
-     gutter lives in the space to the right, and is paid for once instead of
-     being mirrored into dead space on the left. It also puts the prose's left
-     edge exactly on the band edge, which is the line the header rule and the
-     footer rule already draw — and the line the logo is optically aligned to.
-
-     Pages with no sidenotes keep the same left edge, so prose starts in the
-     same place whatever the page. */
+  /* Left of the band, not centered. The sidenote gutter lives in the space
+     to the right and is paid for once, and the prose starts on the same line
+     as the header rule, the footer rule, and the logo, on every page. */
   margin-inline: 0 auto;
 }
 
-/* ---- Font scope: prose follows the reader, INTERFACE does not ----
-   The reader's font (--font-body) applies to all CONTENT — home, pages,
-   articles — via `body` above. Interface is pinned to system sans.
+/* Font scope: prose follows the reader's choice; the interface does not.
 
-   Brajeshwar, 2026-07-27: *"UI Elements such as the PREV | NEXT should
-   always be in the sans-serif system fonts. Making it serif is weird."*
-   The distinction is what the text IS, not where it sits: prose is the
-   reader's to set, controls and labels are the site's. A Prev/Next bar in
-   Libre Baskerville reads as a sentence, which is exactly the confusion.
+   The reader's font (--font-body) reaches all content through `body`.
+   Controls and labels are the site's, and stay in the system sans: a
+   Prev/Next bar set in a serif reads as a sentence. The header and footer
+   are listed whole. Everything else here sits inside `main` and has to opt
+   out by name:
 
-   The header and footer are chrome by position, so they are listed whole.
-   Everything else here sits INSIDE `main`, inheriting the reader's font,
-   and has to opt out by name:
+     .post-nav         previous and next
+     .pill             any segmented selector, such as the /about/ filter
+     .back-to-top-row  a body child, so it inherits --font-body; it holds
+                       only an SVG today, but would not if it gained a label
 
-     .post-nav        previous / next        (added 2026-07-27)
-     .pill            any segmented selector, e.g. the /about/ Life/Work
-                      filter — the appearance panel's copy was already sans
-                      because the panel is, but the timeline's was not
-     .back-to-top-row inserted before <footer>, so it is a BODY child and
-                      inherits --font-body like anything else. It carries
-                      only an SVG today, so this is belt-and-braces — but it
-                      had a font-family until it stopped having a label, and
-                      losing it silently is the pattern this list exists for.
-     figcaption, .sidenote, .post time — labels about content, not content
+   figcaption, .sidenote, and .post time set their own sans.
 
-   [WARNING] Add to this list when adding a control inside `main`. The failure is
+   [WARNING] Add to this list when adding a control inside `main`. The miss is
    silent: it only shows for readers who chose Serif or Sans-Serif, which is
-   not the default, so it will not appear in casual checking. */
+   not the default. */
 header,
 footer,
 .post-nav,
@@ -183,78 +144,44 @@ kbd {
   font-size: var(--step--1);
 }
 
-/* Restrict sizing to the page width. */
+/* Restrict sizing to the page width. `height: auto` undoes an intrinsic or
+   attribute height so `max-width` can scale the element. */
 :where(iframe, img, input, video, select, textarea) {
   height: auto;
   max-width: 100%;
 }
 
-/* [WARNING] NO `height` HERE, AND THAT IS A FIX, NOT AN OMISSION (2026-08-05).
-   This rule used to read `height: auto; width: 100%` and the `height: auto` was
-   quietly fatal: an <audio> element's visible size comes from its shadow-DOM
-   control strip, which the UA stylesheet sizes explicitly (~54px in Chrome).
-   An AUTHOR declaration of `auto` beats any UA declaration regardless of
-   specificity, so the controls had no height to lay out against and the whole
-   player collapsed.
-
-   Measured on the LIVE site before the fix: `getBoundingClientRect().height`
-   was 0 and the computed height was `0px`, with `:where(audio) { height: auto }`
-   the only matched rule setting it. The player was invisible — a reader saw the
-   caption and nothing above it. It had been that way on all three posts that
-   carry audio (/2004/jai-hind-the-national-anthem/,
-   /2007/podcast-interview-with-marissa-mayer-of-google/,
-   /2009/angry-iphone-ringtone/) and nobody could play any of them.
-
-   [WARNING] This is why the sibling rule above lists img/video/iframe and NOT audio.
-   For those, `height: auto` is doing real work — it undoes an intrinsic or
-   attribute height so `max-width: 100%` can scale them. Audio has no intrinsic
-   size to undo; it only has controls, and `auto` erases them. Do not "tidy" it
-   back into that list.
-
-   `width: 100%` stays: it stretches the control strip to the measure instead of
-   leaving it at the UA's default ~300px. */
+/* [WARNING] No `height` here, on purpose. An <audio> element's size comes from
+   its control strip, which the browser sizes explicitly; an author `auto`
+   beats that and collapses the player to zero height, invisible. Do not fold
+   audio back into the list above. `width: 100%` stretches the controls to the
+   measure. */
 :where(audio) {
   width: 100%;
 }
 
-/* Video embeds (mostly YouTube, 16:9). aspect-ratio keeps the ratio correct at
-   any column width — the reading measure is character-based (--measure), so a
-   width-derived pixel height would not hold. */
+/* Video embeds (mostly YouTube, 16:9). The measure is character-based, so
+   aspect-ratio holds the shape where a fixed pixel height would not. */
 iframe {
   aspect-ratio: 16 / 9;
   height: auto;
 }
 
-/* ---- Video and embeds take the CONTENT BAND ---------------------
-   Brajeshwar, 2026-07-27: "For the videos, and embeds such as YouTube iframe,
-   let's have it take up the full width of the posts."
+/* Video and embeds take the content band, the same right-only breakout as
+   wide images (see "Breaking out of the reading column" below), so a video
+   and the images beside it share one width.
 
-   Same right-only breakout as the wide images, and for the same reason: a
-   video held at the 665px measure while the images beside it ran to 1024
-   looked like two different pages. `100cqi` is the band, because `main`
-   declares `container: main / inline-size` — see *Breaking out of the reading
-   column* above.
-
-   Scoped to `main`. A bare `iframe { width: 100cqi }` would resolve against
-   the VIEWPORT anywhere outside a container, which is the full-bleed this
-   avoids everywhere else.
-
-   A video floated with `.left` or `.right` stays out of it and keeps its
-   width attribute (2026-11-28). Stretched to the band, the one in
-   /2025/slow-is-smooth-smooth-is-fast/ floated 1024px wide inside the 665px
-   measure, ran off the left edge, and stood taller than the screen. */
+   Scoped to `main`: outside a container, `100cqi` resolves against the
+   viewport. A video floated with `.left` or `.right` keeps its own width;
+   stretched to the band, it would run off the measure. */
 main :where(iframe, video):not(.left, .right) {
   margin-inline: 0;
   width: 100cqi;
   max-width: 100cqi;
 }
 
-/* Reduced Motion; Remove
- * animations
- * fixed background attachments
- * timed scrolling behaviors
- * transitions
- */
+/* Reduced motion: no animations, fixed backgrounds, smooth scrolling, or
+   transitions. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -289,27 +216,15 @@ h1 {
   font-size: var(--step-3);
 }
 
-/* ---- ONE TITLE TREATMENT, pages and posts alike -----------------
-   Brajeshwar, 2026-08-08: "Make it Uppercase, but thin and condensed.
-   Also carry over that same styling to the posts titles too. So, all
-   titles has the same style."
+/* One title treatment for pages and posts. page.html, album.html, and
+   post.html all set `.page-title`, so there is no second rule to keep in
+   step. The size is one step above h2, so a title outranks the headings
+   under it.
 
-   `.page-title` is set by page.html, album.html and post.html, so a
-   post title and a page title are the same element wearing the same
-   class — there is no second rule to keep in step.
-
-   [WARNING] Condensed is tracking, not a condensed cut, and it has to be.
-   A system face cannot be relied on to carry a width axis, so
-   `font-stretch: condensed` could compute and then do nothing at all. Negative tracking is the only lever that
-   moves, and on uppercase at display size it is the right one anyway:
-   caps are drawn on a wider sidebearing than lowercase, so -0.02em
-   pulls them back to a normal colour rather than actually crushing
-   them.
-
-   The size is --step-3, one step above h2, so a title outranks the
-   headings under it: about twice the body text. It sat at --step-2,
-   level with h2, while the uppercase body sans set the longer titles over
-   three lines; the condensed heading face (2026-11-27) ended that. */
+   [WARNING] "Condensed" is tracking, not `font-stretch`. A system face may
+   carry no width axis, so `font-stretch: condensed` can compute and do
+   nothing. Capitals are drawn with wide sidebearings, so a little negative
+   tracking brings them back to an even color. */
 .page-title {
   font-weight: var(--font-weight-light);
   font-size: var(--step-3);
@@ -318,14 +233,9 @@ h1 {
   text-wrap: balance;
 }
 
-/* ---- A title for screen readers only ------------------------------
-   /archives/ opens with a sticky year strip pinned to the header rule, and a
-   visible title would fight it for the same 40px (2026-08-08). Its h1 is
-   kept for the outline and for screen readers, and painted nowhere.
-
-   The class name is a fossil: this h1 used to appear as a huge vertical
-   word down the left gutter, the "spine", on wide screens. The spine went
-   on 2026-11-15 ("I'm just overdoing it"), from every page that had it. */
+/* A title for screen readers only. /archives/ opens with a sticky year strip
+   that owns the top of the page, so its h1 stays in the outline and is
+   painted nowhere. The name is a fossil of the vertical "spine" title. */
 .spine-only {
   position: absolute;
   width: 1px;
@@ -352,89 +262,45 @@ h6 {
 }
 
 /* ---- Heading anchors -----------------------------------------------
-   assets/scripts/anchors.js prepends <a class="headerlink">§</a> to post
-   headings, /about/ period headings and /now/ year headings, so any of them
-   can be linked to directly. Hidden until the heading is hovered or the link
-   itself is focused, and pulled into the left margin so it never reflows the
-   text it belongs to.
+   assets/scripts/anchors.js prepends <a class="headerlink">#</a> to the
+   headings it links. It stays hidden until the heading is hovered or the
+   link focused, and hangs in the left margin so it never reflows the text.
 
-   [WARNING] ONE COPY, HERE, SINCE 2026-07-27 — and it belongs in base for a reason
-   worth not re-litigating. There used to be three (post.css, timeline.css,
-   now.css), each carrying a comment explaining that the bundles "are never
-   loaded together" so a shared rule would have to be promoted to base and
-   charged to all ~1,456 pages. Every stylesheet ships to every page now, so
-   that cost is imaginary and the three copies were just three copies.
+   [WARNING] Keep one copy, here. It was once copied into three stylesheets,
+   and when one copy was lost every post showed a bare, permanent mark.
+   The selector needs no context prefix: only that one script writes the
+   class. */
 
-   [WARNING] AND THE POST COPY WAS ALREADY GONE. It was deleted by accident in
-   22cb3522 (the code/cards split, which removed 225 lines from post.css and
-   moved this nowhere), so every post with an h2 or lower rendered a bare,
-   permanently visible, underlined § jammed against the heading text — 453
-   posts. Caught before it shipped. That is the argument against hand-copied
-   blocks in one line: the copies do not drift apart loudly, they drift apart
-   silently.
-
-   No context prefix on the selector. The class is written by exactly one
-   script and appears nowhere else in the site, so scoping it would only
-   invite a fourth copy the next time a page type wants one. */
-
-/* The positioning context the absolute § needs. `:has(> .headerlink)` gives it
-   to a heading ONLY once the script has actually put an anchor in it, which
-   covers all three page types at once and adds nothing to a heading without
-   one. The old version was a hand-listed `.post > h2, .post > h3, …` block,
-   deleted in the same accident, and it would have needed a fourth entry for
-   every new page type. `:has()` is already the bar this site sets — the whole
-   /about/ filter is built on it. */
+/* The positioning context, given only to a heading the script has actually
+   anchored, so one rule covers every page type. */
 :is(h1, h2, h3, h4, h5, h6):has(> .headerlink) {
   position: relative;
 }
 
-/* [WARNING] SIZED IN rem, NOT INHERITED (2026-08-09: "The anchor icon is too verbose
-   now … cleaner and simpler, more subtle, smaller but still visible").
+/* Sized in rem, not inherited: the same modest mark on an h2 as on an h6.
 
-   It used to be a `§` at the heading's own size, so on an --step-2 entry it
-   rendered at 31px — a bigger, louder glyph than the words it was marking. And
-   /about/ went from one anchor to twenty-three when periods and entries both
-   became headings, which is what made the size impossible to ignore.
-
-   So: a `#`, the ordinary web convention for an anchor and a simpler shape
-   than `§`; pinned to --step--1 so it is the same modest size on an h2 and an
-   h6; and positioned in rem rather than em so it sits at a constant distance
-   from the text instead of drifting with the heading it belongs to.
-
-   [WARNING] The offsets MUST be rem. In `em` they resolve against the LINK's own
-   font-size, which this rule now sets — so `left: -1em` would put the anchor
-   about 16px out on every heading, tucking it under an --step-2 title. */
+   [WARNING] The offsets must be rem too. In em they resolve against the
+   link's own font-size, which this rule sets, and the mark would tuck under
+   a large heading. */
 .headerlink {
   position: absolute;
 
-  /* [WARNING] top/bottom 0 IS THE HIT AREA — it stretches the link to the FULL height
-     of the heading rather than the ~19px its own 16px line box would give
-     (2026-08-09: "Make it easier to click by making its hit area the same as
-     the height of the heading"). On an --step-2 entry that is 37.5px of target
-     instead of 19px, for a glyph that has not changed size at all.
-
-     `line-height: inherit` was the obvious way and does NOT work: this rule
-     sets its own font-size, and a unitless line-height inherits as the NUMBER,
-     so 1.2 resolved against 16px, not against the heading's 31px. */
+  /* [WARNING] top and bottom 0 are the hit area: the link stretches to the
+     full height of the heading. `line-height: inherit` does not do it,
+     because a unitless line-height inherits as a number and resolves against
+     this rule's smaller font-size. */
   top: 0;
   bottom: 0;
 
-  /* [WARNING] THE GAP IS A TOKEN, NOT A MAGIC OFFSET. `left` is derived so that the
-     box's right edge lands exactly --space-3xs (5px) short of the text, which
-     is the site's smallest spacing step. Nudging this by eye is what produced
-     4px, then 2px ("too close to the titles"), then this — a distance on the
-     rhythm instead of a number someone liked.
-
-     Change --headerlink-width and the gap holds; change --space-3xs and the
-     anchor moves with every other 3xs gap on the site. */
+  /* The gap is a token, not a nudge: `left` puts the box's right edge
+     --space-3xs short of the text, the site's smallest step. Change the width
+     and the gap holds. */
   --headerlink-width: 1.25rem;
   left: calc((var(--headerlink-width) + var(--space-3xs)) * -1);
   width: var(--headerlink-width);
 
-  /* Centres the glyph in that tall box, so it sits on the heading's middle
-     rather than its top, and pins it to the RIGHT edge — which is what puts it
-     close to the words instead of adrift in the margin. Together with `left`
-     above this leaves about 2px of air. */
+  /* Centers the glyph on the heading's middle and pins it to the right edge,
+     close to the words rather than adrift in the margin. */
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -465,103 +331,32 @@ h6 {
   }
 }
 
-/* [WARNING] :where() IS LOAD-BEARING HERE, added 2026-07-27. It makes these rules
-   zero-specificity, so ANY component rule beats them.
+/* Links.
 
-   Without it these are (0,1,1) — an element plus a pseudo-class — which is
-   higher than a plain single class. Every piece of chrome that happens to be
-   a link therefore LOST its own color the moment it was visited, and took
-   --text-color-link instead. That is --color-accent: gray-900 by default, so
-   the symptom was "this went slightly too dark" rather than anything obviously
-   broken, and it became a wrong hue outright for any reader who picked an
-   accent.
+   [WARNING] :where() is load-bearing. It makes these defaults zero-specificity,
+   so any component rule beats them. Without it, `a:visited` weighs (0,1,1),
+   more than a single class, and every chrome link (nav, Prev/Next, heading
+   anchors, header tools, search results) took the link color once visited.
+   A default should be the easiest thing in the cascade to override.
 
-   Found by audit, not by eye, and it was everywhere: the header nav
-   (`site-nav a`, 0,0,2), PREV/NEXT (`.post-nav__link`, 0,1,0), the § heading
-   anchors (`.headerlink`, 0,1,0), the header tools (`.icon-button`, 0,1,0),
-   the homepage book list (`home-books li a`, 0,0,3) and the search results
-   (`.pagefind-modular-list-link`, 0,1,0). Every one of those is a link a
-   reader visits by definition, so the bug was permanent once triggered.
-   (`home-books li a` no longer exists — the homepage rebuild on 2026-07-31
-   replaced it with `.strip__link`, which is covered by the same `:where()`
-   fix below. Left in the list because this is the record of what the audit
-   found, not an inventory of what is on the page today.)
+   The underline is the whole affordance on this site, so rest and hover must
+   differ visibly. The room is in the resting state: a 50% mix of the
+   foreground stays above the 3:1 non-text contrast threshold and leaves hover
+   somewhere to go. Both states share the hairline thickness; the change is
+   carried by color alone.
 
-   Patching each with its own `:visited` was the alternative. This is better:
-   it removes the cause instead of the instances, and it stops the next
-   chrome link from arriving with the same bug. A DEFAULT should be the
-   easiest thing in the cascade to override, which is exactly what :where()
-   says.
+   [WARNING] Hover goes to --text-color, not --color-accent. Nord's accent is a
+   mid-tone blue, and hovering to it barely changes anything there.
+   --text-color is the one token at the far end of the contrast range in
+   every palette. The text darkens the same way: from --text-color-link (the
+   accent, or a step lighter than body text) to --text-color.
 
-   [WARNING] Only `color` was ever affected. Browsers restrict :visited styling to a
-   short list of color properties, so the `text-decoration` here never leaked
-   into visited state — and `.post-nav__link:hover` already re-states
-   `text-decoration: none` at (0,2,0), so hover was covered too. The blast
-   radius of this change is color, on the rules listed above, and nothing
-   else: everything at (0,1,1) or higher already won and is untouched. */
-/* [WARNING] THE UNDERLINE IS THE WHOLE AFFORDANCE ON THIS SITE, so the gap between
-   resting and hover has to be big enough to see. Brajeshwar 2026-08-01: "I see
-   no difference between the normal hyperlink and hover/active."
+   `:focus-visible` joins hover because keyboard users have no other link
+   focus style.
 
-   He was right, and the cause was not the one it looks like. There WAS always a
-   difference — resting on --text-color-lower, hover on --text-color — but
-   measured on the page it came to 1.91:1 between the two states, painted on a
-   0.8px line that renders as 1.6 device pixels. --text-color-lower is
-   rgb(64,64,64) against a rgb(229) page: 8.23:1, where the body text itself is
-   15.72:1. The resting underline was nearly as dark as the words above it, so
-   there was almost nowhere for hover to go.
-
-   The fix is to LIGHTEN the resting state rather than darken the hover, which
-   is where the room actually is. A 50% mix of the foreground lands at 3.14:1
-   against the page — still over the 3:1 WCAG non-text threshold, so it reads as
-   an affordance — and the jump to hover roughly doubles everywhere. Measured
-   across all six palette and mode combinations:
-
-     default light   1.91x → 5.01x      nord light   1.87x → 4.20x
-     default dark    1.42x → 3.40x      nord dark    1.25x → 2.78x
-     eink    light   2.61x → 5.19x      eink dark    2.13x → 3.43x
-
-   [WARNING] HOVER GOES TO --text-color, NOT --color-accent, AND THAT WAS TESTED.
-   Brajeshwar suggested "perhaps use the darkest accent we have", which is the
-   obvious move and fails on one palette: nord's accent is a mid-tone blue at
-   3.31:1 light and 5.03:1 dark, so hovering would have moved 1.2x and 1.5x
-   there — no better than the bug being fixed. --text-color is the only token
-   guaranteed to be the far end of the contrast range in every palette.
-
-   Thickness was 1px resting, 2px hover from 2026-08-01 to 2026-08-02 — "at
-   dpr 2 that is a clean 2 to 4 device pixels", chosen so hover changed
-   something even at dpr 1, where the older 0.8/1 pair rounded to the same
-   pixel and changed nothing. REVERSED 2026-08-02, Brajeshwar: "I like the
-   darker color for all hover underlines/border, but they seem to be too
-   thick… standardize across all such behavior." Both states now sit on
-   --border-size-hairline (0.5px — see config.scss for why not the literal
-   0.1pt he floated) and the state change is carried by COLOR alone. That
-   is safe where the 2026-08-01 bug was not, because that bug was equal
-   thickness AND near-equal color; the color half is fixed above — the
-   jump is 1.9x-5x in every palette/mode, thick line or thin.
-
-   `:focus-visible` joins hover here because it had NO link style of its own —
-   greppable, there is no other focus-visible rule in this file — so keyboard
-   users got the resting underline and no feedback whatsoever.
-
-   THE TEXT ITSELF DARKENS ON HOVER TOO (2026-08-02). Brajeshwar: "the text
-   don't change color. I think we should make the text darker or more
-   accented across hyperlinks." The room was already there: rest sits on
-   --text-color-link (→ --color-accent → gray-900 by default, ONE step
-   lighter than the gray-950 body text; an accent hue if the reader chose
-   one), so hover steps to --text-color — the same "only token guaranteed
-   to be the far end in every palette" reasoning as the underline above.
-   For a reader with a color accent the link rests IN the accent and
-   darkens to full text on hover: "darker or more accented", both.
-
-   The homepage toc rows get the right scoping for free, and it is worth
-   knowing WHY before restyling them: the row's <a> wraps title, leader
-   AND date, but .toc__date and .toc__leader set their own colors, so the
-   anchor's hover color reaches only the title by inheritance ("just the
-   titles would be nicer, without highlighting the dates"). The archives
-   anchors contain nothing but the title. Neither page needed a rule of
-   its own — if a future toc child should NOT darken, give it an explicit
-   color like the date has. */
+   The homepage toc rows darken only their titles, because .toc__date and
+   .toc__leader set their own colors. A toc child that should not darken
+   needs an explicit color of its own. */
 :where(a, a:visited) {
   color: var(--text-color-link);
   text-decoration: underline;
@@ -577,28 +372,17 @@ h6 {
   text-decoration-thickness: var(--border-size-hairline);
 }
 
-/* Blockquote — Yale e360 style: no background, a quiet left rule, spacing does
-   the separating. See _docs/inspirations.md (Yale e360). The width breakout
-   that goes with this lives in post.scss, because it is post-only.
+/* Blockquote, after Yale e360: no background, a quiet left rule, and spacing
+   to set it apart (see _docs/inspirations.md). The width breakout is
+   post-only and lives in post.scss.
 
-   ACCENT, 2026-07-28 (Brajeshwar: "I'm also good with introducing accent
-   color here", after e360's coral pull quotes). The rule takes
-   --color-accent, NOT a hardcoded hue. themes.scss is explicit that the base
-   is monotone and --color-accent resolves to a gray until someone opts into a
-   hue via the appearance panel's data-accent axis — so this reads as e360's
-   coral for a reader who chose an accent and changes nothing for everyone
-   else. Writing a literal color here would have shipped hue to people who
-   deliberately have none, and would have been the only hardcoded color
-   outside themes.scss.
-
-   The rule is also the ONLY thing that carries the accent. Coloring the quote
-   TEXT was the other option and is wrong at this scale: this fires on all 193
-   blockquotes across 176 posts with no per-quote opt-out (guardrail 1 — no
-   content edits), and e360 uses its coral editorially, a few times an article. */
+   The rule takes --color-accent, which is a gray until a reader picks a hue,
+   so readers who chose no color get none. Only the rule carries the accent:
+   coloring the text of every quote in the archive would be far louder than
+   e360's occasional editorial use. */
 blockquote {
-  /* --space-l, up from --space-m: once a quote breaks the measure it reads as
-     a display element, and a display element that is only --space-m from the
-     paragraph above looks like it is still part of it. */
+  /* Once a quote breaks the measure it reads as a display element, and needs
+     more air above it than a paragraph does. */
   margin: var(--space-l) 0;
   padding: var(--space-2xs) 0 var(--space-2xs) var(--space-m);
 
@@ -610,18 +394,9 @@ blockquote {
 
   color: var(--text-muted);
 
-  /* [WARNING] --border-size-small is 3px; --border-size is 1px. The names are INVERTED
-     and there is no reading of "small" that makes 3 < 1. Everything else in the
-     repo uses --border-size-small for focus outlines, where thicker is the
-     point, so the value is right and only the name lies. This rule wants the
-     heavier of the two — it is the quote's only marker — and briefly did not:
-     swapping to --border-size on 2026-07-28 to "bump it for presence" cut it
-     from 3px to 1px instead. Do not touch this without reading config.scss:202.
-
-     The color change hid the mistake. On eink dark the old --rule resolved to
-     --color-border, a 10%-opacity ghost at 1.10:1 against the page — so the
-     3px bar was effectively invisible, and 1px of solid accent at 11.98:1 still
-     looked like an improvement. Contrast went up 10x while the ink halved. */
+  /* [WARNING] The names are inverted: --border-size-small is 3px and
+     --border-size is 1px. This rule wants the heavier one, since the rule is
+     the quote's only marker. Read config.scss before swapping it. */
   border-left: var(--border-size-small) var(--border-style) var(--color-accent);
 }
 
@@ -648,12 +423,9 @@ pre {
 
 /* Inline code, <mark>, and the .mark utility share one chip treatment.
 
-   [WARNING] `:not(pre) > code`, not `code.language-plaintext` (changed 2026-07-27).
-   Kramdown only adds `class="language-plaintext"` while a syntax highlighter
-   is active; with Rouge disabled it emits a bare `<code>`, and the old
-   selector silently stopped matching — inline code lost its chip on every
-   post that had any. Matching the ELEMENT and excluding the one inside `pre`
-   is what the rule always meant, and it holds either way. */
+   [WARNING] `:not(pre) > code`, not `code.language-plaintext`. kramdown adds
+   that class only while a syntax highlighter is active; without one it emits
+   a bare <code>, and a class selector silently stops matching. */
 :not(pre) > code,
 mark,
 .mark {
@@ -682,15 +454,6 @@ aside,
   background: var(--bg-color-low);
   border-radius: var(--border-radius);
 }
-
-/* aside.left / aside.right were here — floated pull-quotes at -10vw.
-   Removed 2026-07-27: zero uses across all 1,456 built pages. The
-   full-width reset that went with them is gone too, since there is
-   nothing left to reset.
-   NOTE sidenotes.js still lists `aside.right, .aside.right` among the
-   wide media it dodges when placing notes. That is left in on purpose —
-   it is a querySelectorAll that currently matches nothing and costs
-   nothing, and it is the right behavior if one is ever authored. */
 
 li::marker {
   color: var(--text-color-low);
@@ -760,36 +523,18 @@ tbody tr:nth-child(even) {
 
 /* ---- Images ---------------------------------------------------- */
 
-/*
- * TBD:
- * 1. I seem have reset the size somewhere along the cascade fix them without the !important
- * 2. "media.css" —Move/combine this as part of a common media style (images, audio, and video)
- */
-
 video {
-  object-fit: fill; /* set poster same size as video but distorts aspect-radio */
-  /* object-fit: cover; */ /* set poster same size as video but cuts off to maintain aspect-radio */
+  object-fit: fill; /* the poster fills the frame, at the cost of its aspect ratio */
 }
 
-/* ---- Rounded corners on content media ---------------------------
-   Brajeshwar, 2026-07-27: "I like smooth rounded corners for images and even
-   videos. Can we add the starting rounded corner radius."
+/* Rounded corners on content media, at the same --border-radius the chrome
+   uses. `:where()` keeps the rule at (0,0,1), so album cards, the gallery,
+   or anything else with an opinion overrides it without !important.
 
-   `--border-radius` (7px) — the starting step, the same one the appearance
-   panel, the search palette and the prev/next bar already use, so media
-   matches the chrome rather than inventing a second curve.
-
-   `:where()` on purpose: it contributes NOTHING to specificity, so the whole
-   rule weighs (0,0,1) and anything with an opinion — album cards, the gallery,
-   a future avatar — overrides it without needing !important or a longer
-   selector. A default, not a decree.
-
-   Scoped to `main`, so it cannot reach the header logo or the footer icons.
-   `photo-cover` is deliberately NOT included: it is a full-bleed element that
-   runs to the viewport edge, and a rounded corner against the edge of the
-   window reads as a rendering fault rather than as a curve. That holds only
-   while it IS full-bleed — past 1600px it stops growing and post.css gives it
-   this same radius. The exclusion is width-gated, not absolute. */
+   Scoped to `main`, so it never reaches the header logo or footer icons.
+   <photo-cover> is left out while it runs to the window edge, where a curve
+   reads as a rendering fault; past 1600px it stops growing, and post.scss
+   gives it this radius. */
 main :where(img, video, iframe) {
   border-radius: var(--border-radius);
 }
@@ -837,20 +582,11 @@ figure img {
   width: 100%;
 }
 
-/* The caption is as wide as the figure it belongs to (Brajeshwar,
-   2026-07-27: "make the figcaption the same width as the FIGURE
-   container").
-
-   It used to be `max-width: --body-width-ideal; margin: 0 auto` — capped at
-   the reading measure and centered inside its figure. That was invisible
-   while every figure was column-width, and wrong the moment wide media
-   started breaking out to the band: a 1024px figure got a 665px caption,
-   centered, so the caption's rule sat inset from both edges of the image
-   above it and lined up with nothing.
-
-   Full width of the parent instead, so the caption's underline always
-   tracks the figure's own edges. A caption is a label for a specific
-   object, not body prose, so it takes that object's measure. */
+/* A caption is as wide as its figure, so its rule tracks the edges of the
+   image above it, even when the figure breaks out to the band. A caption
+   labels an object; it takes that object's measure, not the prose's. The two
+   exceptions are bleeds: the gallery caption below, and photo-cover's in
+   post.scss. */
 figcaption {
   margin: 0;
   padding: var(--space-2xs) 0;
@@ -861,64 +597,28 @@ figcaption {
   border-bottom: var(--border-size) var(--border-style) var(--rule);
 }
 
-/* figcaption.center / .right were here. Removed 2026-07-27: zero uses
-   across all 1,456 built pages. Left alignment is the default and the
-   only one in use. */
-
 /* ---- Breaking out of the reading column -------------------------
-   THE RULE (Brajeshwar, 2026-07-27): "no contents can go beyond the left
-   container. If we are extending it, then we will do it to the right, so
-   it is still within the body width."
+   Nothing goes past the article's left edge. A wide element keeps that edge,
+   the line the prose, the header rule, and the footer rule all start from,
+   and grows to the right, stopping at the content band.
 
-   So a wide image keeps the article's LEFT edge — the same line the prose,
-   the header rule and the footer rule all start from — and grows to the
-   RIGHT, stopping at the content band. It never enters the left margin and
-   never exceeds the site width.
-
-   The mechanism is `100cqi`, not the old `100vw` + negative-margin +
-   translateX dance. `main` declares `container: main / inline-size`
-   (see above), so inside an article 1cqi is 1% of THE BAND — exactly the
-   box these should fill. That makes the idiom two lines:
+   `main` declares `container: main / inline-size`, so inside an article
+   `100cqi` is the band, exactly:
 
        margin-inline: 0;      keep the left edge
        width: 100cqi;         grow right, to the band and no further
 
-   and it needs no viewport arithmetic, so it cannot drift when the site
-   width changes, and it does not have to know about scrollbars — 100vw
-   includes the scrollbar and 100cqi does not, which is why the old version
-   could overhang by a few px on Windows.
+   No viewport arithmetic, so nothing drifts when the site width changes, and
+   unlike `100vw` it excludes the scrollbar.
 
-   What it replaced, for the record:
-       margin-inline: calc(50% - 50vw);
-       width: 100vw;
-       transform: translateX(calc(50vw - 50%));
-   That made the element viewport-wide and re-centered it, so it spilled
-   equally into BOTH margins — including the left one, which on this
-   asymmetric layout is the page's alignment edge.
+   `.large` and `.full` are one behavior under two names; the archive uses
+   both. `.large` stays in the flow below bp.$small, where there is nothing to
+   break out of. `.full` breaks out at every width, which on a phone is the
+   band anyway.
 
-   [WARNING] These now sit in the sidenote gutter. That is already handled:
-   sidenotes.js `collectObstacles()` looks for `.full, .large, .gallery`
-   and pushes any overlapping note below them.
+   These sit in the sidenote gutter: sidenotes.js `collectObstacles()` finds
+   `.full, .large, .gallery` and moves any overlapping note below them.
    ------------------------------------------------------------------ */
-/* ONE WIDTH. `.large` and `.full` both go to the band, and the band is what
-   the header, the footer and `main` already measure — so a wide image, the
-   header rule and the footer rule all end on the same line.
-
-   `.large` was a middle step at --image-width-max (60rem/960px), 64px short
-   of the band's 1024. Brajeshwar, 2026-07-27: *"The full width of the
-   content, such as in the articles, is not the same the header, footer, etc.
-   They should all be the same width."* That 64px was the whole complaint —
-   everything else on the page already agreed. A middle step is only worth
-   having if someone chose it; this one was left over from when breakouts
-   were viewport-relative and the band did not exist as a concept.
-
-   The two classes are now identical. Both are kept because both are in the
-   content (24 `.full`, 58 `.large` across the archive) and content is not
-   ours to edit — but there is one behavior to maintain, not two.
-
-   `.large` keeps its breakpoint: below bp.$small there is no room to
-   break out of, so it stays in the flow. `.full` breaks out at every width,
-   which on a phone means the band, which means no visible change. */
 @media (min-width: bp.$small) {
   figure.large,
   img.large {
@@ -935,56 +635,29 @@ img.full {
   max-width: 100cqi;
 }
 
-/* (`figure.full figcaption, figure.large figcaption { padding-inline: 0 }`
-   was here. Removed 2026-07-27 — the base figcaption rule above already
-   sets `padding: X 0`, so the inline padding was 0 for every caption and
-   this restated it. It was there to compensate for the centering that is
-   now gone.) */
-
 /* ---- The image gallery: past the band, capped at 1600px ---------
-   Brajeshwar, 2026-08-02: "For any container with the class 'gallery',
-   extend beyond the body width until our max guardrail of 1600px. As we
-   are already doing masonry, can we re-use that."
-
-   `.gallery` is authored in the CONTENT — five posts (2010-2024) plus the
-   styleguide wrap images in it, so the markup arrives in two shapes and
-   neither is ours to edit (guardrail 1):
+   `.gallery` is authored in the content, so the markup arrives in two shapes,
+   neither ours to edit:
 
      div.gallery > ul > li > a > img       Markdown list under markdown="1"
-     div.gallery > ul > li > img           raw HTML list (tape-cassette)
+     div.gallery > ul > li > img           raw HTML list
 
-   The rules meet both — and any OTHER element carrying the class, since
-   the ask was "any container": the bleed sits on `.gallery` itself,
-   whatever the element; the masonry sits on the <ul> when there is one.
-   A figure.gallery would get the width and no columns. One existed while
-   this was being built — the phone post — and Brajeshwar moved it to
-   `.large` the same hour, in his own tree: one captioned picture reads as
-   a wide figure, not a photo wall. The figure support stays, tested,
-   for the next time the distinction goes the other way.
+   The bleed sits on `.gallery` itself, whatever the element; the masonry
+   sits on the <ul> when there is one. A figure.gallery gets the width and no
+   columns.
 
-   THE BLEED — the FOURTH user of --body-width-full, joining <photo-cover>
-   and the two home strips; config.scss's list on the token is updated to
-   match. Same shape as the strips: centered on the page, the viewport
-   wide, never past 1600px. photo-cover gets this with `width: 100%`
-   because it is `main`'s SIBLING and resolves against <body>; a gallery is
-   INSIDE the article, whose box is the 665px measure, so the escape uses
-   `main`'s own units instead. `50cqi` is the band's midpoint, and the band
-   is centered in the body, so `50cqi - bleed/2` places a body-centered box
-   from inside any descendant of `main` — no viewport arithmetic against
-   the article's own width, which is the dance styles.md §6 retired.
+   The bleed is the viewport, never past --body-width-full, centered on the
+   page. A gallery sits inside the article, so it escapes in `main`'s units:
+   `50cqi` is the band's midpoint, and the band is centered in the body, so
+   `50cqi - bleed / 2` places a body-centered box from inside the article.
 
-   [WARNING] The anchor is the article sitting FLUSH on the band's left edge —
-   margin-left 0 and no padding anywhere between `main` and the gallery.
-   If articles ever gain inline padding, every gallery drifts by it.
+   [WARNING] This assumes the article sits flush on the band's left edge, with
+   no padding between `main` and the gallery. Give articles inline padding
+   and every gallery drifts by it.
 
-   [WARNING] `100vw` INCLUDES THE SCROLLBAR; the body does not. Below 1600px the
-   bleed is 100vw, so the box pokes half a scrollbar past each body edge
-   and would hand the whole document a sideways scroll. The html/body clip
-   at the end of this block absorbs it.
-
-   Sidenotes already know: collectObstacles() in sidenotes.js has listed
-   `.gallery` among the wide elements all along, so a note that would land
-   beside a gallery moves below it instead. */
+   [WARNING] `100vw` includes the scrollbar and the body does not, so below
+   1600px the box overhangs by half a scrollbar on each side. The html and
+   body clip at the end of this block absorbs it. */
 .gallery {
   --gallery-bleed: min(100vw, var(--body-width-full));
 
@@ -994,23 +667,15 @@ img.full {
   margin-block: var(--space-m);
 }
 
-/* The masonry, reused from /album/ — same technique, same numbers, for the
-   same reason: multi-column is the only masonry CSS can do today, and it
-   does the one thing a photo wall needs — every image at its own height,
-   nothing cropped. The full reasoning, and the reading-order trade-off
-   (which matters even less here than on /album/ — a post gallery is
-   browsed, not read in sequence), lives with `.card-grid--masonry` in
-   page.scss; read it there rather than trusting a summary.
+/* The masonry from /album/: multi-column, the one masonry CSS can do today,
+   with every image at its own height and nothing cropped. The reasoning is
+   with `.card-grid--masonry` in page.scss.
 
-   Deliberately NOT shared selectors with that block: the album rules are
-   welded to the card-grid include's markup and its 225x300 fallback hints
-   (the aspect-ratio warning in page.scss). Gallery images carry no
-   width/height attributes at all, so none of that machinery applies —
-   three overlapping declarations are cheaper than coupling this to a rule
-   whose warnings are about somebody else's markup.
+   Not shared with that block: those rules are tied to the card-grid markup
+   and its size hints, and gallery images carry no width or height at all.
+   Three repeated declarations are cheaper than the coupling.
 
-   The <ul> is a plain Markdown or hand-written list, so it brings bullets
-   and indentation that must go. */
+   The <ul> is a plain list, so its bullets and indent go. */
 .gallery > ul {
   list-style: none;
   margin: 0;
@@ -1034,35 +699,20 @@ img.full {
   height: auto;
 }
 
-/* A gallery's caption comes back to the BAND, like photo-cover's does and
-   for its reason: the image is a bleed and the caption is text, so the
-   caption lines up with the page rather than with the flourish it labels.
-   Measured 2026-08-02, on the figure.gallery the phone post briefly
-   carried: without this rule its caption ran the full 1512px viewport,
-   flush against x=0 — a ~200-character line starting on an edge no other
-   text on the site touches. That figure is `.large` now, so no caption in
-   the archive hits this rule today; it stays because the bleed without it
-   is a trap that measurement already sprang once. The general "a caption
-   is as wide as its figure" rule in the figcaption comment above has TWO
-   exceptions now, both of them bleeds; photo-cover__desc's comment in
-   post.scss says so too.
-
-   The gallery box and the band are both centered on the body, so plain
-   auto margins land this exactly on the band; min() keeps it from
-   EXCEEDING the figure on viewports narrower than the band, where the
-   caption simply matches the bleed again. */
+/* A gallery's caption comes back to the band: the image is a bleed, the
+   caption is text, and text lines up with the page. Without this a caption
+   would run the full viewport, flush against its left edge. The gallery and
+   the band are both centered on the body, so auto margins land it on the
+   band; min() keeps it within the bleed on narrower screens. */
 .gallery figcaption {
   width: min(100%, var(--body-width-max));
   margin-inline: auto;
 }
 
-/* [WARNING] The counterweight to the bleed, without which every sub-1600px
-   viewport scrolls sideways by a scrollbar's width. `clip` and never
-   `hidden`, on BOTH html and body — `hidden` creates a scroll container,
-   which becomes the scroll context for the sticky site header and pins it
-   to the document instead of the viewport; and body alone measurably fails
-   to reach the viewport. The full write-up is on `body:has(home-container)`
-   in home.scss; this is the same rule, scoped to pages holding a gallery. */
+/* [WARNING] The counterweight to the bleed. Without it every viewport under
+   1600px scrolls sideways by a scrollbar's width. Why `clip` and both
+   elements is on `body:has(home-container)` in home.scss; this is the same
+   rule, for pages that hold a gallery. */
 html:has(.gallery),
 body:has(.gallery) {
   overflow-x: clip;
@@ -1095,11 +745,11 @@ body:has(.gallery) {
   content: '\21B5';
 }
 
-/* ===== Tufte sidenotes (Phase 2) — see _docs/sidenotes.md ==================
-   Progressive enhancement: with JS off (or on narrow screens) the .footnotes
-   block above renders normally at the article foot. On wide screens
-   sidenotes.js adds .has-sidenotes to the article, hides that block, and places
-   an <aside class="sidenote"> in the right margin aligned to each reference. */
+/* Tufte sidenotes; see _docs/sidenotes.md.
+   With JS off, or on narrow screens, the .footnotes block above renders at
+   the article's foot. On wide screens sidenotes.js adds .has-sidenotes to the
+   article, hides that block, and places an <aside class="sidenote"> in the
+   right margin beside each reference. */
 
 .has-sidenotes {
   position: relative; /* positioning context for the asides */
@@ -1111,31 +761,17 @@ body:has(.gallery) {
 
 .sidenote {
   position: absolute;
-  /* RIGHT-ANCHORED to the band's right edge (2026-11-05), not `left: 100%`.
-     Brajeshwar: "the sidenotes looks like being pushed to the left and not in
-     alignment to the right edge!" Hung off the column, a full 256px note ended
-     47px short of the band — the "breathing room" in config.scss's 1024px sum —
-     so its right edge matched nothing, while the header rule and footer rule
-     above and below it both ran on to the band's edge. Now the note ends on
-     that same line, and the spare 47px goes into the gap beside the column.
-     Where the gutter is tight the width formula below already fills it, and
-     the two placements are the same.
-     `right` is measured from the article's right edge, which sits
-     (band − 100%) inside the band's, hence the negation. With `left: auto`
-     the `margin-left` gap is ignored for placement; it still documents the
-     minimum, and gutterFits() enforces it. */
+  /* Anchored to the band's right edge, so a note ends on the same line as
+     the header and footer rules, and any spare room goes into the gap beside
+     the column. `right` is measured from the article's right edge, which sits
+     (band - 100%) inside the band's, hence the negation. With `left: auto`
+     the margin-left gap no longer places the note; it records the minimum,
+     which gutterFits() enforces. */
   left: auto;
   right: calc(100% - min(96vw, var(--body-width-max)));
-  /* Fluid width: at most --sidenote-width, but never past THE CONTENT BAND.
-     Measured against the band — min(96vw, --body-width-max) — not the raw
-     viewport, which let notes drift into the margin outside the band where they
-     aligned with nothing.
-
-     NO `/ 2` any more. That halving assumed a CENTERED column, splitting the
-     leftover between two margins. The article is left-aligned in the band now,
-     so the whole leftover is the gutter: band − column − gap. Leaving the
-     divide in would have starved every note to half its room.
-     100% here = the reading column's width. */
+  /* At most --sidenote-width, and never past the content band. The article
+     is left-aligned in the band, so the whole leftover is the gutter:
+     band - column - gap. Here 100% is the column's width. */
   width: min(
     var(--sidenote-width),
     calc(min(96vw, var(--body-width-max)) - 100% - var(--sidenote-gap))
@@ -1197,10 +833,9 @@ body:has(.gallery) {
   color: var(--text-muted);
 }
 
-/* ===== Aresluna-inspired wayfinding — see _docs/inspirations.md ======
-   Cross-focus: sidenotes.js toggles .sidenote-focus on the article and
-   .is-active on the matching reference + sidenote pair. The pair lights up;
-   every other sidenote dims. */
+/* Cross-focus, after Aresluna (see _docs/inspirations.md). sidenotes.js
+   toggles .sidenote-focus on the article and .is-active on the matching
+   reference and note. The pair lights up; every other note dims. */
 
 .sidenote {
   transition:
@@ -1223,10 +858,10 @@ sup[id^='fnref'].is-open a {
   border-radius: var(--border-radius-tiny);
 }
 
-/* Reveal-in-place: on narrow screens (sidenotes folded back) a tapped
-   reference opens its note as this inline panel right below the current
-   block; tapping the panel dismisses it. An <aside>, so reset the generic
-   aside box treatment the same way .sidenote does. */
+/* Reveal in place: on narrow screens, where sidenotes fold back, a tapped
+   reference opens its note as this panel below the current block, and a tap
+   on the panel closes it. It is an <aside>, so the generic aside box is
+   reset here as it is for .sidenote. */
 
 .sidenote-inline {
   margin: var(--space-2xs) 0 var(--space-xs);
@@ -1278,33 +913,21 @@ sup[id^='fnref'].is-open a {
 }
 
 /* ---- External-link mark ----------------------------------------------
-   A tiny ↗ appended to a link that leaves the site. Added 2026-09-01 with
-   the "albums" link, which is the first navigation label on this site that
-   points somewhere else: every other item in the footer and the home strip
-   headings go to a page here, so a reader had no reason to expect one of
-   them to open a new tab. The mark is the warning that it will.
+   A small ↗ after a link that leaves the site and opens a new tab, so a
+   reader is not surprised by it.
 
-   [WARNING] THE CLASS IS ON THE SVG ITSELF, in _includes/icons/external.svg, not on
-   a wrapper. Every other glyph is sized by an ancestor selector
-   (`site-tools svg`, `.footer-social svg`) because each lives in exactly one
-   place. This one is emitted in two — the footer nav and a strip heading —
-   at two different font sizes, and wants identical treatment in both. A
-   class it carries with it is one rule instead of two, and no wrapper span.
+   The class is on the SVG itself (_includes/icons/external.svg). The mark
+   appears in more than one place at different sizes and wants the same
+   treatment in each, so it carries its own class rather than relying on an
+   ancestor selector. Sized in em, because it is punctuation on a word and
+   should scale with the word; 0.72em sits just under cap height.
 
-   `em`, not px, for the same reason: it is punctuation attached to a word,
-   so it should scale with the word rather than be re-specified per caller.
-   0.72em lands it a shade under cap-height, which is the "subtle" this was
-   asked for — it should be findable, not announced.
+   [WARNING] The SVG is aria-hidden, so the warning for screen readers lives on
+   the link: `aria-label="… (opens in a new tab)"`. Emit this mark without that
+   label and the new tab goes unannounced.
 
-   [WARNING] It is `aria-hidden` in the file, so it says NOTHING to a screen reader.
-   That is deliberate and it is only half the job: the anchors that emit it
-   carry `aria-label="… (opens in a new tab)"`, which is where the warning
-   actually lives for anyone not looking at it. Emit this glyph WITHOUT that
-   label and the new tab becomes a surprise with no announcement at all.
-
-   Opacity rather than a color token: it has to sit quietly against whatever
-   the surrounding text color is in either theme, and inheriting the text's
-   own color at half strength does that without a third variable. */
+   Opacity rather than a color token, so it sits quietly against whatever
+   color the text around it has, in either theme. */
 .external-mark {
   width: 0.72em;
   height: 0.72em;

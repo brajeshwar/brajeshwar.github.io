@@ -1,43 +1,29 @@
 @use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
 
-/* ============================================================
-   Home — homepage only.
-   ------------------------------------------------------------
-   Rebuilt 2026-07-31 from Brajeshwar's tldraw wireframe. Three pieces:
+/* Home: the homepage only. Three pieces:
 
-     1. a two-column band — reading column + sidebar
-     2. two table-of-contents lists in that reading column
+     1. a two-column band, the reading column and a sidebar
+     2. two table-of-contents lists in the reading column
      3. two full-bleed thumbnail strips below the band
 
-   Every selector here is anchored to a <home-*> custom element or a `.toc` /
-   `.strip` class, because every stylesheet applies to every page now — there
-   is no layout gate. Nothing here may match a bare tag.
+   Every stylesheet applies to every page, so each selector here anchors to a
+   <home-*> element or a `.toc` or `.strip` class, never a bare tag.
 
-   [WARNING] ul.item__cards is NO LONGER USED by this page. It is shared with the
-   album pages through album.scss (/devices/, /film/, /music/, /wear/), and
-   this page's strip wants a clipped single row where those want a wrapping
-   grid. The old home-books rules that styled it are gone; cards.scss is
-   untouched and those four pages are unaffected.
-   ============================================================ */
+   This page does not use ul.item__cards; that grid belongs to the album
+   pages (album.scss), which want wrapping rows where this wants one. */
 
 /* ---- The banded part of the page ------------------------------
-   Two columns: the reading column and the sidebar. The wireframe puts
-   Articles and Popular in the left column with Connect / Alumni / Support
-   stacked to their right, so the sidebar spans both content rows rather than
-   being cut into two boxes.
+   Two columns. Articles and Popular stack in the left one, and the sidebar
+   spans both rows rather than being cut into two boxes.
 
-   `minmax(0, …)` on both tracks is load-bearing, not decoration: a grid
-   track's default `min-width: auto` refuses to shrink below its content, so
-   one long unbroken post title in the toc would push the column past its
-   share and squeeze the sidebar. With minmax(0,…) the title wraps instead. */
+   [WARNING] `minmax(0, …)` on both tracks is load-bearing. A track's default
+   minimum refuses to shrink below its content, so one long title would push
+   the column wide and squeeze the sidebar. */
 home-container {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-  /* Column gap widened --space-m → --space-xl on 2026-07-31 ("Increase the
-     gutter between the main content and the sidebar"). It is doing real work
-     now that the toc rows carry a hover background that runs to the edge of
-     the reading column: at --space-m the highlight came within ~30px of the
-     sidebar text and the two columns read as one. Row gap is unchanged. */
+  /* The wide column gap keeps the toc rows' hover highlight, which runs to
+     the edge of the reading column, clear of the sidebar text. */
   gap: var(--space-l) var(--space-xl);
   align-items: start;
 
@@ -64,19 +50,11 @@ home-container home-aside {
    800px the reading column is narrower than the thing beside it. */
 @media only screen and (max-width: bp.$medium) {
   home-container {
-    /* [WARNING] `minmax(0, 1fr)`, NEVER a bare `1fr` — the same trap as the two-column
-       rule above, and it broke the whole page for four days.
-
-       `1fr` is shorthand for `minmax(auto, 1fr)`, and that automatic minimum
-       refuses to shrink below the track's max-content. Once the toc titles
-       became `white-space: nowrap` (for the ellipsis), their max-content was
-       the full untruncated headline — so this "single column" computed to
-       679px inside a 346px container and the ENTIRE HOME PAGE scrolled
-       sideways at every width below 768px. Every other page was fine, which is
-       what made it invisible: nothing looked wrong until it was measured.
-
-       Verified 2026-08-01 at 320/360/390/480/600: document scrollWidth now
-       equals the viewport at each. */
+    /* [WARNING] `minmax(0, 1fr)`, never a bare `1fr`. `1fr` means
+       `minmax(auto, 1fr)`, and that minimum will not go below max-content.
+       The toc titles are `nowrap`, so max-content is the full headline, and
+       the whole home page scrolled sideways on small screens. Nothing looks
+       wrong until you measure `scrollWidth`. */
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'intro'
@@ -107,26 +85,17 @@ home-container home-intro p {
 }
 
 /* ---- Table of contents ----------------------------------------
-   Title left, date hard right, dotted leader filling whatever is left
-   between them — the printed table-of-contents device.
+   Title left, date hard right, and a dotted leader filling the space
+   between, the printed table-of-contents device.
 
-   HOW THE LEADER SURVIVES A WRAPPING TITLE, which is the whole difficulty:
+   `align-items: flex-end` sets the three children on the bottom of the
+   tallest, so if a title ever wraps, the leader and date sit on its last
+   line. `baseline` looks the same on one line and pins to the first line on
+   two.
 
-   `align-items: flex-end` aligns the three children to the BOTTOM of the
-   tallest. When a title wraps to two lines the row grows, and the leader and
-   the date settle onto the last line of the title rather than floating beside
-   its first. `align-items: baseline` looks identical for one-line rows and
-   wrong for every wrapped one — it pins to the FIRST line's baseline, leaving
-   the date stranded at the top of a two-line row.
-
-   The leader is `flex: 1 1 auto` so it takes the slack, with a `min-width` so
-   it never collapses to invisibility when a title happens to end near the
-   date. It is an empty span with a dotted bottom border, NOT typed dots: dots
-   would be announced by a screen reader, would not stretch to fill, and would
-   break at arbitrary points.
-
-   The `translateY` lifts the rule off the text baseline so it reads as a
-   leader and not as an underline of the date. */
+   The leader is an empty span that takes the slack, with a minimum width so
+   it never vanishes. Typed dots would be read aloud by a screen reader,
+   would not stretch, and would break at arbitrary points. */
 .toc__heading {
   margin: 0 0 var(--space-2xs);
   padding: 0 0 var(--space-3xs);
@@ -160,17 +129,13 @@ home-container home-intro p {
   padding: 0;
 }
 
-/* The row highlight (2026-07-31). Brajeshwar: "Remove the text under (or
-   border-bottom). Instead do a back-ground change for the entire line… we
-   might need to introduce a subtle, perhaps the smaller padding."
+/* The row highlight: a background on the whole line, not an underline.
 
-   The negative inline margin is the point of the whole rule. A background
-   needs padding or the text sits flush against its own highlight — but plain
-   padding would push the titles inward, and this site's every edge is aligned
-   to one line (header rule, footer rule, logo, prose). Pulling the margin back
-   by exactly the padding leaves the TEXT where it was and lets only the
-   highlight extend past it. Change one of the two numbers and the column
-   silently stops lining up with everything above it. */
+   The negative inline margin is the point. The background needs padding, but
+   padding alone would push the titles inward, off the one line every edge on
+   the site aligns to. Pulling the margin back by the same amount leaves the
+   text in place and lets only the highlight extend. Change one number and
+   not the other, and the column silently stops lining up. */
 .toc__link,
 .toc__link:visited {
   display: flex;
@@ -178,30 +143,17 @@ home-container home-intro p {
   gap: var(--space-2xs);
 
   padding: var(--space-3xs) var(--space-2xs);
-  /* [WARNING] `min()` against the page's own side gutter, not a flat negative margin.
-     A flat -10px is fine while `main` sits inside a 1512px viewport with 244px
-     to spare on each side; at 320px the band is 96% of the viewport, the
-     gutter is 6.4px, and the highlight overflowed the page by 3.6px on every
-     one of 28 rows. Measured 2026-08-01: the document scrolled sideways by
-     2.5px at 320 and 360.
-
-     `(100vw - 100%) / 2` IS that gutter — 100% resolves against this row's
-     containing block, which is the reading column. So the highlight bleeds the
-     full --space-2xs when there is room and exactly the gutter when there is
-     not, keeping the text on the band edge at every width with no breakpoint. */
+  /* [WARNING] `min()` against the page's side gutter, not a flat negative
+     margin. On a narrow phone the gutter is smaller than the padding, and a
+     flat margin pushed the highlight off the page and scrolled it sideways.
+     `(100vw - 100%) / 2` is that gutter, so the bleed shrinks to fit at any
+     width with no breakpoint. */
   margin-inline: calc(-1 * min(var(--space-2xs), (100vw - 100%) / 2));
   border-radius: var(--border-radius);
 
-  /* --text-color-link, DOWN from --text-color (2026-08-02: "make the hover
-     text color darker than the normal state. Of course, just the titles").
-     The old value was the ramp end — gray-950, "cannot go darker" — so a
-     hover step was arithmetically impossible; the room has to come from
-     the resting state, exactly like the underline fix of 2026-08-01. Rest
-     on the link token (gray-900, or the reader's accent) also matches what
-     the archives rows always did, so the two listings now agree. The date
-     and the leader are untouched by BOTH states: each sets its own color,
-     which is the only reason the anchor's color can swing without
-     dragging them along — see the note in base.scss. */
+  /* Rests on the link color so hover has a darker step to go to; the
+     archives rows do the same. The date and leader set their own colors, so
+     they stay put while the title changes (see the link note in base.scss). */
   color: var(--text-color-link);
   text-decoration: none;
 }
@@ -216,27 +168,21 @@ home-container home-intro p {
   text-decoration: none;
 }
 
-/* [WARNING] TITLES ARE TRUNCATED, NOT WRAPPED (2026-07-31). Brajeshwar: "For longer
-   article titles, let's trim it … so that visually, there are always good
-   enough dots to separate the titles from the date."
+/* [WARNING] Titles are truncated, not wrapped, so there is always room for
+   the dots between a title and its date.
 
-   Three properties have to agree or this silently does nothing:
-     `white-space: nowrap`   — one line, so there is a line end to trim at
-     `overflow: hidden`      — clip what does not fit
-     `text-overflow: ellipsis` — and mark the clip with …
+   Three properties must agree, or this silently does nothing:
+     `white-space: nowrap`     one line, so there is an end to trim
+     `overflow: hidden`        clip what does not fit
+     `text-overflow: ellipsis` and mark the clip with …
 
-   And two flex properties make the trim happen at the RIGHT moment:
-     `flex: 0 1 auto`  — the title may shrink. Without the `1` it holds its
-                         full intrinsic width, pushes the leader to its
-                         min-width and the date off the row entirely.
-     `min-width: 0`    — a flex item's default `min-width: auto` refuses to go
-                         below its content, which cancels the shrink and, with
-                         it, the ellipsis. This is the one that looks like it
-                         should not matter and does.
-
-   The wrapping version this replaces worked, but a two-line title left only
-   the leader's 1.5rem minimum beside the date — technically a leader, visually
-   a stub. One line always leaves the dots room. */
+   And two flex properties make it trim at the right moment:
+     `flex: 0 1 auto`  the title may shrink; without it the date is pushed
+                       off the row
+     `min-width: 0`    a flex item's default minimum refuses to go below its
+                       content, which cancels the shrink and the ellipsis
+                       with it. This is the one that looks like it should not
+                       matter, and does. */
 .toc__title {
   flex: 0 1 auto;
   min-width: 0;
@@ -248,78 +194,49 @@ home-container home-intro p {
   font-weight: var(--font-weight-light);
 }
 
-/* [WARNING] A gradient, not `border-bottom: 1px dotted`. That was the first attempt
-   and it does not survive contact with this site: `--border-color` is a 10%
-   alpha, and a 1px dotted border on a 2x display renders sub-pixel dots that
-   antialias into a continuous hairline. Measured on the built page — the
-   computed style said `dotted` while the screen showed a solid rule, which is
-   the worst kind of wrong, since the CSS reads as correct.
+/* [WARNING] A gradient, not `border-bottom: 1px dotted`. With a translucent
+   border color, a 1px dotted border on a 2x display antialiases into a solid
+   hairline. The computed style says `dotted` while the screen shows a line.
 
-   A repeating radial gradient gives dots at a size we choose rather than a
-   size the border algorithm picks: 2px dots on a 7px pitch, painted at the
-   bottom edge. `--text-color-lower` instead of a border token because this is
-   a typographic device, not a box edge — it wants to sit in the same tonal
-   family as the muted date it leads to. */
+   A repeating radial gradient draws dots at a size we choose. It uses a text
+   token, not a border token, because the leader is typographic and belongs
+   with the muted date it leads to. */
 .toc__leader {
   flex: 1 1 auto;
-  /* 3rem ≈ twelve dots at the 4px pitch below. Raised from 1.5rem when titles
-     started truncating: the trim only helps if the space it frees is enough to
-     read as a leader, and 1.5rem was two dots and a gap. This minimum is what
-     the title shrinks to make room for. */
+  /* About twelve dots. This is the room the title shrinks to make, so it has
+     to be enough to read as a leader. */
   min-width: 3rem;
   align-self: flex-end;
 
   /* leave room for the dot row and lift it off the text baseline */
   height: 0.85em;
 
-  /* [WARNING] SMALLER, TIGHTER, CRISPER (2026-08-01). Brajeshwar: "I want the dots in
-     the articles list to be clearer, smaller, and more concentrated … without
-     introducing different artifacts." Same technique as before — one repeating
-     radial-gradient — so nothing new can render differently per engine. Three
-     numbers changed, each for a measured reason.
+  /* Each number here is tuned for crisp dots; nudge one and they blur.
 
-     1. EXPLICIT RADIUS, NOT `closest-side`. `closest-side` derives the radius
-        from the tile's SHORT side, which welded the dot's diameter to the
-        tile's height: the old 7x2 tile could only ever draw a 2px dot, and
-        shrinking the dot meant shrinking the tile, which moved the band. An
-        explicit `0.75px` decouples size from pitch, so each can be tuned on
-        its own. Dot is now 1.5px against 2px.
+     An explicit 0.75px radius, not `closest-side`, which ties the dot's size
+     to the tile's height and so to where the row sits.
 
-     2. 4px PITCH, AND IT MUST BE A WHOLE NUMBER. 99 dots where there were 57 —
-        that is the "more concentrated". 3.5px was tried and rejected: at
-        dpr 2 a fractional pitch lands every other dot on a half device pixel,
-        so alternating dots render sharp and soft and the line visibly
-        shimmers. That is the artifact to avoid, and integer pitch is the whole
-        defence against it.
+     [WARNING] The pitch must be a whole number of pixels. A fractional pitch
+     lands every other dot on a half device pixel, and the line shimmers,
+     sharp and soft by turns.
 
-     3. 0.25em, NOT 0.28em, FOR THE SAME REASON ONE AXIS DOWN. At the 20px this
-        row computes to, 0.28em = 5.6px = 11.2 device pixels, so the band
-        straddled a device row and every dot was smeared vertically. 0.25em is
-        exactly 5px = 10 device pixels. The dots got smaller AND clearer, which
-        sounds contradictory until you notice most of the old softness was this
-        rather than the size. Kept in `em` so it still tracks the type at other
-        steps; it is only guaranteed integral at the dominant size, and a
-        fractional landing there costs uniform softness, never uneven dots.
+     0.25em puts the row on a whole device pixel at the size this list uses;
+     0.28em straddled one and smeared every dot vertically.
 
-     The colour goes up one step to --text-color-low at the same time. A 1.5px
-     dot never fully covers a device pixel, so antialiasing dims it — hold the
-     old --text-color-lower and the smaller dot reads fainter, not clearer.
-     Checked in both themes: the tokens are not symmetric (light-mode `low` is
-     near-black at rgb(40,39,38)) but subpixel coverage lands it as a mid grey
-     there, and a soft light grey in dark. */
+     --text-color-low rather than -lower: a 1.5px dot never fills a device
+     pixel, so antialiasing dims it, and the lighter token reads faint. */
   background-image: radial-gradient(circle, var(--text-color-low) 0.75px, transparent 0.75px);
   background-position: left bottom 0.25em;
   background-size: 4px 4px;
   background-repeat: repeat-x;
 }
 
-/* Dates: smaller than the titles, already uppercase from the template, and a
-   step lighter so the titles stay the thing you read (Brajeshwar 2026-07-31:
-   "Make the 'JUL 07' smaller but capitalized, and not as dark as the titles").
+/* Dates: smaller than the titles and a step lighter, so the titles stay the
+   thing you read.
 
-   Uppercasing happens in Liquid via `upcase`, not here via text-transform:
-   Popular's dates come out of a yaml as free strings, so doing it in one place
-   keeps both lists identical whatever the source. */
+   They are uppercased in Liquid with `upcase`, not here: Popular's dates
+   come from a YAML file as free strings, and doing it in one place keeps the
+   two lists alike whatever the source. */
 .toc__date {
   flex: none;
   white-space: nowrap;
@@ -331,13 +248,8 @@ home-container home-intro p {
   color: var(--text-color-lower);
 }
 
-/* [WARNING] No underline on hover any more — the row background IS the hover state
-   (2026-07-31). An underline plus a highlight plus a leader is three signals
-   for one affordance, and the underline was the one that fought the leader
-   dots sitting a few pixels above it. */
-/* Hover moves up one more step, to full --text-color. It used to land on
-   --text-color-low, which is where the RESTING state now sits (see above), so
-   holding it there would have left hover with no change at all. */
+/* The row background is the hover state; the dots only darken with it, to
+   full --text-color, one step past where they rest. */
 .toc__link:hover .toc__leader,
 .toc__link:focus-visible .toc__leader,
 .toc__link:active .toc__leader {
@@ -433,52 +345,28 @@ home-support li {
   padding: 0 0 var(--space-2xs) 0;
 }
 
-/* ---- Full-bleed thumbnail strips (Books, Photos) --------------
-   Brajeshwar 2026-07-31: "thumbnails that spans the width of the browser
-   viewport. The title is within our body width."
+/* ---- Full-bleed thumbnail strips (Books, Albums) --------------
+   The thumbnails span the browser window; the headings stay in the band.
 
-   [WARNING] THIS WIDENS AN EXISTING EXCEPTION rather than inventing one.
-   `--body-width-full` (1600px) was never deleted — it was removed and restored
-   the same day, 2026-07-27, for `<photo-cover>`, whose comment in config.scss
-   said "Nothing else may use this". These two strips are now the second and
-   third users, at Brajeshwar's instruction; that comment is updated to match.
-   Everything else still stops at the band.
+   .strip__viewport carries the bleed: `margin-inline: calc(50% - bleed / 2)`
+   pulls its edges out from the centered band to the window's. The .strip
+   inside it fills that box and scrolls sideways within it.
 
-   THE BLEED. `main` is the band (max 1024px, centered). `margin-inline:
-   calc(50% - var(--strip-bleed) / 2)` pulls each edge outward and the strip
-   fills the result. It then starts again at the band's left edge via a
-   matching `padding-inline-start`, so the first thumbnail lines up with the
-   heading above it — and with the header rule, the footer rule and the logo,
-   the one alignment the whole site is built on. It runs off the right edge,
-   which is the point.
-
-   [WARNING] `100vw` INCLUDES THE SCROLLBAR; the band does not. Below 1600px the bleed
-   resolves to `100vw`, so the strip is a scrollbar wider than the page can
-   show, and on its own that gives the whole document a horizontal scrollbar.
-   `overflow-x: clip` on the body absorbs it — see the `body:has(home-container)`
-   rule at the foot of this file for why `clip` and not `hidden`. Verify with
-   `document.documentElement.scrollWidth > window.innerWidth`; that boolean is
-   the only way to see this, and it is invisible by eye until the page starts
-   rocking sideways.
-
-   ONE ROW, CLIPPED. `flex-wrap: nowrap` plus `overflow: hidden` on the strip:
-   as many thumbnails as fit, the rest cut off at the viewport edge. */
+   [WARNING] `100vw` includes the scrollbar and the band does not, so the
+   strip is a scrollbar wider than the page and gives the document a sideways
+   scroll. `overflow-x: clip` at the foot of this file absorbs it. Check with
+   `document.documentElement.scrollWidth > window.innerWidth`; by eye it is
+   invisible until the page starts rocking. */
 .strip-section {
   display: block;
   margin-top: var(--space-xl);
 }
 
-/* The heading's rule IS the link's underline (2026-07-31). Brajeshwar: "Bring
-   the hyperlink underline or the border-bottom to be in the same line as the
-   border-bottom beneath. Not underlined by default. Hover, make the whole
-   border-bottom darkened."
-
-   So the <a> carries no decoration of its own and the section's border-bottom
-   does the work — one line instead of two a few pixels apart. Hover darkens
-   the whole rule, which is why the hover sits on the HEADING and not on the
-   link: the rule belongs to the heading, and `.strip__heading a:hover` could
-   only ever restyle the text. `:has()` keeps it to a real pointer on the link
-   rather than anywhere in the heading box. */
+/* The heading's rule is the link's underline. The <a> carries no decoration,
+   and the heading's border-bottom does the work: one line, not two a few
+   pixels apart. Hover sits on the heading, through `:has()`, because the rule
+   belongs to the heading, and `.strip__heading a:hover` could only restyle
+   the text. */
 .strip__heading {
   margin: 0 0 var(--space-2xs);
   padding: 0 0 var(--space-3xs);
@@ -487,20 +375,11 @@ home-support li {
   font-weight: var(--font-weight-light);
   text-transform: lowercase;
 
-  /* Transparent, not absent: a border that appears on hover would shift the
-     strip down by its own width on every pointer entry. Reserving the space
-     and only coloring it keeps the row still (2026-07-31: "No border-bottom
-     by default. It shows on hover.").
-
-     Hairline since 2026-08-02 — this line exists only to answer the
-     pointer, so it takes the standard hover thickness (config.scss). It
-     also shrinks the difference Brajeshwar spotted between the two strips:
-     both borders were 1px, but at dpr 2 Books' landed at device-pixel
-     fraction .55 and smeared its 2 device pixels of ink across three rows
-     while Album's sat at .95 and painted crisp — same sub-pixel lottery as
-     the leader dots. One device pixel of ink halves both the weight and
-     the worst-case smear; the fraction itself follows from content flow
-     and is not controllable here. */
+  /* Transparent, not absent: a border that appears on hover would push the
+     strip down by its own width on every pointer entry. It is the standard
+     hairline, since it exists only to answer the pointer, and a thinner line
+     also shows less of the sub-pixel smear a 1px border gets at some
+     positions on a 2x display. */
   border-bottom: var(--border-size-hairline) var(--border-style) transparent;
   transition: border-bottom-color 120ms ease-out;
 }
@@ -513,14 +392,8 @@ home-support li {
   text-decoration: none;
 }
 
-/* Block, not inline (2026-08-02: "display: block the 'books' and 'album'
-   title, so it has a large hit-area"). An inline anchor is only as wide as
-   the word it wraps — 'books' was a ~90px target on a 1024px row. Block
-   fills the heading, so the WHOLE row is clickable, which is the promise
-   the hover already makes: the border-bottom that answers the pointer runs
-   the full band width, and an affordance should not be wider than its hit
-   area. The `:has(a:hover)` rule below needs no change — the pointer now
-   matches the anchor anywhere on the row, which is exactly why it fires. */
+/* Block, so the whole row is the target. The rule that answers the pointer
+   runs the full band, and a hit area should be as wide as its affordance. */
 .strip__heading a {
   display: block;
 }
@@ -537,18 +410,13 @@ home-support li {
 }
 
 .strip {
-  /* 12rem = 192px. Sized so the six books currently in the data reach the
-     right edge of a laptop viewport rather than stopping short of it — a
-     strip that ends in whitespace does not read as a strip that continues,
-     and the whole point of the bleed is that it runs off the page. With a
-     seventh item it clips instead, which is the intended state. Raise this if
-     the shelves stay short; the mobile block below overrides it. */
+  /* 12rem = 192px. A short shelf should still reach the edge of a laptop
+     screen, since a strip that ends in whitespace does not read as one that
+     continues. The album and small-screen rules below override it. */
   --strip-item: 12rem;
 
-  /* The bleed width: the viewport, but never past --body-width-full (1600px).
-     Brajeshwar 2026-07-31: "Thumbnail to extend the browser viewport breaking
-     out of the body with. Of course constrained to our max CSS variable. I
-     think our current is 1600px." */
+  /* Not read by anything under .strip; .strip__viewport sets the bleed that
+     places the row. */
   --strip-bleed: min(100vw, var(--body-width-full));
 
   list-style: none;
@@ -559,61 +427,27 @@ home-support li {
   flex-wrap: nowrap;
   gap: var(--space-2xs);
 
-  /* SYMMETRIC BLEED (2026-07-31). Brajeshwar: "extend not just on the right
-     but both ways, so the thumbnails are always centered (within 1600px),
-     while the titles stays within the body width."
-
-     The strip box is centered on the page by the margin, and
-     `justify-content: center` centers the thumbnails inside it — so a short
-     shelf sits in the middle of the bleed rather than hugging one end, and a
-     long one clips evenly at both edges instead of only the right.
-
-     [WARNING] This replaces a `padding-inline-start` that pinned the first thumbnail
-     to the band's left edge, so these strips are now the ONE place on the site
-     that does not start on that line. That is deliberate and was asked for:
-     the heading above still sits in the band, so the alignment the rest of the
-     site keeps is still stated on the page, and the row reads as a separate
-     centered object rather than a column that overflows. */
+  /* A symmetric bleed: the thumbnails center in the window while the heading
+     stays in the band. These rows are the one place on the site that does
+     not start on the band's left edge, deliberately: the heading above still
+     keeps that line, and the row reads as its own centered object. */
   width: 100%;
   padding-inline: 0;
-  /* [WARNING] Room for the hover wash above the thumbnails. The links carry a negative
-     top margin so the background extends past the image without moving it —
-     but this strip is `overflow-y: hidden`, and overflow clips to the PADDING
-     box, so with no padding here the link's top 10px sat outside the clip and
-     was painted away. Measured 2026-08-01: intended 10px of background above
-     the image, 0px actually visible. The padding is what makes the top of the
-     wash exist on screen; it is not spacing for its own sake. */
+  /* [WARNING] Room for the hover area above the thumbnails. The links pull up
+     with a negative top margin, and `overflow-y: hidden` clips to the padding
+     box, so without this padding their top edge is cut off. */
   padding-block-start: var(--space-2xs);
 
-  /* [WARNING] `safe center`, and the `safe` is not optional — it is the difference
-     between a centered row and 451px of unreachable books.
-
-     Plain `center` centers the overflow too, so a shelf wider than the
-     viewport spills equally in BOTH directions — and the half that lands to
-     the left of the scroll origin cannot be reached, because `scrollLeft` does
-     not go below 0. Measured 2026-07-31 with twelve books at 1512: the first
-     thumbnail sat at x = -451 with the strip already scrolled fully left, and
-     the prev arrow correctly reported itself disabled because by the scroller's
-     reckoning it WAS at the start.
-
-     `safe` falls back to `start` the moment content overflows, which is
-     precisely the case where centering loses data. So: a short shelf centers in
-     the bleed, as asked; a long one starts at the bleed's left edge and
-     scrolls right, with everything reachable. */
+  /* [WARNING] `safe center`, and `safe` is not optional. Plain `center`
+     centers the overflow too, so a long shelf spills past the left edge,
+     where `scrollLeft` cannot go below 0, and the first books are out of
+     reach. `safe` falls back to `start` the moment the row overflows: a short
+     shelf centers, and a long one starts at the left and scrolls. */
   justify-content: safe center;
 
-  /* SCROLLABLE, not clipped (2026-07-31). It was `overflow: hidden`, which
-     looked right on a wide desktop and quietly made half a twelve-book shelf
-     unreachable on a laptop — the row simply ended at the viewport edge with
-     no way to continue. `auto` keeps the same visual (nothing spills, the row
-     still runs off the edge) while a trackpad, a touchscreen, a keyboard or
-     the arrow buttons can all reach the rest.
-
-     `justify-content: center` is why the bleed is symmetric; note that a
-     centered flex row that OVERFLOWS clips equally at both ends and, in some
-     engines, makes the start unreachable by scrolling. `margin-inline: auto`
-     on the list items would be the version of this that breaks; the padding
-     scroll-guards below are what keep the first item reachable. */
+  /* Scrollable, not clipped, so a trackpad, a touchscreen, a keyboard, or
+     the arrows can reach every item. It looks the same as a clip: nothing
+     spills, and the row still runs off the edge. */
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -631,28 +465,12 @@ home-support li {
   }
 }
 
-/* The viewport is what carries the bleed now; the strip fills it and scrolls
-   inside it. Splitting the two is what lets the arrows sit against the bleed
-   edges rather than traveling with the scrolled content. */
+/* The viewport carries the bleed and the strip scrolls inside it. Splitting
+   the two keeps the arrows at the bleed's edges while the content moves. */
 .strip__viewport {
-  /* UNCAPPED (2026-08-01). Brajeshwar: "Because we allow the thumbnails to
-     scroll sideways, does it not make sense to not constrained at 1600px but
-     let it be anything… So, super wide desktops sees all but others scrolls."
-
-     Right, and no ceiling is needed to express it — `100vw` IS the "infinite"
-     he asked whether was possible. It resolves to whatever the viewport is, so
-     an ultrawide shows more thumbnails and a laptop shows fewer and scrolls
-     for the rest. A large sentinel like 3600px would behave identically below
-     3600 and arbitrarily above it, which is worse than no number at all.
-
-     This drops the earlier `min(100vw, --body-width-full)`. The 1600px cap
-     came from the first version of this strip, when it was clipped rather than
-     scrollable and a bound was the only thing stopping content from being
-     unreachable. Now that it scrolls, the bound only ever hid thumbnails from
-     people with the screens to see them.
-
-     [WARNING] --body-width-full is NOT changed and still means 1600px for
-     <photo-cover>, its remaining user. Only these strips are uncapped. */
+  /* Uncapped. The strip scrolls, so a wider screen simply shows more
+     thumbnails; a cap would only hide them from people with the room to see
+     them. --body-width-full still means 1600px for its other users. */
   --strip-bleed: 100vw;
 
   position: relative;
@@ -661,20 +479,11 @@ home-support li {
   margin-inline: calc(50% - var(--strip-bleed) / 2);
 }
 
-/* [WARNING] FIXED WIDTH, and do not "improve" this to `flex: 1 0 …` so the row fills
-   the viewport when the shelf is short. That was tried on 2026-07-31 and is
-   visibly broken: with `max-width` capping some items and not others, flex
-   distributes the free space unevenly, so the last two thumbnails grew to
-   288px while the first four stayed at 192 — and because the ratio lives on
-   the image, growing an item makes it TALLER too, so the row ends up with
-   thumbnails of three different sizes on two different baselines. Reverted
-   within the minute.
-
-   The cost of `0 0` is honest and small: six books at 12rem stop about 66px
-   short of a 1512px viewport, so the bleed reads as a row that ends rather
-   than one that continues. That resolves itself the moment the shelf is long
-   enough to overflow, which is the state this is designed for. If it needs
-   forcing sooner, raise --strip-item — do not make the items elastic. */
+/* [WARNING] A fixed width. Do not make the items elastic (`flex: 1 0 …`) to
+   fill a short row. Flex shares the free space unevenly, and since the ratio
+   lives on the image, a wider item is a taller one: the row ends up with
+   thumbnails of different sizes on different baselines. To fill the row
+   sooner, raise --strip-item. */
 .strip__item {
   flex: 0 0 var(--strip-item);
   width: var(--strip-item);
@@ -717,36 +526,23 @@ home-support li {
   object-fit: cover;
 }
 
-/* ---- The "All Albums" tile ----------------------------------------------
-   The last tile in the album row is a door rather than a picture
-   (2026-09-01: "Replace the 13th item with a big button (same size as the
-   other items) that says 'View More Albums'").
+/* ---- The "more albums" tile ----------------------------------------------
+   The last tile in the album row is a door rather than a picture.
 
-   [WARNING] IT SETS NO WIDTH, WHICH IS THE POINT. It sits in a .strip__item, so
-   `--strip-item` gives it the same width as every thumbnail — 15rem on the
-   album row, 7.5rem below the small-screen breakpoint — and it cannot drift
-   out of step when either number is tuned. "Same size as the other items" is
-   therefore a property of where it lives, not a number restated here.
+   It sets no width, on purpose. Inside a .strip__item it takes --strip-item
+   like every thumbnail, so it cannot fall out of step when that is tuned.
+   Only the ratio is restated, below, because it is the one thing an image
+   carries that a box of text does not.
 
-   Only the RATIO is restated per kind, directly below and in the same shape as
-   the .strip__img rules above, because it is the one thing the image carries
-   that a box of text does not. The frame comes out 240x180 on the album row,
-   identical to the photographs beside it.
+   [WARNING] Two elements, and the inner one is not decoration. The outer box is
+   a flex container, to center the label on both axes inside a fixed ratio;
+   but a flex container makes each child an item, so the text and the ↗
+   would stack. One span around them keeps them a single line of inline
+   content.
 
-   [WARNING] TWO ELEMENTS, AND THE INNER ONE IS NOT DECORATION. The outer box is a
-   flex container so the label can centre on both axes inside a fixed ratio;
-   a flex container makes each CHILD an item, so the text and the ↗ would have
-   become two items and stacked. Wrapping them in one span keeps them a single
-   line of inline content that wraps and centres as one. Grid has the same
-   trap, and `text-align` alone cannot centre vertically.
-
-   Border rather than the bookplate's board: this is a control, and the row it
-   sits in is photographs at rest with no other outline in it. --rule-strong is
-   the same hairline the plates use, so the two never disagree about what an
-   edge looks like.
-
-   The hover follows the row's own rule — "the hover color is enough" — so it
-   lifts the text and the edge one step each and paints nothing new. */
+   A border rather than a board, because this is a control in a row of
+   photographs with no other outline. --rule-strong is the hairline the
+   bookplates use, so the two agree on what an edge looks like. */
 .strip__more {
   display: flex;
   align-items: center;
@@ -771,17 +567,14 @@ home-support li {
   aspect-ratio: 4 / 3;
 }
 
-/* [WARNING] H1-SIZED, WHICH IS --step-3 AND NOT A NUMBER (2026-09-01: "Increase the
-   font size of 'View More Albums' to the size of our H1"). It reads the same
-   token base.scss gives `h1`, and the light weight and --scale-small leading
-   with it, so the tile stays a heading rather than becoming a lookalike that
-   drifts the next time the type scale moves.
+/* H1-sized, by the same token, weight, and leading base.scss gives `h1`, so
+   it stays a heading rather than a lookalike that drifts when the type scale
+   moves.
 
-   [WARNING] IT IS THE ONLY THING IN THE STRIP THAT GETS BIGGER WHEN THE READER SCALES
-   TEXT, and that is fine here and would not be on a thumbnail: --step-3 is
-   multiplied by --text-scale (config.scss), while the tiles around it are sized
-   in rem by --strip-item. The box therefore stays 240x180 while the words grow
-   — which is what `balance` and the small-screen override below are for. */
+   It is the one thing in the strip that grows when a reader scales text:
+   --step-3 follows --text-scale (config.scss), while the tiles are sized in
+   rem. The box holds while the words grow, which is what `balance` and the
+   small-screen override below are for. */
 .strip__more-label {
   font-size: var(--step-3);
   font-weight: var(--font-weight-light);
@@ -790,32 +583,22 @@ home-support li {
   text-wrap: balance;
 }
 
-/* [WARNING] THE ↗ DOES NOT GROW WITH IT. The mark is 0.72em, which is right against
-   body text and becomes a 25px arrow against a 35px heading — at that size it
-   stops being punctuation and starts competing with the words. Held to the
-   label's own smaller measure, and nudged back onto the baseline it now sits
-   well above. This is the one place .external-mark is overridden; if a second
-   one appears, move the override into the mark's own block in base.scss. */
+/* The ↗ does not grow with the label. At 0.72em of a heading it stops being
+   punctuation and competes with the words, so it is held smaller and nudged
+   back onto the baseline. This is the one override of .external-mark; if a
+   second appears, move it into the mark's own block in base.scss. */
 .strip__more-label .external-mark {
   width: 0.42em;
   height: 0.42em;
   vertical-align: 0.06em;
 }
 
-/* [WARNING] A FILLED HOVER, WHICH THE THUMBNAILS DELIBERATELY DO NOT HAVE
-   (2026-09-01: "Apply a different hover, say darker or more accented for this
-   item block"). The wash was removed from the picture tiles on 2026-08-04
-   because it drew a second soft border around the bookplates' hairline — see
-   the note further down. None of that applies here: this tile is a CONTROL, it
-   already owns a border, and the whole point is that it should not answer the
-   pointer the way a photograph does.
+/* A filled hover, which the picture tiles deliberately do not have (see
+   .strip__link below). This tile is a control and already owns a border, so
+   it should not answer the pointer the way a photograph does.
 
-   --bg-color-hover is a token themes.scss already defined and nothing had used
-   — `color-mix(… --color-bg-muted 80%, --color-fg 20%)`. Mixing toward the
-   FOREGROUND is what makes it correct in every theme without a second value:
-   it darkens in the light themes and lightens in the dark ones, which is the
-   rule he set for the strip arrows on 2026-08-09 ("a darker background (in
-   light mode, and vice versa)"). */
+   --bg-color-hover mixes toward the foreground, so it darkens in light themes
+   and lightens in dark ones with no second value. */
 .strip__link:hover .strip__more,
 .strip__link:focus-visible .strip__more {
   color: var(--text-color);
@@ -823,51 +606,35 @@ home-support li {
   border-color: var(--border-color-high);
 }
 
-/* A book with no cover picture gets a .bookplate here instead of an <img>
-   (home-strip.html, 2026-08-04). It brings its own 3:4, its own board color
-   and its own rounding, so the only thing belonging to the SHELF rather than
-   to the plate is set here: the grayscale this row wears at rest and drops on
-   hover. Without it a plate would be the one always-colored card in a row of
-   desaturated covers — visible in Cool and Warm, where the surface and text
-   tokens the plate is built from are tinted rather than neutral.
+/* A book with no cover gets a .bookplate instead of an <img>. The plate
+   brings its own ratio, board, and rounding; the shelf adds only the
+   grayscale this row wears at rest. Without it, a plate would be the one
+   colored card in the row wherever the theme's tokens are tinted.
 
-   [WARNING] Not merged into the .strip__img block above. That block sets a
-   background-color, which would paint straight over the plate's board. */
+   [WARNING] Not merged into the .strip__img block above, whose
+   background-color would paint over the plate's board. */
 .strip__frame .bookplate {
   filter: grayscale(1);
 }
 
-/* The album runs WIDER than the books shelf — 240px against 192px. Brajeshwar
-   2026-08-01: "Maintain the ratio, but increase the width to 200px. The current
-   thumbnail is too tiny," then "the 200px for the thumbnail is still tiny, make
-   it 240px." Went 192 → 200 → 240.
+/* The album runs wider than the books, 240px against 192px. Only the width
+   is set; the 4:3 above gives a 240x180 frame. A 4:3 at 240px is still
+   shorter than a 3:4 book at 192px, so the album can grow without becoming
+   the tallest thing on the page. Matching the books' height would take about
+   340px, the ceiling before the row starts to dominate.
 
-   Only the width is set. The 4:3 above does the rest, so the frame goes
-   240x180 and the crop is unchanged; nothing here needs to know the height.
-
-   Why the album can afford width where books cannot: 4:3 at 240px is 180px
-   tall, still SHORTER than a 3:4 book at 192px (256px). So the album can keep
-   growing without becoming the tallest thing on the page — it is the SHAPE
-   that made it read small, not the width. At 192 it was 59% of the books'
-   height; at 240 it is 70%. Matching them outright would take about 340px,
-   which is worth knowing as the ceiling before the row starts to dominate.
-
-   [WARNING] THIS DECLARATION MUST STAY ABOVE THE SMALL-SCREEN BLOCK at the end of
-   this section. That block sets `--strip-item` on `.strip`, which is the same
-   specificity as `.strip--album` here — so it wins on source order alone. Move
-   this below it and every phone gets 240px thumbnails in a 320px viewport. */
+   [WARNING] Keep this above the small-screen block at the end of this section.
+   That block sets --strip-item on `.strip`, the same specificity as
+   `.strip--album`, so it wins on source order alone. Move this below it and
+   every phone gets 240px thumbnails. */
 .strip--album {
   --strip-item: 15rem;
 }
 
-/* Captions WRAP (2026-07-31: "The title should wrap and Ok to show in more
-   than one line for longer titles"). They were `white-space: nowrap` with an
-   ellipsis, which truncated most of the shelf — and unlike the toc rows there
-   is no leader here that needs the space, so the only thing truncation bought
-   was a uniform row height nobody asked for.
-
-   The strip is `align-items: start`, so a two-line caption grows its own item
-   without dragging the thumbnails out of line. */
+/* Captions wrap. Unlike the toc rows there is no leader here that needs the
+   room, so truncation would buy only a uniform row height. The strip aligns
+   items to the start, so a two-line caption grows its own item without
+   moving the thumbnails. */
 .strip__caption {
   display: block;
   margin-top: var(--space-3xs);
@@ -877,51 +644,25 @@ home-support li {
   text-wrap: pretty;
 }
 
-/* [WARNING] THE HOVER BACKGROUND IS GONE (2026-08-04). Brajeshwar: "With this new
-   style, the hover on the homepage looks really ugly. Remove the background
-   and on hover, darken the borders of the books design."
+/* No background on hover. Around a bookplate, a pale board with a hairline
+   edge, a wash a few pixels outside it reads as a second, softer border: two
+   concentric boxes of nearly the same value. The plate's own rules darken
+   instead (the hover block at the foot of _sass/bookplate.scss); here the
+   caption darkens and covers lose their grayscale.
 
-   The wash was right for a row of photographs and wrong for a row of
-   bookplates, and the reason is worth keeping. A plate is a pale board with a
-   hairline edge sitting on the page; a rectangle of --bg-color-low painted a
-   few pixels outside that edge reads as a second, softer border around the
-   first — two concentric boxes of nearly the same value, which is exactly the
-   kind of near-miss the eye reports as "ugly" without being able to name.
-   Against an opaque photograph the same wash only ever showed below the
-   caption, which is why it worked before the plates existed.
-
-   What replaced it is on the plate itself: its rules darken. See the hover
-   block at the foot of _sass/bookplate.scss. Nothing here paints on hover any
-   more — the caption still darkens (below) and covers still lose their
-   grayscale, which together are the whole affordance now.
-
-   THE HISTORY, because this rule has been round the houses. The wash arrived
-   2026-08-01 ("the hover underline on text isn't working … a background color
-   instead") replacing an underline that never painted at all: it was set on
-   .strip__caption, a <span>, while `text-decoration` is drawn by the nearest
-   block-level ancestor that declares it, and .strip__link declares `none`. So
-   do NOT reach for an underline here as the replacement — it is the option
-   that was already tried and silently did nothing. */
+   [WARNING] Do not reach for an underline on the caption instead. It is a
+   <span>, and `text-decoration` is drawn by the block ancestor that declares
+   it; .strip__link declares `none`, so the underline never paints. */
 .strip__link {
-  /* The padding OUTLIVES the background it was drawn for, and only one edge of
-     it still does anything. Top and sides are cancelled by the negative margin
-     — they existed so the wash could extend past the thumbnail without moving
-     it — so with no wash they are a no-op that keeps the geometry identical to
-     before. The BOTTOM is real space, holding the caption clear of whatever
-     follows, and is the reason this is not simply deleted.
-
-     `transition` and `border-radius` were removed with the wash: one animated a
-     background-color that no longer changes, the other rounded a box that no
-     longer paints. The plate carries its own radius and its own transition. */
+  /* Only the bottom of this padding does anything now: top and sides are
+     cancelled by the negative margin, which keeps the geometry stable. The
+     bottom holds the caption clear of what follows. */
   padding: var(--space-2xs);
   margin: calc(-1 * var(--space-2xs)) calc(-1 * var(--space-2xs)) 0;
 }
 
-/* The album strip drops even that bottom space: no captions, so there is no
-   text to hold clear (2026-08-01: "No need for background on hover. Make no
-   sense when we have no text/title. The hover color is enough" — the same
-   instruction the books strip has now caught up with). The grayscale lifting
-   off the image is the entire hover state here. */
+/* The album row has no captions, so it needs no space below them. The
+   grayscale lifting off the image is its whole hover state. */
 .strip--album .strip__link {
   padding: 0;
   margin: 0;
@@ -937,43 +678,23 @@ home-support li {
   color: var(--text-color);
 }
 
-/* Mobile: smaller thumbnails, SAME single scrolling row.
-   
-   [WARNING] This block used to `flex-wrap: wrap` into two clipped rows, from the
-   earlier instruction "In mobile, max two lines". That was superseded on
-   2026-07-31 by "when the browser is narrower … allow users to scroll
-   horizontally" — but the wrap survived the rewrite, so narrow screens were
-   the one place the strips did NOT scroll: twelve books folded into two rows,
-   the rest clipped by a max-height, and the arrows stayed hidden because a
-   wrapped row never overflows horizontally and `overflows()` correctly said
-   so. Caught 2026-08-01 by measuring visible-thumbnail counts across widths —
-   320/390/480 reported `overflows: false` while every wider viewport reported
-   true, which is backwards.
-   
-   One behavior at every width now: one row, scrolls, arrows when it
-   overflows. Only the item size changes. */
+/* Small screens: smaller thumbnails, the same single scrolling row. One
+   behavior at every width: one row, it scrolls, and arrows appear when it
+   overflows.
+
+   [WARNING] Do not let it wrap. A wrapped row never overflows sideways, so
+   strip-nav.js correctly hides the arrows and the rest of the shelf is out
+   of reach. */
 @media only screen and (max-width: bp.$small) {
   .strip {
     --strip-item: 7.5rem;
   }
 
-  /* [WARNING] THE "MORE" TILE CANNOT KEEP ITS H1 HERE, AND THIS IS NOT A SOFTENING OF
-     THAT INSTRUCTION — it is what makes it survive. The rule above halves the
-     tile to 120x90; --step-3 is ~32px at this width, so "Albums" alone is
-     wider than the box and three lines are twice its height. Measured at the
-     real geometry: the tile stopped being 4:3 at all and grew to about 180px
-     tall, taller than the photograph beside it, with the words hanging out of
-     both sides. `aspect-ratio` yields to min-content height, so nothing clips
-     — it just silently deforms the row.
-
-     --step-0 is the largest step that still fits two balanced lines with the
-     padding tightened, and it keeps the tile the same 4:3 box as every
-     thumbnail. The H1 is what a 240px tile can carry, not what the label
-     always is.
-
-     The ↗ goes back to its normal 0.72em with it. The 0.42em override up in
-     .strip__more-label exists only to stop a 25px arrow competing with H1
-     words; against --step-0 text there is nothing to hold it back from. */
+  /* [WARNING] The "more" tile cannot keep its H1 size here. At 120x90, a
+     --step-3 label is wider than the box, and since `aspect-ratio` yields to
+     min-content height, the tile silently grows taller than the photograph
+     beside it instead of clipping. --step-0 is the largest step that fits two
+     balanced lines, and the ↗ returns to its normal 0.72em with it. */
   .strip__more {
     padding: var(--space-3xs);
   }
@@ -989,71 +710,45 @@ home-support li {
   }
 }
 
-/* [WARNING] The counterweight to the full-bleed strips above, and the reason the page
+/* [WARNING] The counterweight to the full-bleed strips, and the reason the page
    does not scroll sideways.
 
-   `clip`, never `hidden`. `overflow-x: hidden` makes the element a scroll
-   container, which would become the scroll context for the sticky site header
-   (chrome.scss) and pin it to the top of the document instead of the viewport
-   — the header would scroll away. `clip` creates no scroll container, so
-   sticky keeps working, and unlike `hidden` it lets the other axis stay
-   `visible` rather than being forced to `auto`.
+   `clip`, never `hidden`. `hidden` makes the element a scroll container,
+   which becomes the scroll context for the sticky site header (chrome.scss),
+   and the header scrolls away with the document. `clip` creates no scroll
+   container.
 
-   Scoped with `:has()` so it applies to the home page alone. A blanket
-   `body { overflow-x: clip }` would change the containing-block behavior of
-   every other page to fix a problem only this one has. */
-/* [WARNING] BOTH html and body. `overflow-x: clip` on body alone does NOT reliably
-   propagate to the viewport the way `hidden` does — measured 2026-08-01, the
-   computed style on body read `clip` while the page still scrolled sideways
-   by 2.5px. Setting it on the root as well makes the clip unambiguous.
+   Both html and body: on body alone, `clip` does not reliably reach the
+   viewport the way `hidden` does, and the page still scrolled.
 
-   Still `clip` and never `hidden`: `hidden` would make the element a scroll
-   container, which becomes the scroll context for the sticky site header
-   (chrome.scss) and pins it to the document instead of the viewport. `clip`
-   creates no scroll container and lets the other axis stay `visible` rather
-   than being forced to `auto`.
-
-   Scoped with `:has()` so it applies to the home page alone — a blanket rule
-   would change containing-block behavior on every other page to fix a
-   problem only this one has. */
+   Scoped with `:has()` to this page; a blanket rule would change every other
+   page to fix a problem only this one has. */
 html:has(home-container),
 body:has(home-container) {
   overflow-x: clip;
 }
 
 /* ---- Strip arrows ---------------------------------------------
-   Brajeshwar 2026-07-31: "a very subtle arrow '‹›' but with a big hit area to
-   make it easy to hit."
+   A subtle arrow with a big hit area: a 15px glyph inside a 56px target,
+   more than twice WCAG 2.5.8's 24px minimum. Transparent at rest, with a
+   backdrop only on hover.
 
-   So: a 15px glyph inside a 56px target. WCAG 2.5.8 asks for 24px minimum and
-   this is more than double it, because the thing being aimed at is a chevron
-   the size of a comma. The button is transparent at rest and only earns a
-   backdrop on hover — subtle, but never invisible to a pointer.
+   `hidden` in the markup until strip-nav.js has measured a real overflow, so
+   they never appear on a shelf that fits, or at all with JS off, where the
+   strip is still a native scroller. See _docs/javascript.md.
 
-   `hidden` in the markup, removed by strip-nav.js only once it has measured a
-   real overflow. So they never appear on a shelf that fits, and never appear
-   at all with JS off — where the strip is still a native scroller, so nothing
-   is lost. See _docs/javascript.md.
-
-   Absolutely positioned against .strip__viewport, which does NOT scroll, so
-   they hold their place at the bleed edges while the content moves under
-   them. */
+   Positioned against .strip__viewport, which does not scroll, so they hold
+   the bleed's edges while the content moves under them. */
 .strip__nav {
   position: absolute;
-  /* Measured, like the height below — the .strip <ul> has a padding-top, so
-     the picture starts lower than this button's containing block and `top: 0`
-     left the backdrop proud of the thumbnail by exactly that padding. */
+  /* Measured by strip-nav.js, like the height below: the strip's top padding
+     puts the picture lower than `top: 0`. */
   top: var(--strip-thumb-top, 0);
-  /* [WARNING] THE THUMBNAIL'S HEIGHT, MEASURED BY strip-nav.js and published as
-     --strip-thumb-h on .strip__viewport. It was `bottom: var(--space-l)`, a
-     fixed guess at where the picture ends — wrong by whatever the caption
-     actually takes, and wrong by a DIFFERENT amount per strip, since Books is
-     3/4 and Album is 4/3. The backdrop hung past the thumbnail.
-
-     CSS cannot compute it: the height follows the column width, which follows
-     the viewport. The fallback keeps the old behaviour if the measurement has
-     not landed yet — it never renders, because the buttons are `hidden` until
-     the same function that measures reveals them. */
+  /* [WARNING] The thumbnail's height, measured by strip-nav.js and published
+     on .strip__viewport. CSS cannot compute it: it follows the column width,
+     which follows the viewport, and differs between the 3:4 and 4:3 strips.
+     The fallback never renders, because the buttons stay `hidden` until the
+     same function that measures reveals them. */
   height: var(--strip-thumb-h, calc(100% - var(--space-l)));
   z-index: 2;
 
@@ -1088,14 +783,10 @@ body:has(home-container) {
   inset-inline-end: 0;
 }
 
-/* [WARNING] A SCRIM, NOT A SURFACE COLOUR (2026-08-09: "a darker background (in light
-   mode, and vice versa), with an alpha opacity"). --bg-color-low is an opaque
-   panel tone and read as a pale box sitting on top of the photographs.
-
-   A mix of the FOREGROUND toward transparent inverts for free: dark over a
-   light page, light over a dark one, and translucent either way so the
-   thumbnail stays visible under it — which is the point of a scroll
-   affordance that overlaps content. */
+/* A scrim, not a surface color: an opaque panel tone reads as a pale box on
+   top of the photographs. A mix of the foreground toward transparent inverts
+   for free, dark on a light page and light on a dark one, and stays
+   translucent so the thumbnail shows through. */
 .strip__nav:hover,
 .strip__nav:focus-visible {
   opacity: 1;
@@ -1115,24 +806,19 @@ body:has(home-container) {
 }
 
 /* ---- Media badge ----------------------------------------------
-   A small icon over the corner of a thumbnail that leads to video or audio
-   (2026-08-01). Stills get nothing — absence is the default state, so the
-   badge means "this is not just a picture" rather than being one of three
-   markers a reader has to learn.
+   A small icon in the corner of a thumbnail that leads to video or audio.
+   Stills get nothing, so the badge means "not just a picture" rather than
+   being one of three markers to learn.
 
-   Bottom-left, not centered. A centered play button is the convention for a
-   video PLAYER, and these are links to a page that holds the video; putting a
-   play glyph in the middle of the frame promises playback in place and does
-   not deliver it. The corner reads as a label, which is what it is.
+   Bottom-left, not centered. A centered play button promises playback in
+   place, and these link to a page that holds the video; a corner reads as a
+   label, which is what it is.
 
-   The backdrop is not decoration either: the icon sits on a photograph whose
-   brightness is unknown, and `currentColor` alone would vanish on anything
-   pale. A dark scrim with a light glyph is legible on every image, which a
-   single color cannot be.
+   The scrim is not decoration: the photograph's brightness is unknown, and a
+   light glyph on a dark backdrop is legible on any image.
 
-   `aria-hidden` on the badge and the word in the image's alt instead — see the
-   note in card-grid.html for why a .visually-hidden span was the wrong tool
-   here (that utility does not exist on this site). */
+   `aria-hidden` on the badge, with the word in the image's alt instead; see
+   card-grid.html for why. */
 .media-badge {
   position: absolute;
   inset-inline-start: var(--space-3xs);

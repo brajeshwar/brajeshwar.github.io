@@ -1,59 +1,31 @@
 /* ============================================================
-   Search — the /search/ page, via `style: page-search` on <main>.
+   Search: the /search/ page, via `style: page-search` on <main>.
    ------------------------------------------------------------
-   [WARNING] THIS FILE LOST ~11 KB ON 2026-08-09 AND THAT IS THE HEADLINE.
-   It was 11,519 bytes of `#search .pagefind-ui__*` rules theming Pagefind's
-   DEFAULT UI. /search/ no longer runs the Default UI — it runs the Modular UI,
-   the same component as the header's ⌘K palette — so every one of those
-   selectors now matches nothing. They are deleted rather than kept "just in
-   case": a selector that cannot match is not a fallback, it is 11 KB of the one
-   stylesheet every page on this site downloads.
+   The page runs Pagefind's Modular UI, the same component as the
+   header's ⌘K palette. Its result list (`.pagefind-modular-list-*`)
+   is styled in chrome.scss without a panel prefix, so this page
+   picks it up for free. Only what belongs to a full page rather
+   than a popup lives here.
 
-   What replaced them is below, and it is short for a reason: the result list
-   (`.pagefind-modular-list-*`) is already styled in chrome.scss WITHOUT a
-   `.site-search__panel` prefix, so those rules were always global and this page
-   picks them up for free. Only what is specific to a full page rather than a
-   popup lives here.
+   The Modular UI's classes are flat and unhashed, so these rules
+   need no ID scoping.
 
-   ------------------------------------------------------------
-   HISTORY WORTH KEEPING, from the file this replaced. Both notes were paid for
-   in measurement and neither is obvious:
+   No raw color values here; color lives in themes.scss.
 
-   1. Pagefind's Default UI carries Svelte scoping hashes, so
-      `.pagefind-ui__result.svelte-4xnkmf.svelte-4xnkmf` is (0,3,0) and beat any
-      plain class we wrote — and its <link> sat in the page body, so it won
-      source-order ties too. Everything had to be scoped under `#search` to
-      apply at all. [WARNING] THE MODULAR UI DOES NOT DO THIS: its classes are flat and
-      unhashed, which is why the rules below need no ID scoping.
-
-   2. On 2026-07-27, with the whole file REMOVED, /search/ rendered identically
-      — ~10 KB was shipping and styling nothing, because of (1). The lesson
-      generalises past Pagefind: **delete a stylesheet and reload before
-      believing it does anything.** That is how this rewrite was checked too.
-
-   NO raw color values; there are no exceptions to "color only in themes.scss".
-   Test with `make serve` — plain `jekyll serve` does not build the index, and
-   its --watch wipes _site/pagefind/.
+   Test with `make serve`. Plain `jekyll serve` does not build the
+   index, and its --watch wipes _site/pagefind/.
    ============================================================ */
 
-/* The three mounts search.js fills: input, summary, results.
+/* The three mounts search.js fills: input, summary, and results.
 
-   Capped at the reading measure rather than left at the full 1024 band. The
-   palette is `min(92vw, 40rem)` and this lands within a few pixels of it, so
-   the two searches are the same shape as well as the same component — and a
-   result excerpt is prose, which wants the measure like all the other prose on
-   this site.
+   Capped at the reading measure. The palette is `min(92vw, 40rem)` and this
+   lands within a few pixels of it, so the two searches are the same shape, and
+   a result excerpt is prose, which wants the measure.
 
-   [WARNING] ONE BLOCK PER SELECTOR — the file this replaced carried eight selectors
-   declared twice each, the first copy losing silently on source order. The
-   Pagefind variables below belong to this same rule for that reason, not to a
-   second `.page-search__ui` block further down.
-
-   Those six variables are COPIED DELIBERATELY from `.site-search__panel` in
-   chrome.scss and the two must stay in step. They are not shared via a
-   placeholder because the panel's block also carries the popup geometry (fixed
-   position, viewport clamps, the scrim shadow), none of which means anything on
-   a page that sits in the flow. If you retune one, retune both. */
+   The six Pagefind variables are copied from `.site-search__panel` in
+   chrome.scss, and the two must stay in step. They are not shared because the
+   panel's block also carries the popup geometry, which means nothing on a page
+   in the flow. Keep them in this one block, not a second one further down. */
 .page-search .page-search__ui {
   max-width: var(--body-width-ideal);
   margin-block: var(--space);
@@ -66,13 +38,12 @@
   --pagefind-ui-font: var(--font-family-sans-serif);
 }
 
-/* The summary reuses `.site-search__summary` from chrome.scss — same element,
-   same job, already styled and already hidden when empty. Nothing to add.
+/* The summary reuses `.site-search__summary` from chrome.scss, already styled
+   and already hidden when empty.
 
    The input is left to Pagefind's own pagefind-modular-ui.css, injected by
-   search.js, exactly as it is in the palette. That is the whole point of the
-   change: one component, one look, one place it can go wrong. Style it here
-   and the two searches drift apart again. */
+   search.js, as it is in the palette. One component, one look. Style it here
+   and the two searches drift apart. */
 
 /* JS-off. Pagefind cannot run without JavaScript, so the page offers routes to
    the content instead of a box that would never work (guardrail 4). */

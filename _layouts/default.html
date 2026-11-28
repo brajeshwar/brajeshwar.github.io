@@ -14,11 +14,9 @@
 <meta name="description" content="{{ site.description }}">
 <meta name="color-scheme" content="light dark">
 {%- comment -%}
-  Opt-in `noindex: true` in a page's front matter. Only /random/ uses it: the
-  page is a doorway, not a destination — its content is one link that changes
-  every build, so indexing it would put a permanently-stale result in search
-  engines for a URL whose whole point is that it never has fixed content.
-  `follow` so the links out of it still carry.
+  `noindex: true` in front matter keeps a page out of search engines. /random/
+  uses it, being a doorway whose one link changes every build. `follow`, so
+  the links out of it still count.
 {%- endcomment -%}
 {%- if page.noindex %}<meta name="robots" content="noindex, follow">{% endif -%}
 <meta name="fediverse:creator" content="@brajeshwar@margins.oinam.com">
@@ -31,13 +29,9 @@
   CSS half is in _sass/base.scss. theme-toggle.js does the rest.
 
   [WARNING] `data-cfasync="false"` keeps Cloudflare's Rocket Loader off it.
-  Rocket Loader holds back every script on the live site until the page has
-  loaded, so without it a reader with Dark chosen on a light system saw each
-  page paint white and fade to dark. jekyll serve has no Rocket Loader, so
-  it never showed there.
-
-  A Liquid comment, not an HTML one: this is removed at build time, where an
-  HTML comment would ship to every page.
+  Rocket Loader holds scripts back until the page has loaded, so without it a
+  page would paint in the wrong mode and then change. jekyll serve has no
+  Rocket Loader, so this never shows locally.
 {%- endcomment -%}
 <script data-cfasync="false">(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=(t==='light'||t==='dark')?t:'auto';if(t==='light'||t==='dark')document.querySelector('meta[name=color-scheme]').content=t;}catch(e){}})();</script>
 
@@ -63,73 +57,41 @@
 <link rel="preload" href="{{ '/assets/fonts/alumni-sans/AlumniSans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 {%- comment -%}
-  One external stylesheet for the whole site, replacing the inlined <style>
-  on 2026-07-27. /assets/* is served `cache-control: max-age=31536000`
-  gzipped, so this is fetched once and is then free on every page for a year;
-  the inline version re-sent ~6.6KB gzipped on every page view and could
-  never be cached, because the HTML is only max-age=600. The reasoning, the
-  cascade order and the leak it was careful to avoid are all in the file.
+  One stylesheet for the whole site. /assets/* is cached for a year, so it is
+  fetched once and then free on every page; the HTML itself is cached only
+  for minutes, which is why the CSS is not inlined.
 
-  Plain render-blocking <link>, deliberately — no preload, no async. It must
-  block, or the page paints unstyled. It is also below the no-flash script
-  above, which only sets data-* on <html> and so is unaffected either way.
-
-  The href is rewritten to site.<hash>.css by scripts/hash-assets.mjs during
-  the build. A year-long cache with a stable filename would strand returning
-  readers on old CSS.
+  A plain, render-blocking <link>, with no preload and no async: the page
+  must not paint unstyled. scripts/hash-assets.mjs rewrites the href to a
+  hashed name, so a year's cache never holds old CSS.
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/styles/site.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/print.css' | relative_url }}" media="print">
 <script defer src="{{ '/assets/scripts/theme-toggle.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/scripts/theme-cord.js' | relative_url }}"></script>
 {%- comment -%}
-  Sidenotes, only where there are footnotes to turn into sidenotes. It is the
-  largest script on the site (4.9 KB minified, 1.9 KB gzipped) and **85 of
-  1,456 posts — 5.8% — have footnotes**; on every other page it loaded, ran,
-  found nothing and returned.
+  Sidenotes, only where kramdown has written a footnotes block. It is the
+  largest script on the site, and few posts have footnotes.
 
-  [WARNING] The test must be INLINE in the `if`. Liquid's `assign` does not evaluate
-  `contains`: it fails silently AND truthily, so binding it to a variable
-  first would ship the script everywhere while reading as correct. Same trap
-  as `_layouts/page.html` and the old conditional code.css.
-
-  `class="footnotes"` is what kramdown wraps the foot block in, and it is what
-  sidenotes.js itself looks for.
+  [WARNING] Keep the test inline in the `if`. Liquid's `assign` does not
+  evaluate `contains`; it comes out true, silently, so a variable would ship
+  the script everywhere. The same holds for the two tests below. See
+  _docs/javascript.md.
 {%- endcomment -%}
 {% if content contains 'class="footnotes"' %}<script defer src="{{ '/assets/scripts/sidenotes.js' | relative_url }}"></script>{% endif %}
 <script defer src="{{ '/assets/scripts/search.js' | relative_url }}"></script>
 {%- comment -%}
-  Random, on the one page that carries the post index. Gated on the index
-  element rather than on `page.url == '/random/'` so the two cannot drift: the
-  script does nothing without that element, and this is the same test the
-  script itself makes.
-
-  [WARNING] Inline in the `if`, like the others. Liquid's `assign` does not evaluate
-  `contains` — it fails silently AND truthily, so hoisting it would ship this
-  on all ~1,483 pages while reading as correct.
+  Random, on the one page that carries the post index. The test is the
+  element the script looks for, not the page's URL, so the two cannot drift.
 {%- endcomment -%}
 {% if content contains 'id="random-index"' %}<script defer src="{{ '/assets/scripts/random.js' | relative_url }}"></script>{% endif %}
 {%- comment -%}
-  Strip arrows, on the one page that has thumbnail strips. Gated on the
-  viewport element rather than on `page.url == '/'` so the two cannot drift —
-  the script does nothing without it, and this is the same test the script
-  itself makes.
-
-  [WARNING] Inline in the `if`, like the others. Liquid's `assign` does not evaluate
-  `contains`; it fails silently AND truthily, so hoisting it would ship this
-  on all ~1,484 pages while reading as correct.
+  Strip arrows, on the one page with thumbnail strips, tested the same way.
 {%- endcomment -%}
 {% if content contains 'class="strip__viewport"' %}<script defer src="{{ '/assets/scripts/strip-nav.js' | relative_url }}"></script>{% endif %}
 
 {%- comment -%}
-  Page actions needs no script. page-actions.js existed only to unhide a
-  Print button, and that button was removed on 2026-10-31 — see
-  _includes/page-actions.html.
-{%- endcomment -%}
-{%- comment -%}
-  Back to Top. Site-wide, but self-limiting: the script returns immediately on
-  a page that isn't tall enough to need one, so short pages pay a parse and
-  nothing else. See _docs/javascript.md.
+  Back to top, on every page. On a short one it returns at once.
 {%- endcomment -%}
 <script defer src="{{ '/assets/scripts/back-to-top.js' | relative_url }}"></script>
 {%- comment -%}
@@ -140,38 +102,11 @@
 {%- endcomment -%}
 <script defer src="{{ '/assets/scripts/keys.js' | relative_url }}" data-help="{{ '/assets/scripts/keys-help.js' | relative_url }}" data-home="{{ '/' | relative_url }}" data-random="{{ '/random/' | relative_url }}"></script>
 {%- comment -%}
-  NO ANALYTICS SCRIPT IN THIS FILE, AND NOTHING TO ADD HERE. Measurement is
-  Cloudflare's, in two parts, neither in this repository. Its edge analytics
-  count requests at the edge, with no markup. And Cloudflare's Web Analytics
-  is switched on for the brajeshwar.com domain, so Cloudflare itself inserts
-  ONE beacon (static.cloudflareinsights.com) into every page on the way out,
-  for real browsers only: a plain curl never sees it, a browser always does
-  (checked 2026-11-28, one beacon per page, this domain's own token). Settled
-  2026-07-31: "Remove oinam.net analytics. We will stick to Cloudflare."
+  No analytics script, and none to add. Cloudflare Web Analytics inserts its
+  one beacon into every page on the way out, for browsers only, so curl never
+  sees it. See _docs/hosting.md.
 
-  History, because this has moved twice and the reasoning is easy to lose:
-  the self-hosted Umami beacon at analytics.oinam.net was removed 2026-07-27,
-  restored 2026-07-31 on request, and removed again the same day once the
-  numbers below came in. It was:
-
-    <script defer src="https://analytics.oinam.net/script.js"
-            data-website-id="7cc63f26-aabf-4814-88c9-9c3e29f1c783"></script>
-
-  [WARNING] DO NOT add Cloudflare's Web Analytics snippet here as well: Cloudflare
-  already inserts it, and a second copy would count every visit twice. And
-  know its limits. Its beacon loads from static.cloudflareinsights.com
-  — a separate hostname, so it costs the reader a DNS lookup and a TLS
-  handshake, as Umami did. And it is on standard tracker blocklists:
-  measured 2026-07-31, that host does not resolve on Brajeshwar's own DNS
-  while cloudflare.com does, so it records nothing for exactly the readers
-  most likely to visit. Edge analytics has no such failure mode because there
-  is no client request to block; for counting, trust it over Web Analytics.
-
-  If richer per-visit data is ever wanted, the option that does not add an
-  origin is to PROXY a self-hosted beacon through this domain — Cloudflare
-  already fronts the site, so a path like /js/script.js can pass through to
-  the analytics host and ride the connection the browser already has. See
-  todo.md.
+  [WARNING] A second copy here would count every visit twice.
 {%- endcomment -%}
 
 </head>

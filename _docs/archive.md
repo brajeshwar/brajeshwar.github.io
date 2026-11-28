@@ -177,7 +177,7 @@ with the margin at 20mm, headers on and headers off paginate identically.**
 [WARNING] **FOUR MEASUREMENT CLAIMS WERE PUBLISHED WRONG BEFORE THAT WAS FOUND**, and three were harness
 bugs rather than CSS mistakes — a stale `@page{size:A4}` left in the probe baseline made every
 run labelled "Letter" secretly A4, and *the two columns agreeing to the byte* was the tell that
-got ignored twice. The full list is in the comments in `_sass/cv.scss`. **Two runs matching
+got ignored twice. The full list was in the comments in `_sass/cv.scss` until 2026-11-28; it is in git there. **Two runs matching
 exactly is a reason to distrust the harness, not to trust the result.**
 
 **Still open, all one-liners, all his call:** the contact line keeps its one LinkedIn URL (the
@@ -3864,3 +3864,42 @@ This shipped broken in the appearance panel until 2026-07-27. `currentColor` res
 `--color-primary-fg` when chosen and `--text-muted` when not, so it always contrasts with what
 it sits on. Same trap as the `--bg-color-high` one: two tokens that look unrelated by name and
 resolve to the same color.
+
+# From the code's comments
+
+On 2026-11-28 the comments in `_sass/`, `assets/scripts/`, `_layouts/`, and `_includes/` were cut
+to the reasons that still hold. The built CSS, JS, and pages were byte-identical before and
+after. These lessons lived only in what was cut; the rest of the history is in git.
+
+- `<audio>` with `height: auto` collapsed the player to 0px on the three posts with audio.
+- Link underlines: 1px at rest and 2px on hover was judged too thick; both are the hairline, and
+  color carries the hover. Rest-to-hover underline contrast went from 1.91x to 5.01x in light
+  and 1.42x to 3.40x in dark with the 50% mix.
+- The blockquote rule once dropped from 3px to 1px by a token swap made "for presence"; a
+  low-contrast palette hid the mistake.
+- `.large` was once a 960px middle step and was merged with `.full`, so wide pictures match the
+  header and footer.
+- Strip thumbnails as `flex: 1 0 ...` came out at different sizes (192px against 288px), and a
+  wrapping strip made `overflows()` report false at 320 to 480px, hiding the arrows. Both are
+  kept short as warnings in `home.scss`.
+- A fixed -10px row highlight on the home list overflowed 320 and 360px screens by about 3px;
+  it is `min()` against the side gutter.
+- Under reduced motion, `scrollBy({ behavior: 'smooth' })` did not move a strip at all; `auto`
+  does. A script-made scroll can also change `scrollLeft` without firing `scroll`, so
+  `strip-nav.js` updates its arrows itself.
+- Masonry reserve: an image with `width`/`height` 600x464 reserves 189.3px, a 225x300 hint
+  reserves 326.4px, and no attributes reserves 16px.
+- One footnote on `/about/` once pulled it from the band to the measure (right edge 1268 to
+  909px), which is why a page can opt out of `.container-ideal`.
+- `sidenotes.js` once measured room against the viewport, which reports gutter the band does
+  not have; it measures against the article's parent.
+- Delete a stylesheet and reload before believing it does anything: about 10 KB of Pagefind
+  Default UI rules once shipped while styling nothing.
+- A selector list pairing a dead and a live selector makes a regex sweep dangerous; one took
+  out the `/now/` spine. Edit by hand and diff the built declarations.
+- Matching blockquotes to sidenotes by their distance in the Markdown overstated overlaps by
+  about 60%; check rendered geometry.
+- A design token kept in step with a JS constant (`--sidenote-min-gutter` and
+  `MIN_GUTTER_REM`) is two sources of truth; the token was removed.
+- The deleted Life/Work filter on `/about/` filtered with JavaScript off, by `:has()`,
+  `:checked`, and `:target`. The pattern may be worth reusing.

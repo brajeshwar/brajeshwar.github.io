@@ -1,32 +1,28 @@
 /* ============================================================
-   Page actions — the "Open in …" bar on the title line
+   Page actions: the "Open in …" bar on the title line
    ------------------------------------------------------------
    Emitted by _includes/page-actions.html, which _layouts/page.html places
-   beside the <h1> when a page sets `page_actions: true`. Built 2026-08-09 for
-   /cv/, but nothing here is scoped to a page: a post opts in the same way
-   ("prepare that we will likely have this with others such as the posts").
+   beside the <h1> when a page sets `page_actions: true`. Nothing here is
+   scoped to a page, so a post can opt in the same way.
 
-   [WARNING] THAT MAKES THESE GLOBAL SELECTORS, which since 2026-07-27 means they
-   reach every page. Safe because the classes are specific and owned by one
-   include — but do not add loose descendant rules (`a`, `svg`, `button`)
-   without the `.page-actions` prefix carrying them.
+   [WARNING] That makes these global selectors, reaching every page. They are
+   safe because the classes are specific and owned by one include, but do not
+   add a loose descendant rule (`a`, `svg`, `button`) without the
+   `.page-actions` prefix carrying it.
    ============================================================ */
 
 /* ---- The title row ------------------------------------------
-   Only exists when a page opts in; the layout emits this wrapper together with
-   the bar, so the ~1,470 pages that do not opt in keep a bare <h1> with no div
-   and no flex context.
+   Exists only when a page opts in, so every other page keeps a bare <h1>
+   with no wrapper and no flex context.
 
-   [WARNING] `align-items: baseline`, NOT `center`. The bar is a row of 32px circles
-   next to a --step-2 title; centring hangs them visibly low against the
-   title's cap height. Baseline sits them on the title's own line, which is
-   what "at the same line as the title" asked for.
+   [WARNING] `align-items: baseline`, not `center`. The bar is a row of 32px
+   circles beside a --step-2 title; centering hangs them low against the
+   title's cap height. Baseline sits them on the title's own line.
 
-   [WARNING] IT WRAPS, deliberately. Below roughly 30rem a long title and four icons
-   cannot share a line, and `flex-wrap` drops the bar underneath — still flush
-   right. Do not replace this with a media query: the breakpoint depends on the
-   title's length, which differs per page, and wrapping finds it per page for
-   free. */
+   [WARNING] It wraps on purpose. A long title and four icons cannot always
+   share a line, and `flex-wrap` drops the bar underneath, still flush right.
+   Do not replace this with a media query: the breakpoint depends on each
+   title's length, and wrapping finds it per page. */
 .page-head {
   display: flex;
   flex-wrap: wrap;
@@ -35,33 +31,30 @@
   gap: var(--space-2xs) var(--space-s);
 }
 
-/* [WARNING] ON A POST THE ROW STILL SPANS THE BAND, even though it now carries the
-   DATE rather than the title. `.post h1` is `width: 100cqi`, so the title ends
-   on the band's right edge — and the bar has to land on that same edge or it
-   reads as misaligned with the thing above it. The row is inside the
-   .container-ideal article, so without this it would stop at 665px.
+/* On a post the row carries the date, not the title, because a long title
+   wraps and would push the bar onto its own line; a date never wraps.
 
-   The title is no longer in this row at all (2026-08-09), which is the point:
-   long post titles wrap, and a wrapping title kept pushing the bar onto its
-   own line. A date never wraps. */
+   [WARNING] The row still spans the band. `.post h1` is `width: 100cqi`, so
+   the title ends on the band's right edge, and the bar has to land on that
+   same edge or it reads as misaligned. Inside the .container-ideal article
+   the row would otherwise stop at the measure. */
 .post .page-head {
   width: 100cqi;
   max-width: 100cqi;
 }
 
-/* [WARNING] AND THE TITLE MUST SHRINK TO ITS TEXT. Without this it keeps `width:
-   100cqi` from post.scss, fills the row on its own and wraps the bar again.
+/* [WARNING] The title must shrink to its text. Otherwise it keeps `width:
+   100cqi` from post.scss, fills the row on its own, and wraps the bar.
    (0,2,0) beats `.post h1`'s (0,1,1), so no !important is needed. */
 .page-head .page-title {
   width: auto;
   max-width: 100%;
 }
 
-/* [WARNING] `.post time` is `display: block` with `margin: … auto …`, which in a flex
-   row makes it a stretched item with auto side-margins — it would centre
-   itself and shove the bar off the end. Reset both so it sits at the row's
-   left where the prose starts. Its vertical margins are kept: they are the
-   spacing between the title, the date and the article body. */
+/* [WARNING] `.post time` is `display: block` with auto side margins, which in
+   a flex row centers it and shoves the bar off the end. Reset both so it sits
+   at the row's left, where the prose starts. Its vertical margins stay; they
+   space the title, the date, and the body. */
 .page-head time {
   margin-left: 0;
   margin-right: 0;
@@ -99,45 +92,28 @@
   user-select: none;
 }
 
-/* [WARNING] `.page-actions__link` IS GONE. The two AI targets were word marks for one
-   round and are icons since 2026-08-09, so every child of the bar is now an
-   `.icon-button`. Its hover and underline rules went with it rather than
-   lingering as selectors that can never match. */
+/* Every button wears the shared `.icon-button` from chrome.scss, the same
+   component as the header's tools: a 32px circle with a --icon-glyph-size
+   glyph, the same hover fill, and the same focus ring. One size for one job,
+   so the bar follows the header if that token is ever retuned.
 
-/* [WARNING] EVERY BUTTON WEARS THE SHARED `.icon-button` FROM chrome.scss — the same
-   component as the header's search, RSS and appearance tools: a 32px circle
-   with a --icon-glyph-size glyph, the same hover fill and the same focus ring.
-
-   That is the answer to "Is 36px a good standard for icons?" — no, because
-   this site already standardised at 32px/17px for exactly this job, and 36
-   would be a third size doing it. Reusing the class also means these follow
-   the header if that token is ever retuned, instead of drifting from it.
-
-   All that is left here is what the header's tools do NOT want: a resting
-   colour one tier quieter, because this bar sits beside a title rather than in
-   the page furniture. Hover and focus come from .icon-button. */
+   All that is left here is what the header does not want: a resting color
+   one tier quieter, because this bar sits beside a title rather than in the
+   page furniture. */
 .page-actions__btn {
   color: var(--text-color-lower);
 }
 
-/* [WARNING] THE GLYPH SIZE HAS TO BE SET HERE TOO. chrome.scss scales icons with
-   `site-tools svg`, scoped to the header's custom element — so outside the
-   header an icon falls back to whatever width/height its FILE declares. That
-   is why markdown and pdf rendered visibly smaller than openai and claude for
-   one build: they were authored at 16 and the others at 20.
+/* [WARNING] The glyph size has to be set here too. chrome.scss sizes icons
+   with `site-tools svg`, scoped to the header, so outside it an icon falls
+   back to whatever width and height its file declares. Files drawn at 16
+   and at 20 then render at visibly different sizes.
 
-   pdf.svg came back on 2026-10-31 for the PDF link that replaced the print
-   button on /cv/, restored byte-for-byte from before e50377b7.
-
-   [WARNING] icons/print.svg (2026-09-07, deleted 2026-10-31) was drawn to the same
-   20px envelope AND to the same ink box as markdown.svg — roughly x 3–21,
-   y 3.5–20.5. The declared size is overridden below, but the artwork's own
-   margins are not, so an icon drawn edge-to-edge inside its viewBox reads
-   bigger than its neighbours at the same rendered size.
-
-   All files are 20px now, matching the house convention, and this rule makes
-   the authored number irrelevant the way the header's does — same token, so
-   the bar and the chrome cannot drift. */
+   The same token as the header's, so the authored number stops mattering
+   and the bar and the chrome cannot drift. What this cannot override is the
+   artwork's own margin inside its viewBox: an icon drawn edge to edge reads
+   bigger than its neighbors at the same size. Draw new icons to the house
+   20px envelope with the same ink box as markdown.svg. */
 .page-actions svg {
   width: var(--icon-glyph-size);
   height: var(--icon-glyph-size);
@@ -147,25 +123,17 @@
   color: var(--text-color);
 }
 
-/* His `|`. A border on an empty span rather than a literal pipe character, so
-   it scales with the row instead of sitting on the font's baseline. */
+/* The separator. A border on an empty span rather than a literal pipe, so it
+   scales with the row instead of sitting on the font's baseline. */
 .page-actions__sep {
   width: 0;
   height: 1.1em;
   align-self: center;
   margin-inline: var(--space-3xs);
-  /* [WARNING] --border-color-high (18%), NOT --rule (10%). A vertical hairline shows
-     far less of itself than a horizontal one — it is one or two device pixels
-     tall per line of text rather than spanning the page — so the tier that
-     reads correctly as a horizontal rule disappears as a pipe. Brajeshwar,
-     2026-08-09: "they are too light to be seen, use the default border color
-     (I think that is the ones lighter than the header/footer but darker than
-     the pipe separator)".
-
-     That places it exactly: darker than --rule (10%), lighter than the
-     --rule-strong (32%). The middle rung, 18%. The header had
-     a twin of this divider until 2026-11-28, when the theme's pull cord took
-     its place. */
+  /* [WARNING] --border-color-high (18%), not --rule (10%). A vertical hairline
+     shows far less of itself than a horizontal one, so the tier that reads
+     as a horizontal rule disappears as a pipe. 18% is the middle rung,
+     between --rule and --rule-strong (32%). */
   border-left: var(--border-size) var(--border-style) var(--border-color-high);
 }
 

@@ -1,43 +1,28 @@
 /* ============================================================
-   Page — styles for the page layout.
+   Page: styles for the page layout.
    ------------------------------------------------------------
-   Concatenated into assets/styles/site.css with everything else
-   and shipped to every page (2026-07-27; it used to be gated to
-   the page layout by styles-pages.html, which no longer exists).
-   Nothing here may rely on that gate — see the scoping note on
-   the rule below, which is exactly what went wrong when it went.
-
-   Was empty; it is the hook for page-only styling, and the
-   last-edited stamp is the first thing to need it.
+   This ships to every page, posts included, like every partial.
+   Each rule here anchors to `.page` or to a class a page opts
+   into; see the scoping note below.
    ============================================================ */
 
 /* ---- Prose measure -----------------------------------------
-   Pages fill the standard site width now (page.html no longer wraps the
-   article in .container-ideal). That is right for a grid, a table or a
-   gallery, and wrong for a paragraph — 1024px of text is ~150 characters a
-   line, against the ~66 design.md asks for.
+   Pages fill the site width, which is right for a grid, a table, or a
+   gallery, and wrong for a paragraph: 1024px of text is about 150
+   characters a line, against the 66 design.md asks for. So the cap is on
+   the text, not the container. Block-level prose is held at --measure;
+   anything structural (card grids, tables, figures, full-bleed images) is
+   left off this list and spans the band.
 
-   So the cap moved from the CONTAINER to the TEXT. Block-level prose is held
-   at --measure; anything structural — .item__cards grids, tables, figures,
-   full-bleed images — is deliberately absent from this list and spans the
-   band.
+   Left-aligned, matching how articles sit in the band, so every page's text
+   starts on the same line as the header and footer rules.
 
-   Left-aligned, not centered, matching how articles sit in the band, so every
-   page's text starts on the same line as the header and footer rules.
-
-   SCOPED TO .page ON PURPOSE (2026-07-27). These were `main > article > p`
-   and so on, which was safe only while this file loaded on the page layout
-   alone. Every stylesheet now ships in one bundle to every page, and a post
-   is also `main > article` — so the unscoped version reached all ~1,456 of
-   them. The damage was not hypothetical: `max-width: var(--measure)` has no
-   competitor in post.css, which sets `width` on the title and not
-   `max-width`, so `main > article > h1` would have won and clamped every
-   post title to the 665px measure — silently undoing the full-width titles.
-
-   `.page` is set by _layouts/page.html, mirroring `.post` on a post's
-   article. If that class ever comes off the layout, this whole block stops
-   applying and pages go full-band — visible immediately, which is the right
-   way for it to fail.
+   [WARNING] Scoped to `.page` on purpose. A post is also `main > article`,
+   and post.scss sets `width` on its title but not `max-width`, so an
+   unscoped `main > article > h1` would clamp every post title to the
+   measure. `.page` is set by _layouts/page.html, as `.post` is on a post.
+   If it ever comes off, pages go full-band, which is visible at once and
+   the right way to fail.
    ------------------------------------------------------------ */
 .page-prose-measure,
 .page > p,
@@ -50,14 +35,12 @@
   margin-inline: 0 auto;
 }
 
-/* Opt-in last-edited stamp. Pages carry no date of their own the way posts
-   do, so `edited:` in a page's front matter is how one gets stated. The
-   layout renders nothing at all when the key is absent, so this styles a
-   thing that only appears where it was asked for.
+/* Opt-in last-edited stamp. Pages carry no date of their own, so `edited:`
+   in the front matter is how one is stated, and the layout renders nothing
+   without it.
 
-   Foot of the page, not the head: it is a modification note, not a
-   publication date, and putting it up top would read as the latter. Quiet
-   enough to be a footnote to the page rather than part of its content. */
+   At the foot, not the head: it is a modification note, and up top it would
+   read as a publication date. */
 .page-edited {
   margin-top: var(--space-l);
   padding-top: var(--space-2xs);
@@ -68,60 +51,35 @@
 }
 
 /* ---- A card grid on a footnoted page --------------------------
-   [WARNING] HISTORICAL AS OF 2026-08-01: /books/ no longer has footnotes — its prose
-   moved to _backup/books-BCK.md — so that page's article is plain `.page` at
-   the full band now and this rule is a no-op there. It is kept because the
-   mechanism is real and the next footnoted page with a gallery will need it,
-   and because putting the prose back would silently restore the 665px cage.
-   Verified after the removal: article `.page`, 1024px, grids 1024px.
+   A page with footnotes gets `container-ideal` on its <article> from
+   page.html, because sidenotes sit just past the measure column and need it
+   to exist as a box. Everything inside is then measure-wide, a gallery too.
+   No page needs this today, but the next footnoted page with a gallery will.
 
-   `/books/` had footnotes, so page.html gave its <article> the
-   `container-ideal` class — sidenotes are positioned just past the right edge
-   of the measure column and need that column to exist as a box. The side
-   effect is that everything inside is 665px, including a gallery, and
-   page.html's own comment predicts this exact case:
+   So the grid breaks back out. `100cqi` is `main`'s inline size, the band,
+   the same unit the wide images and video embeds use. The article is
+   left-aligned, so a child at the band's width starts on the same edge and
+   runs to the far side.
 
-     "such a page is measure-width throughout, so a grid or gallery on it will
-      not span the band … A page that needs both wants a .container-ideal
-      wrapper around just the footnoted part instead"
-
-   Rather than invert the page for it, the grid breaks back out. `100cqi` is
-   `main`'s inline size (main declares `container: main / inline-size`), i.e.
-   the band — the same unit the wide images and video embeds use. The article
-   is left-aligned in the band, so a child at the band's width starts on the
-   same edge and simply runs to the far side.
-
-   [WARNING] Anchored to `.album`, not to `.item__cards`. The grid may want the band;
-   an arbitrary `<ul>` in prose must not. `.album` is the deliberate opt-in a
-   page writes around a gallery, and it is what album.scss already keys its
-   card sizing off, so one class means one decision.
-
-   Measured 2026-08-01: /books/ grids 665px → 1024px, prose unchanged at the
-   measure, sidenotes still placed. */
+   [WARNING] Anchored to `.album`, not to `.item__cards`. A gallery may want
+   the band; an arbitrary list in prose must not. `.album` is the opt-in a
+   page writes around a gallery, and album.scss keys off it too. */
 .page > .album {
   width: 100cqi;
   max-width: 100cqi;
 }
 
 /* ---- Card-grid aspect ratios ----------------------------------
-   The `ratio` passed to card-grid.html lands here as a class, because the
-   <img width>/<height> attributes only reserve space — album.scss sets
-   `width: 100%` with height auto, so without this a card renders at whatever
-   ratio the file happens to be. Measured 2026-08-01: /photos/ rendered 0.75
-   (portrait) while 4x3 was requested.
+   The `ratio` passed to card-grid.html lands here as a class. The <img>
+   width and height only reserve space; with `width: 100%` and height auto, a
+   card would otherwise render at whatever ratio its file happens to be.
+   `object-fit: cover` fills the frame and center-crops the rest.
 
-   `object-fit: cover` fills the frame and center-crops the overflow.
-
-   [WARNING] THE COST IS PORTRAIT PHOTOS. A vertical shot in a 4:3 landscape frame
-   loses its top and bottom, which on a photo page is a real loss rather than a
-   cosmetic one. Two ways out if that starts to hurt, both one line:
-     · `1:1` — crops portrait and landscape equally rather than punishing one
-     · drop the rule for this grid entirely — `.item__cards` is
-       `align-items: start`, so cards of different heights already sit fine and
-       nothing is cropped at all. That is the right answer for a gallery of
-       mixed orientations; a uniform grid is the right answer for an index.
-   The home strip is a single scrolling ROW and has no such choice: ragged
-   heights there would break the line, so it stays uniform whatever this does. */
+   [WARNING] The cost is portrait photos. A vertical shot in a 4:3 frame loses
+   its top and bottom. If that starts to hurt, either use `1:1`, which crops
+   both orientations equally, or use the masonry layout below, which crops
+   nothing. A uniform grid suits an index; a mixed gallery wants masonry.
+   The home strip is a single scrolling row and stays uniform regardless. */
 .card-grid--4x3 img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -132,48 +90,33 @@
 }
 
 /* ---- Masonry, with no JavaScript ------------------------------
-   /album/ only (2026-08-01: "can we introduce masonry layout to /album/. Can
-   we stay with just CSS or will we need JavaScript").
+   Multi-column, because native masonry is still not shippable (checked in
+   Chrome 150 on 2026-08-01: all three competing syntaxes unsupported). It
+   does the one thing masonry is for: every image keeps its own height and
+   nothing is cropped.
 
-   Just CSS. Native masonry is still not shippable — measured in Chrome 150 on
-   2026-08-01, all three competing syntaxes report false:
-   `grid-template-rows: masonry`, `display: masonry`, and the newer `item-flow`.
-   So this is multi-column, which has been universally supported for a decade
-   and does the one thing masonry is actually for: let every image keep its own
-   height so nothing is cropped.
+   `columns: 14rem` is a column width, not a count. The browser fits as many
+   as the container allows and rebalances on resize, so there are no
+   breakpoints and none are wanted.
 
-   `columns: 14rem` is a column WIDTH, not a count — the browser fits as many
-   ~14rem columns as the container allows and rebalances on resize, so there
-   are no breakpoints here and none are wanted.
+   `break-inside: avoid` on the item is the whole trick; without it a photo
+   splits across two columns. Columns have no row gap, so the vertical rhythm
+   is the item's own margin.
 
-   `break-inside: avoid` on the item is the whole trick. Without it a figure
-   splits across a column boundary and you get the top half of a photograph at
-   the foot of one column and the bottom half at the head of the next.
+   [WARNING] The trade-off is reading order. Columns flow down, then across,
+   so items 1, 2, and 3 run down the left. Fine for a gallery that is
+   browsed; wrong for anything where "next" must mean "to the right", like a
+   chronological feed. That is the one case where a JavaScript masonry would
+   earn its keep.
 
-   Columns have no row-gap, so the vertical rhythm is the item's own
-   margin-bottom. `column-fill: balance` is the default and is what keeps the
-   columns near-equal height rather than filling the first one completely.
+   [WARNING] The ratio is deliberately unset, so the card-grid--* ratio rules
+   must not apply. That is why this is its own class, not a modifier.
 
-   [WARNING] THE REAL TRADE-OFF IS READING ORDER, and it is the reason to reach for
-   JavaScript if it ever matters. Columns flow top-to-bottom and THEN across:
-   with three columns, items 1-2-3 run down the left, not across the top. For
-   an album, which is browsed rather than read in sequence, that is fine and
-   arguably natural. For anything where "next" must mean "to the right" —
-   a chronological feed, a numbered list — it is wrong, and no amount of CSS
-   fixes it. That is the one case where a JS masonry earns its keep; nothing
-   else here does.
-
-   [WARNING] The ratio is deliberately unset, so `aspect-ratio` from the card-grid--*
-   rules must NOT apply. That is why this is a separate class rather than a
-   modifier stacked on top of one.
-
-   [WARNING] AND THE SELECTOR NEEDS TWO CLASSES. cards.scss writes `ul.item__cards`,
-   which is (0,1,1) — an element plus a class — so a lone `.card-grid--masonry`
-   at (0,1,0) loses and `display: grid` survives. The failure is quiet and
-   confusing: `columns` still computes (measured column-width 224px, exactly
-   the 14rem asked for) but has no effect whatsoever on a grid container, so
-   the CSS reads as applied and the layout does not move. Verified 2026-08-01
-   by reading the matched rules off the element. */
+   [WARNING] The selector needs two classes. cards.scss writes
+   `ul.item__cards`, (0,1,1), so a lone `.card-grid--masonry` at (0,1,0)
+   loses and `display: grid` survives. The failure is quiet: `columns` still
+   computes but does nothing on a grid container, so the CSS reads as applied
+   and the layout does not move. */
 .item__cards.card-grid--masonry {
   display: block; /* overrides .item__cards' grid */
   columns: 14rem;
@@ -183,38 +126,28 @@
 .item__cards.card-grid--masonry > li {
   break-inside: avoid;
   margin: 0 0 var(--space-xs);
-  /* Safari has historically needed this alongside break-inside to stop an item
-     splitting; harmless everywhere else. */
+  /* Safari has needed this alongside break-inside to keep an item whole;
+     harmless everywhere else. */
   -webkit-column-break-inside: avoid;
 }
 
-/* [WARNING] `aspect-ratio: auto` IS NOT THE NO-OP IT LOOKS LIKE — AND IT STAYS ANYWAY.
-   The initial value of `aspect-ratio` IS `auto`, so this reads as a harmless
-   restatement. It is not: an AUTHOR declaration of `auto` cancels the UA rule
-   that derives a ratio from an <img>'s width/height attributes, so with it
-   here nothing at all is reserved before a file loads. Measured in Chrome,
-   244.8px container, image never loading:
+/* [WARNING] `aspect-ratio: auto` is not the no-op it looks like, and it
+   stays anyway. An author declaration of `auto` cancels the browser's rule
+   that derives a ratio from an <img>'s width and height, so nothing is
+   reserved before a file loads. Every card is about 16px tall at first
+   layout, and the columns balance against that; Chrome rebalances when the
+   images land and Safari does not, so the first row can be uneven in
+   Safari.
 
-     w/h 600x464, no aspect-ratio declared  -> 189.3px reserved (correct)
-     w/h 225x300, no aspect-ratio declared  -> 326.4px reserved (wrong shape)
-     w/h 600x464, aspect-ratio: auto        ->  16px  (nothing)
+   [WARNING] Do not fix this by deleting the line alone. Without real
+   dimensions per photo, card-grid.html falls back to a 225x300 hint, so
+   every card would reserve a 3:4 box and jump to its true height on load,
+   in every browser. Delete it only together with real width and height per
+   photo; both or neither. card-grid.html carries the same warning from the
+   other side.
 
-   That costs something real: every card is ~16px tall at first layout, the
-   masonry columns are balanced against those heights, Chrome re-balances once
-   the images land and Safari does not — so /album/'s first row is flush in
-   Chrome and uneven in Safari.
-
-   [WARNING] DO NOT "FIX" THIS BY DELETING THE LINE. On its own that is WORSE than
-   leaving it: with no per-item dimensions in _data/album.yaml, card-grid.html
-   falls back to a 225x300 hint, so every card would reserve a 3:4 box —
-   326px tall — and visibly jump to its true height on load, in every browser.
-   Deleting this line only helps alongside real w/h per photo, and those were
-   removed on purpose (2026-08-01: "I'd rather live with a non-aligned masonry
-   than introduce size in the album.yaml"). Both or neither; see the note in
-   _data/album.yaml, which carries the same warning from the other side.
-
-   Each photo keeps its own shape either way — `width: 100%` with `height:
-   auto` is what does that, not this declaration. */
+   Each photo keeps its own shape either way; `width: 100%` with height auto
+   does that. */
 .item__cards.card-grid--masonry img {
   display: block;
   width: 100%;
@@ -224,39 +157,30 @@
 }
 
 /* ---- Link columns -------------------------------------------------------
-   Long lists of links set in columns, used at the foot of /books/ for the
-   free-libraries and references lists. Brajeshwar 2026-08-01: "can you make it
-   into columns with at-least 3 columns at the current body width at the highest
-   1024px."
+   Long lists of links set in columns, as at the foot of /books/.
 
-   [WARNING] `columns: 18rem 3`, NOT `column-count: 3`. The shorthand carries a width
-   AND a count, and the count acts as a CEILING: at most three columns, each at
-   least 18rem (288px). At the 1024px band that is exactly three; at 768px it
-   falls to two and on a phone to one, with no breakpoint written. A bare
-   `column-count: 3` would have held three columns all the way down to 320px
-   and produced ~90px of column for lines that are whole sentences.
+   [WARNING] `columns: 18rem 3`, not `column-count: 3`. The count in the
+   shorthand is a ceiling: at most three columns, each at least 18rem. At the
+   1024px band that is three, at 768px two, and on a phone one, with no
+   breakpoint written. A bare `column-count: 3` would hold three columns down
+   to 320px, about 90px each, for lines that are whole sentences.
 
-   The arithmetic, so the 18rem is checkable rather than a feel: the browser
-   fits floor((width + gap) / (column-width + gap)) columns. At 1024 with a
-   24px gap that is floor(1048 / 312) = 3. Raising the width past 20rem would
-   drop it to two at the band, which is the thing to re-check if it changes.
+   The browser fits floor((width + gap) / (column-width + gap)) columns; at
+   1024 with a 24px gap that is floor(1048 / 312) = 3. A width past 20rem
+   drops it to two at the band.
 
-   `break-inside: avoid` on the item, because these are wrapping sentences, not
-   single words — without it a list item splits across a column boundary and
-   the sentence continues at the top of the next column. */
+   `break-inside: avoid` on the item, because these are sentences, and one
+   would otherwise continue at the top of the next column. */
 .link-columns ul {
   columns: 18rem 3;
   column-gap: var(--space-m);
   margin-block: var(--space-s) var(--space-l);
 
-  /* [WARNING] `outside` WITH padding, not `list-style-position: inside`. The default
-     `outside` puts the marker in the element's left padding, and with
-     `padding: 0` that is outside the column box, where it gets clipped — the
-     usual reason people reach for `inside` in a multi-column list. `inside`
-     works but sets the marker inline, so a wrapped line runs back to the
-     column edge instead of hanging under the text, and every one of these
-     items wraps. 1.15em of padding keeps the markers inside the column AND
-     keeps the hanging indent. Compared side by side in the browser. */
+  /* [WARNING] `outside` with padding, not `list-style-position: inside`. With
+     no padding, an outside marker sits beyond the column box and is clipped,
+     which is why people reach for `inside`. But `inside` sets the marker
+     inline, so a wrapped line runs back under it instead of hanging under the
+     text, and every one of these items wraps. 1.15em of padding keeps both. */
   padding-inline-start: 1.15em;
   list-style-position: outside;
 }
@@ -267,21 +191,13 @@
   margin-block-end: var(--space-2xs);
 }
 
-/* [WARNING] ONE STEP DOWN, AND IT TAKES TWO DECLARATIONS (2026-08-01: "decrease the
-   font-size one step below for this section"). Setting `font-size` on the
-   section moves the list, because list text inherits — but NOT the heading:
-   base.scss gives `h2 { font-size: var(--step-2) }`, an absolute value that
-   inheritance cannot touch. So the heading is stepped explicitly to
-   `--step-1`, one rung down the same scale, and the two move together.
+/* One step down the scale, and it takes two declarations. The list inherits
+   the section's size, but base.scss gives h2 an absolute --step-2 that
+   inheritance cannot touch, so the heading is stepped to --step-1 by hand.
+   Reference links at the foot of a page are a footer, not reading matter.
 
-   Body text is `--step-0`, so the list lands on `--step--1`. This is the right
-   register for it: sixteen reference links at the foot of the page are a
-   footer, not reading matter, and they were competing with the book titles
-   above them at full body size.
-
-   The 18rem column width is unaffected — `rem` is root-relative, so a smaller
-   font here does not change the column count, only how much fits in each. Still
-   three columns at the band; re-measured after the change. */
+   The column count is unaffected: rem is root-relative, so a smaller font
+   only changes how much fits in each column. */
 .link-columns {
   font-size: var(--step--1);
 }

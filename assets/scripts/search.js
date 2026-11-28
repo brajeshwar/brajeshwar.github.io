@@ -1,31 +1,18 @@
-/* Site search — the ⌘K command palette AND the /search/ page, one script.
+/* Site search: the Cmd K palette and the /search/ page, in one script.
  * See _docs/search.md.
  *
- * TWO MOUNTS, ONE COMPONENT (since 2026-08-09). The palette opens a centered
- * popup in place and never navigates while JS is on; /search/ renders the same
- * Input + Summary + ResultList inline on the page. Brajeshwar: "even on the
- * live website, [/search/ does] not have the Search Field to do the search.
- * Bring the same Search Input that we have globally."
+ * Both mount the same Pagefind Modular UI: the palette in a popup over the
+ * page, /search/ inline. The trigger is a real link to /search/, which is
+ * the whole of search with JavaScript off. The palette loads the UI when it
+ * first opens, and Pagefind loads its index on the first keystroke. /search/
+ * loads at once, since the reader came for it. If Pagefind cannot load, a
+ * message says so instead of navigating away.
  *
- * [WARNING] /search/ USED TO RUN PAGEFIND'S *DEFAULT* UI, and it was dead in
- * production while working perfectly on localhost. The cause was not Pagefind:
- * Cloudflare Rocket Loader rewrites every <script type> and re-executes them
- * AFTER DOMContentLoaded has already fired, and the old pagefind-custom.js put
- * its entire init inside a naked `window.addEventListener('DOMContentLoaded')`.
- * That listener was registered on an event that had already passed, so it never
- * ran and the page rendered an empty div. Nothing logged; nothing 404'd.
- *
- * [WARNING] WHICH IS WHY THE READY-GUARD AT THE FOOT OF THIS FILE IS LOAD-BEARING.
- * `readyState === 'loading' ? addEventListener : init()` survives Rocket
- * Loader because the else-branch runs immediately when the event is gone.
- * theme-toggle.js and sidenotes.js use the same guard. Do not "simplify" any of
- * them to a bare listener — it will pass every local test and ship broken.
- *
- * The Modular UI (~4KB gz) lazy-loads on first open for the palette; the index
- * loads on first keystroke (Pagefind's design). On /search/ it loads at once
- * instead — the reader went there on purpose, so there is nothing to defer.
- * The trigger stays a real link to /search/ as the JS-off fallback; if Pagefind
- * can't load we show a message rather than navigating away.
+ * [WARNING] The ready-guard at the foot of this file is load-bearing.
+ * Cloudflare Rocket Loader runs scripts after DOMContentLoaded has fired, so
+ * a bare DOMContentLoaded listener never runs in production, though it works
+ * on localhost. The guard calls init() at once when the event has passed;
+ * theme-toggle.js and sidenotes.js keep the same one. See _docs/javascript.md.
  */
 (function () {
   'use strict';
@@ -55,10 +42,9 @@
     return loading;
   }
 
-  /* Build one Instance over a set of three mounts. The palette and /search/ get
-     an Instance each rather than sharing one: an Instance owns its query, so a
-     shared one would echo whatever was typed in the palette into the page
-     behind it. They do share the loaded bundle, which is the part with a cost. */
+  /* One Instance for each mount. An Instance owns its query, so a shared one
+     would echo the palette's query into the page behind it. They share the
+     loaded bundle, which is the part with a cost. */
   function mount(sel) {
     var M = window.PagefindModularUI;
     if (!M) return null;
@@ -102,8 +88,7 @@
     }
   }
 
-  /* The page has nowhere to fall back TO — it is the fallback — so this points
-     at the archive instead of at itself. */
+  // The page is itself the fallback, so this points at the archives.
   function showPageError() {
     var results = document.getElementById('page-search-results');
     if (results) {
@@ -113,8 +98,7 @@
     }
   }
 
-  /* /search/ mounts eagerly: the reader asked for this page, so there is no
-     first-interaction to wait for and deferring only adds a blank frame. */
+  // /search/ mounts at once: waiting would only add a blank frame.
   function initPage() {
     pageRoot = document.getElementById('page-search');
     if (!pageRoot) return false;
@@ -151,15 +135,9 @@
     trigger.focus();
   }
 
-  /* Is the reader typing into something? Then a bare key is a character, not
-     a shortcut. Covers the Pagefind input inside the palette itself and the
-     one on /search/ — without this, "/" could never be typed into a search
-     box, which is the classic way this shortcut goes wrong.
-
-     Only text-accepting inputs count: a focused checkbox or button is not
-     typing, so the shortcut still works there. (The example this named was
-     the /about/ Life/Work filter, deleted 2026-08-09. The rule stands on its
-     own: the theme toggle is a focusable button.) */
+  /* A bare key typed into a field is a character, not a shortcut, or "/"
+     could never be typed into a search box. Only fields that take text
+     count; on a focused button the shortcut still works. */
   var TEXT_INPUTS =
     /^(text|search|email|url|tel|password|number|date|month|week|time|datetime-local)$/;
 
@@ -175,22 +153,16 @@
     // ⌘K / Ctrl+K toggles search from anywhere.
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
       e.preventDefault();
-      /* On /search/ there is already a search field in the page. Opening a
-         modal on top of it would be a second box searching the same index —
-         so the shortcut just puts the cursor where the reader expects it. */
+      /* On /search/ the page has its own field, so the shortcut moves the
+         cursor there rather than open a second box over it. */
       if (pageRoot && !isOpen() && focusIn(pageRoot)) return;
       isOpen() ? close() : open();
       return;
     }
 
-    /* "/" opens search — the other convention readers arrive with, alongside
-       ⌘K. Opens only; ⌘K keeps the toggle, because pressing "/" again while
-       the palette is open should type a slash into the box, not close it.
-
-       Bare key only: no meta, ctrl or alt. ⌘/ and Ctrl+/ belong to the
-       browser and the OS, and taking them would be rude. Shift is NOT
-       excluded — on plenty of layouts "/" IS a shifted key, and e.key already
-       reports the character produced rather than the physical key. */
+    /* "/" only opens; a second "/" types a slash into the box. With Cmd,
+       Ctrl, or Alt held it belongs to the browser. Shift is allowed, since on
+       many layouts "/" is a shifted key, and e.key reports the character. */
     if (
       e.key === '/' &&
       !e.metaKey &&
@@ -212,8 +184,7 @@
   }
 
   function init() {
-    /* Before the header guard, not after: /search/ must come up even if the
-       chrome is missing or changes shape. */
+    // Before the header checks, so /search/ works even without the header.
     initPage();
 
     var root = document.querySelector('site-search');
@@ -223,10 +194,8 @@
     backdrop = root.querySelector('.site-search__backdrop');
     if (!trigger || !panel) return;
 
-    /* Name both shortcuts, with the right modifier for the platform. The
-       markup ships "Search (⌘K)" so the tooltip is still right with JS off —
-       this only corrects it once we know the keys actually work and which
-       modifier this machine uses. */
+    /* The markup says ⌘K. Once the keys are known to work, name both, with
+       this machine's modifier. */
     var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
     trigger.title = 'Search (' + (isMac ? '\u2318K' : 'Ctrl K') + ' or /)';
 

@@ -1,25 +1,19 @@
 @use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
 
 /* ============================================================
-   Album — thumbnail grid for photos, films, devices, videos.
+   Album: the thumbnail grid for films, devices, and the like.
    ------------------------------------------------------------
-   Used by _layouts/album.html. Consolidates what used to be
-   4.1-pages-film.css and 4.1-pages-books.css — which were
-   byte-for-byte identical copies of each other, both scoped to
-   .page-film/.page-devices, and neither reachable from books.
-
-   The grid itself (ul.item__cards flex wrap) lives in base.css
-   in the base bundle, because the homepage books list uses it too.
-   This file only styles the album's cards on top of that.
+   Used by _layouts/album.html. The grid itself is in cards.scss,
+   because the home page uses it too; this file only styles the
+   album's cards on top of it.
 
    Per-collection differences stay on the `style:` hook
    (.page-film, .page-devices) rather than forking the layout.
    ============================================================ */
 
-/* No max-width on the card any more. The grid in base.css sizes the columns
-   now, and a cap here would stop them stretching to fill the band — which was
-   the whole point of going fluid. Tune the density with --card-min instead:
-   it is the minimum column width the auto-fill grid honors. */
+/* No max-width on the card. The grid sizes the columns, and a cap would stop
+   them stretching to fill the band. Tune the density with --card-min, the
+   narrowest column the grid allows. */
 @media only screen and (max-width: bp.$small) {
   .album .item__cards {
     --card-min: 8rem; /* 128px — more, smaller cards on a phone */
@@ -28,7 +22,7 @@
 
 /* Fill the card. The images carry width/height attributes, so the browser
    derives the aspect ratio from them and reserves the box before the file
-   arrives — no layout shift as the grid loads. */
+   arrives, and the grid does not shift as it loads. */
 .album .item__cards li img {
   width: 100%;
 }
@@ -39,8 +33,7 @@
   opacity: var(--opacity-low);
 }
 
-/* :focus-visible added — the originals only covered hover/active,
-   so keyboard users got no affordance on these grids. */
+/* Keyboard focus lights a card the same way hover does. */
 .album .item__cards a:hover,
 .album .item__cards a:focus-visible,
 .album .item__cards a:active {
@@ -57,7 +50,6 @@
   border: 0 none;
 }
 
-/* Was `font-size: x-small` — swapped for the site's step scale. */
 .album figure span {
   font-size: var(--step--2);
   color: var(--text-color-low);

@@ -1,89 +1,48 @@
 /* ============================================================
-   CV — /cv/ only, via `style: page-cv` on <main>.
+   CV: /cv/ only, via `style: page-cv` on <main>.
    ------------------------------------------------------------
-   [WARNING] ALMOST NOTHING LIVES HERE ANY MORE, and that is the point.
+   Almost nothing lives here, and that is the point. /cv/ is the
+   shared timeline: a role is an `h2` inside `.timeline`, its date
+   and title the paragraph straight after (`.timeline h2 + p`), so
+   the look comes from timeline.scss. A page-specific stylesheet is
+   often a sign that a shared component is wrong, not that the page
+   is special.
 
-   This file was ~40 lines building a CV-specific look: a date as a border-top
-   separator (`.cv-when`), the company as the heading (`.cv-company`), a quiet
-   role line (`.cv-title`). All three are gone. /cv/ is the shared timeline
-   component now — a role is an `h2` inside `.timeline`, the date and role the
-   paragraph straight after it (`.timeline h2 + p`) — so the look comes from
-   timeline.scss and there is nothing to keep in step here.
-
-   [WARNING] This named `.timeline-entry` / `.timeline-title` / `.timeline-meta` until
-   2026-08-10. Those classes belonged to the list shape /cv/ was converted OUT
-   of on 2026-08-09, and they were deleted from timeline.scss on the 10th; the
-   selectors above are what the page actually renders.
-
-   Worth knowing WHY it reversed, because the original reasoning was sound and
-   is still written in the git history: the timeline made the DATE loud and the
-   entry subordinate, which suits a story and not a CV. Brajeshwar fixed the
-   premise rather than the page. /about/ leads with events now too, so one
-   component fits both, and he asked for exactly that on 2026-08-09: "I want
-   the same visual timeline treatment of /about/ same for /cv/ and /now/."
-
-   The lesson to keep: a page-specific stylesheet is often a sign that a shared
-   component is wrong, not that the page is special.
-
-   Every selector stays anchored to .page-cv — every stylesheet reaches every
-   page since 2026-07-27, and page.scss is the cautionary tale.
+   Every selector stays anchored to .page-cv, since every
+   stylesheet reaches every page.
    ============================================================ */
 
-/* The contact line under the intro. The only thing on this page that is not
-   the timeline: a run of links that wants to sit quieter than body copy.
-
-   [WARNING] --text-color-LOWER. This said `-low` until 2026-08-09, which is 20.5%
-   against the foreground's 14.5% — barely a step, and not the "quieter" this
-   comment claimed. `-lower` (37.1%) is the tier that actually reads as
-   secondary, and the one the timeline's sub-title line uses. */
+/* The contact line under the intro, the one thing on the page that is not
+   the timeline: a run of links that sits quieter than body copy.
+   --text-color-lower, the tier the timeline's sub-title uses; -low is barely
+   a step off the body. */
 .page-cv .cv-contact {
   font-size: var(--step--1);
   color: var(--text-color-lower);
 }
 
 /* ============================================================
-   PRINT — the CV as a document (2026-09-07)
+   Print: the CV as a document
    ------------------------------------------------------------
-   Two asks, one block. Brajeshwar, printing /cv/: "avoid the HTTPS in the
-   CV, worst case it to have a footnote and collect them separately" and
-   "the printed PDF is 9 pages, can we do this much lesser, say in about 4".
+   Four pages, with no inline URLs. Four is the target, not a
+   floor to push under; section 6 spends paper on purpose.
 
-   [WARNING] READ THIS BEFORE TOUCHING NUMBERS HERE. assets/print.css is Gutenberg,
-   it is linked AFTER site.css, and it is NOT part of this Sass pipeline. So
-   in print it wins every tie at equal specificity — its `p { margin-bottom:
-   1.5rem }` beat base.scss's, its `body { line-height: 1.5 }` beat the
-   golden-ratio one. Every rule below is class-scoped for exactly that
-   reason. An element selector added here will silently lose to Gutenberg
-   and look like the rule "did nothing".
+   [WARNING] Read this before touching a number here.
+   assets/print.css is Gutenberg, linked after site.css and outside
+   this Sass pipeline, so in print it wins every tie at equal
+   specificity. Every rule below is class-scoped for that reason. An
+   element selector added here will silently lose to Gutenberg and
+   look as though it did nothing.
 
-   [WARNING] AND VERIFY BY PRINTING, NOT BY READING. The loop that produced these
-   numbers was headless Chrome to a PDF and a page count:
+   [WARNING] Verify by printing, not by reading. `make cv-pdf`
+   (scripts/page-pdf.sh) prints the page through headless Chrome and
+   reports the page count. Count with the print dialog's headers and
+   footers on, which is how the CV is printed; section 2b explains
+   why that changes the answer.
 
-     (cd _site && python3 -m http.server 4311 &)
-     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-       --headless --no-pdf-header-footer --virtual-time-budget=10000 \
-       --print-to-pdf=out.pdf http://localhost:4311/cv/
-
-   [WARNING] --virtual-time-budget was added 2026-10-31, and the loop is wrong
-   without it, at least on Chrome 156: headless prints before it has even
-   requested the `media="print"` assets/print.css, so the PDF comes out
-   with the site's header and footer at five pages. `make cv-pdf`
-   (scripts/page-pdf.sh) runs this same print and reports the page count.
-
-   Measured before: body 19.08px on a 28.62px line, h2 32px, 24px between
-   paragraphs, column 613.8px. Eight pages.
-
-   [WARNING] IT LANDED ON FOUR, AND FOUR IS THE ASK — not a floor to keep pushing
-   under. An earlier pass of this block reached THREE, which was smaller than
-   he wanted: "can we avoid orphans and then use the whole of 4-pages". So
-   the numbers here were grown back up, not squeezed down, and section 6
-   spends paper deliberately.
-
-   [WARNING] THESE NUMBERS ARE A BISECTED RESULT, NOT A TASTE, and they are only
-   meaningful together with the 20mm page margin in section 2b. Measured
-   through headless Chrome WITH the print dialog's header and footer turned
-   on, which is how he prints, counting pages and measuring ink on the last
-   one inside a band that excludes the chrome:
+   The numbers in section 3 were bisected, not chosen, and mean
+   something only together with the 20mm margin in 2b. Headers on,
+   page count and how full the last page is:
 
                                     A4              US Letter
      line-height 1.30, 4pt, 13pt    4pp, 30% last   4pp, 56% last
@@ -91,57 +50,29 @@
      line-height 1.36, 6pt, 17pt    4pp, 70% last   4pp, 81% last  <- ships
      line-height 1.40, 7pt, 19pt    4pp, 74% last   5pp
 
-   A4 is the paper he prints; Letter is the one that constrains, being
-   shorter. The shipped row is the last that holds four pages on both, and it
-   still holds on A4 if the margin is 4mm larger than modelled.
+   The shipped row is the last that holds four pages on both papers.
 
-   [WARNING] ONE HUNDREDTH OF A LINE-HEIGHT IS THE WHOLE MARGIN at the edges, and
-   that is paged media rather than a weakness here: a whole paragraph moves
-   at once, so a last page is either well filled or a straggler with a line
-   on it, never something in between. Never change a number in section 3
-   without reprinting and counting BOTH papers WITH headers on.
-
-   [WARNING] FOUR EARLIER VERSIONS OF THIS NOTE WERE WRONG, each in a way worth
-   knowing, because every one of them was confidently written:
-
-     1. It claimed 1.4 with 7pt/19pt spilled to five pages. It did not.
-     2. It claimed headless Chrome ignores `@page { size: A4 }`. It does not
-        — the baseline CSS copied into each probe already had that line
-        appended, so every run in that comparison was A4, and the two columns
-        agreeing EXACTLY was the bug rather than the finding.
-     3. Every number taken before section 2b existed described the tester's
-        own margin preset, not this stylesheet.
-     4. Every number taken before this round was measured with the print
-        header and footer SUPPRESSED, while he prints with them on. That is
-        what produced three rounds of "four pages here, five pages there":
-        the two ends were not printing the same page box, and no amount of
-        tuning type could have reconciled them.
-
-   The lesson under all four: two runs agreeing to the byte is a reason to
-   distrust the harness, and a remembered result is not a measurement.
+   [WARNING] A hundredth of a line-height is the whole margin at the
+   edges. Paged media moves a whole paragraph at once, so a last page
+   is either well filled or a straggler. Never change a number in
+   section 3 without reprinting and counting.
    ============================================================ */
 @media print {
   /* ------------------------------------------------------------
-     1. NO URLS IN THE PROSE.
+     1. No URLs in the prose.
 
-     Gutenberg prints `a[href^=http]:after { content: " (" attr(href) ")" }`
-     — sensible on an article, where a printed link is otherwise a dead end.
-     On this page it is about forty parenthetical URLs breaking up the one
-     document that most wants to read cleanly, and they cost lines as well
-     as calm.
+     Gutenberg prints each http link's address after it, sensible on an
+     article. On a CV it is about forty parenthetical URLs breaking up the
+     one document that most wants to read cleanly, and they cost lines.
 
-     [WARNING] THE CONTACT LINE KEEPS ITS URL, deliberately. A printed CV whose
-     LinkedIn is the word "LinkedIn" and no address is a CV you cannot act
-     on; the email beside it is already its own address, and `/about/` is
-     relative so Gutenberg never expanded it. That leaves exactly one URL on
-     the sheet, which is the right number. Delete this second rule if even
-     that is unwanted — nothing else depends on it.
+     The contact line keeps its URL, deliberately: a printed CV whose
+     LinkedIn is just the word is a CV you cannot act on. The email is its
+     own address, and `/about/` is relative, so it was never expanded. Delete
+     the second rule if even that one is unwanted; nothing depends on it.
 
-     The "collect them as footnotes" fallback he offered is deliberately NOT
-     taken: CSS can number the links (a counter and a ::after) but it cannot
-     move their hrefs to the foot of the document, so the list would need
-     JavaScript to build on beforeprint — and an appendix of forty URLs
-     spends roughly half a page, which is the opposite of the second ask.
+     Not collected as footnotes either. CSS can number the links but cannot
+     move their addresses to the foot of the document, so that would need
+     JavaScript, and an appendix of forty URLs costs about half a page.
      ------------------------------------------------------------ */
   .page-cv a[href^='http']::after,
   .page-cv a[href^='ftp']::after {
@@ -153,35 +84,28 @@
   }
 
   /* ------------------------------------------------------------
-     2. THE SHEET.
+     2. The sheet.
 
      Gutenberg pads the body 2.54cm top and bottom and 1.8cm at the sides.
-     The vertical inch is spent ONCE — padding on the body opens at the top
-     of the first page and closes at the foot of the last, it does not
-     repeat — so it is not the page-count problem it looks like. The sides
-     are, though: 1.8cm each is 68px of a 816px sheet, and every pixel taken
-     off them is a wider line and fewer of them.
+     The sides are what cost lines; the page margin in 2b takes their place,
+     so there is one place that sets the geometry.
 
-     `body:has(.page-cv)` because the padding is on the body and the CV is
-     the only page that wants this. `:has()` is already the bar this site
-     sets — base.scss and home.scss both use it.
+     `body:has(.page-cv)` because the padding is on the body and only the CV
+     wants this.
      ------------------------------------------------------------ */
   body:has(.page-cv) {
     padding: 0;
 
-    /* [WARNING] NO TRAILING PADDING, and this is the whole reason a CONTENTLESS
-       fifth page can exist. When the last line lands near the foot of page
-       four, any box space after it — padding, a margin, a border — is still
-       box space, and the printer dutifully opens another sheet to hold it.
-       The reader then gets a page carrying nothing but the print dialog's
-       own header and footer, which looks like a bug in the document because
-       it is one. The top padding is kept; only the bottom is dangerous. */
+    /* [WARNING] No trailing space, or a blank fifth page can appear. When
+       the last line lands near the foot of page four, any box space after
+       it is still box space, and the printer opens another sheet to hold
+       it: a page carrying nothing but the print dialog's own header and
+       footer. */
     padding-bottom: 0;
   }
 
-  /* Same reasoning, one level in: nothing after the last element may carry
-     trailing space either. `.page-edited` sets margin-top and no bottom, so
-     this is belt and braces against a future rule adding one. */
+  /* The same, one level in: nothing after the last element may carry
+     trailing space either. */
   .page-cv,
   .page-cv > .page,
   .page-cv .page-edited {
@@ -190,63 +114,43 @@
   }
 
   /* ------------------------------------------------------------
-     2b. THE PRINTABLE AREA IS PINNED (2026-09-07, at his ask).
+     2b. The printable area is pinned.
 
-     [WARNING] THIS IS THE RULE THAT MAKES THE PAGE COUNT MEAN ANYTHING. Until it
-     existed there was no `@page` anywhere on the site, so the printable area
-     was whatever the reader's print dialog happened to say — and the dialog
-     is the single biggest lever on where the breaks fall, bigger than any
-     type size in section 3. Tuning to "four pages" against an unpinned
-     margin is tuning against the tester's own preferences.
+     Without an `@page`, the printable area is whatever the reader's print
+     dialog says, and that is a bigger lever on where the breaks fall than
+     any type size in section 3.
 
-     [WARNING] THIS `@page` IS UNSCOPED, so it is DOCUMENT-LEVEL. (A named page
-     can scope one; see 2c, which does exactly that for the paper size.
-     This margin stays unnamed on purpose.) Written plain, the at-rule
-     describes the sheet, not an element — so this one declaration sets the print margin
-     for every page on the site. That is a deliberate, asked-for trade and
-     not an oversight: 12mm is close to what Chrome was already applying by
-     default, so other pages barely move, and every page gains a printable
-     area that does not depend on who is printing.
+     [WARNING] This `@page` is unnamed, so it sets the print margin for every
+     page on the site, by choice. 12mm is close to Chrome's default, so other
+     pages barely move, and every page gains a printable area that does not
+     depend on who is printing.
 
-     [WARNING] AND 20mm TOP/BOTTOM IS SIZED TO CONTAIN THE PRINT DIALOG'S OWN
-     HEADER AND FOOTER — the date, title, URL and page number that Chrome
-     draws when "Headers and footers" is ticked. That is not decoration; it
-     is the difference between his output and this one. With a 12mm margin
-     the chrome does not fit inside it, and the browser takes the room it
-     needs out of the content box instead — so the same stylesheet paginated
-     one way here, with headers off, and another way for him with them on,
-     and no amount of tuning the type could reconcile the two. Measured: his
-     effective box matched a ~19-20mm margin while this end was measuring
-     12mm and calling it four pages.
-
-     [WARNING] SO DO NOT SHRINK THIS TO WIN BACK A LINE. A smaller number does not
-     give the document more room, it just moves the room from the margin,
-     where it is visible and predictable, into the browser's private reserve,
-     where it is neither. The CV's margin IS this rule — `body` padding is
-     zeroed above so there is exactly one place that sets the geometry.
+     [WARNING] 20mm top and bottom is sized to hold the print dialog's own
+     header and footer (date, title, URL, page number). With a smaller margin
+     the browser takes that room out of the content box instead, so the same
+     stylesheet paginates differently with headers on and off, and no tuning
+     of the type can reconcile the two. With 20mm, both paginate the same.
+     So do not shrink this to win back a line; the room only moves into the
+     browser's private reserve.
      ------------------------------------------------------------ */
   @page {
     margin: 20mm 16mm;
   }
 
   /* ------------------------------------------------------------
-     2c. THE CV IS A4 (2026-10-31, at his ask: "Make it A4 as default, we
-     are unlikely to apply to USA, so no need for Letter Format").
+     2c. The CV is A4.
 
-     This one IS scoped, through a NAMED page: `@page cv` describes a sheet
-     only boxes with `page: cv` are laid out on, so /cv/ prints A4 and every
-     other page keeps the reader's own paper. It still inherits the margin
-     from the unnamed `@page` above. Measured: /cv/ four A4 pages, /about/
-     still US Letter from headless Chrome's default.
+     Scoped through a named page: `@page cv` describes a sheet that only
+     boxes with `page: cv` are laid out on, so /cv/ prints A4 and every other
+     page keeps the reader's own paper. It still inherits the margin from
+     the unnamed `@page` above. This also sets the paper for
+     static/pdf/brajeshwar-oinam.pdf, which scripts/page-pdf.sh prints from
+     this page.
 
-     [WARNING] `page: cv` GOES ON BODY, NOT ON main.page-cv. On main, the print
-     came out five sheets of mixed A4 and Letter: a change of page name
-     forces a break, and body's own boxes before and after main (the
-     "Edited" line sits outside it) stayed on the unnamed Letter page.
-     Hence the :has().
-
-     This decides the paper for static/pdf/brajeshwar-oinam.pdf too, since
-     scripts/page-pdf.sh prints exactly this page.
+     [WARNING] `page: cv` goes on body, not on main.page-cv. A change of page
+     name forces a break, and body's own boxes outside main (the "Edited"
+     line is one) would stay on the unnamed page, giving a mix of A4 and
+     Letter sheets. Hence the :has().
      ------------------------------------------------------------ */
   @page cv {
     size: A4;
@@ -257,27 +161,20 @@
   }
 
   /* ------------------------------------------------------------
-     3. DENSITY — where the pages actually go.
+     3. Density, where the pages actually go.
 
-     [WARNING] THE FONT SIZE IS A SQUARED LEVER HERE, which is why it does most of
-     the work. The column is bound by the SHEET, not by --measure (measured:
-     the container is 652.7px wide and --measure computes to 665px, so the
-     measure never binds in print). A page-bound column means a smaller font
-     fits more characters per line AND puts them on a shorter line — line
-     count and line height both fall, so the text block shrinks with roughly
-     the SQUARE of the type size. Nine-tenths of the reduction is these six
-     numbers and the line-height below.
+     The font size is a squared lever. In print the column is bound by the
+     sheet, not by --measure, so a smaller font fits more characters on a
+     line and also makes the line shorter: the text block shrinks with
+     roughly the square of the type size.
 
-     [WARNING] pt, NOT rem OR px. This is the one part of the site rendered on
-     paper, where a point is a real physical unit and 16px-relative rem is
-     an accident of Gutenberg's `html { font-size: 16px }`.
+     pt, not rem or px. On paper a point is a physical unit, and rem is an
+     accident of Gutenberg's `html { font-size: 16px }`.
 
-     [WARNING] Overriding --step-* rather than font-size directly is what makes the
-     whole page follow. config.scss sets `main { font-size: var(--step-0) }`
-     and redeclares the whole scale there; .page-cv IS that main element, so
-     redefining the tokens on it re-resolves the font-size rule already
-     applied to it, and every h2, sub-title and small-print below inherits
-     the new scale with no further rules.
+     Overriding --step-* rather than font-size is what makes the whole page
+     follow. config.scss sets `main { font-size: var(--step-0) }`, and
+     .page-cv is that main, so redefining the tokens on it re-resolves that
+     rule, and every heading and small print below inherits the new scale.
      ------------------------------------------------------------ */
   .page-cv {
     --step--2: 8pt;
@@ -287,12 +184,10 @@
     --step-2: 15pt;
     --step-3: 19pt;
 
-    /* [WARNING] KEEP THIS SCALE MONOTONIC. It briefly was not — --space-s was raised
-       to widen the gap between entries and ended up larger than --space-m,
-       which is a trap for whatever reads a token next rather than a bug you
-       can see. The gap between entries is --space-m, because that is what
-       timeline.scss already spends on `.timeline h2`'s top margin; setting
-       the token is the whole change and needs no rule of its own here. */
+    /* [WARNING] Keep this scale monotonic; each step larger than the last.
+       The gap between entries is --space-m, because timeline.scss already
+       spends that on `.timeline h2`'s top margin, so setting the token is
+       the whole change. */
     --space-3xs: 3pt;
     --space-2xs: 6pt; /* between paragraphs */
     --space-xs: 12pt; /* under the name */
@@ -300,150 +195,112 @@
     --space-m: 17pt; /* between entries */
     --space-l: 24pt;
 
-    /* [WARNING] THE READER'S THEME MUST NOT FOLLOW THE PAGE ONTO PAPER, and until
-       this block it did. print.css forces `body { background: #fff; color:
-       #000 }` with !important, but it cannot reach a rule that names a token
-       — so on the dark theme `.timeline h2 + p` kept --text-color-lower at
-       gray-300 and every sub-title printed as pale gray on white. Nearly
-       invisible, and invisible to anyone testing on the light theme.
+    /* [WARNING] The reader's theme must not follow the page onto paper.
+       print.css forces a white background and black text with !important,
+       but it cannot reach a rule that names a token, so in dark mode the
+       sub-titles would print pale gray on white, invisible to anyone testing
+       in light mode.
 
-       Pinned on .page-cv rather than :root on purpose: the dark palette is
-       applied at `:root[data-theme="dark"]`, specificity (0,2,0), so a plain
-       `:root` here would lose to it. A class on the element these tokens are
-       read *through* wins for the whole subtree whatever the root says.
+       Pinned on .page-cv, not :root: the dark tokens are set at
+       `:root[data-theme="dark"]`, (0,2,0), which a plain `:root` would lose
+       to. A class on the element these tokens are read through wins for the
+       whole subtree.
 
-       [WARNING] These are the site's own RAW grays, not new colours — the guardrail
-       against hardcoded colour still holds. themes.scss's dark mixin only
-       re-points the semantic aliases (--color-fg-subtle and friends); the
-       gray-N scale underneath is constant in both themes, so naming a rung
-       of it is theme-proof by construction. */
+       These are the site's own raw grays, which are the same in both modes,
+       so naming a rung is theme-proof. */
     --text-color: var(--color-gray-900);
     --text-color-lower: var(--color-gray-600);
     --border-color-high: var(--color-gray-300);
     --rule-strong: var(--color-gray-400);
 
-    /* The spine is 2.5rem of gutter on screen, which is air a sheet cannot
-       afford. Small enough to stay a spine, not so small the dot collides
-       with the text. */
+    /* The spine's screen gutter is air a sheet cannot afford. Small enough
+       to stay a spine, not so small the dot meets the text. */
     --timeline-gutter: 10pt;
     --timeline-dot: 6px;
 
-    /* [WARNING] Set here and not left to --scale. Custom properties resolve on the
-       element that DECLARES them, so body's `line-height: var(--scale)` is
-       already the number 1.618 by the time it inherits, and redefining
-       --scale down here would not touch it. The golden ratio is a
-       screen-reading measure, not a printing one — but do not read 1.37 as a
-       considered typographic value either. It is the last of several
-       measured attempts at filling four pages without spilling onto a fifth,
-       and it is one of the three numbers the note at the top warns about. */
+    /* [WARNING] Set here, not through --scale. A custom property resolves
+       on the element that declares it, so body's `line-height:
+       var(--scale)` is already 1.618 by the time it inherits, and
+       redefining --scale here would not touch it. 1.36 is the bisected
+       value from the table at the top, not a typographic choice. */
     line-height: 1.36;
   }
 
   /* ------------------------------------------------------------
-     4. THE HEADINGS, WHICH IS WHERE SECTION 3 LEAKS.
+     4. The headings, where section 3 leaks.
 
-     [WARNING] THE TOKENS ABOVE DO NOT REACH AN h1 OR AN h2, and the first draft of
-     this block shipped with the company names printing LARGER than the name
-     at the top of the page. Gutenberg sets `h2 { font-size: 2rem }` on the
-     bare element and loads after site.css, so it beats base.scss's
-     `h2 { font-size: var(--step-2) }` at equal specificity — the token was
-     being redefined and then ignored. `.page-title` is a CLASS, so it kept
-     reading --step-2 and duly shrank. Hence the inversion.
-
-     The fix is not to chase Gutenberg with more tokens; it is to say the
-     size in a class-scoped rule, once, for each of the two headings. This is
-     the trap named at the top of this block, and it will catch the next
-     element-level property added here too.
+     [WARNING] The tokens above do not reach a bare h1 or h2. Gutenberg sets
+     `h2 { font-size: 2rem }` and loads later, so it beats base.scss's
+     `h2 { font-size: var(--step-2) }` at equal specificity. Left alone, the
+     company names print larger than the name at the top. The fix is a
+     class-scoped size, once, for each heading, not more tokens.
 
      The name is the loudest thing on the sheet, as on a CV it should be. */
   .page-cv .page-title {
     font-size: 22pt;
   }
 
-  /* [WARNING] THE GAP UNDER THE NAME GOES ON THE WRAPPER, NOT ON THE TITLE. This
-     said `margin: 0 0 var(--space-2xs)` on .page-title for one commit and
-     did nothing at all: page-actions.scss has `.page-head .page-title
-     { margin-bottom: 0 }` at the same (0,2,0) specificity, and it is @use'd
-     after cv.scss, so it lands later in site.css and wins. A media query
-     adds no specificity and does not rescue it.
-
-     .page-head is the flex wrapper round the title and the actions bar, and
-     the bar is display:none on paper — so in print this element is the name
-     and nothing else, and its margin is the air beneath it. */
+  /* [WARNING] The gap under the name goes on the wrapper, not the title.
+     page-actions.scss sets `.page-head .page-title { margin-bottom: 0 }` at
+     the same (0,2,0) and loads after this file, so a margin on the title
+     loses, and a media query adds no specificity. The actions bar is hidden
+     on paper, so in print .page-head is the name alone, and its margin is
+     the air beneath it. */
   .page-cv .page-head {
     margin-bottom: var(--space-xs);
   }
 
-  /* [WARNING] HEAVIER THAN ON SCREEN, deliberately. base.scss draws headings at
-     --font-weight-light, which is a screen aesthetic: a backlit hairline at
-     30px reads as elegant, the same hairline at 13pt of toner reads as
-     faint, and the company name is the thing a reader scans this document
-     for. Same reasoning base.scss already applies to the serif reader, whose
-     thin strokes "drop out at title size". 400 is the lightest that holds
-     its own against the body copy directly beneath it. */
+  /* Heavier than on screen, deliberately. A light heading is a screen
+     look: a backlit hairline reads as elegant, the same stroke in toner
+     reads as faint, and the company name is what a reader scans for. 400 is
+     the lightest that holds its own against the body copy beneath it. */
   .page-cv .timeline h2 {
     font-size: var(--step-2);
     font-weight: 400;
   }
 
-  /* Gutenberg's 1.5rem paragraph gap is 24px and there are about forty-five
-     paragraphs on this page — over a thousand pixels, a page in itself.
-     Class-scoped so it outranks it. */
+  /* Gutenberg's 1.5rem paragraph gap, across some forty-five paragraphs, is
+     a page in itself. Class-scoped so it outranks it. */
   .page-cv p {
     margin-block: 0 var(--space-2xs);
   }
 
   /* ------------------------------------------------------------
-     5. THE SPINE, WHICH PRINT WAS SILENTLY EATING.
+     5. The spine, which print would eat.
 
-     [WARNING] Gutenberg opens with `*, *:before, *:after { background: rgba(0,0,0,0)
-     !important }` — a reasonable thing for a print reset to do, and it took
-     the timeline spine with it, because .timeline::before draws that line as
-     a `background` on a 0.75px-wide box. The DOTS survived, since they are
-     drawn with a border, so the printed page showed a column of small
-     circles attached to nothing. It read as a rendering fault, which is
-     exactly what it was.
+     [WARNING] Gutenberg opens with a transparent `background` on everything,
+     !important. .timeline::before draws the spine as a background on a thin
+     box, so it vanishes and leaves a column of dots attached to nothing; the
+     dots survive because they are borders.
 
-     Redrawn as a BORDER rather than fought with !important. A border is
-     untouched by that reset, `width: 0` hands the whole box to it, and the
-     hairline token stays the site's one hairline value instead of forking a
-     second number for paper.
-
-     [WARNING] Do not "restore" this by putting the background back with !important.
-     It would work, and it would leave the next person believing the reset is
-     something to override rather than something to draw around. */
+     So the spine is redrawn as a border, which that reset does not touch,
+     with `width: 0` handing the whole box to it. Do not bring the background
+     back with !important instead: draw around the reset, do not fight it. */
   .page-cv .timeline::before {
     width: 0;
     border-left: var(--timeline-rule) var(--border-style) var(--border-color-high);
   }
 
   /* ------------------------------------------------------------
-     6. WHERE THE PAGES ARE ALLOWED TO BREAK.
+     6. Where the pages may break.
 
-     This block briefly relaxed orphans and widows to 2 to buy space, and
-     buying space with stranded lines is the wrong trade on the one document
-     that is read by a person deciding something. Back to 3 — a paragraph
-     leaves at least three lines behind it and carries at least three over.
+     Orphans and widows at 3: a paragraph leaves at least three lines behind
+     and carries at least three over. Stranded lines are the wrong way to
+     save space on a document someone reads to decide something.
 
-     [WARNING] AND AN ENTRY'S HEAD IS NOW A UNIT: the company, the date-and-role
-     line under it, and the first paragraph of prose. Gutenberg supplies the
-     first two links of that chain — `h2 { page-break-after: avoid }` and
-     `h2 + p { page-break-before: avoid }` — which is enough to stop the
-     company name printing alone at the foot of a page, but NOT enough to
-     stop the name and its date printing alone there. `h2 + p + p` is that
-     third link, and it is the one that matters on a CV: a heading with no
-     prose under it reads as a mistake.
+     An entry's head is a unit: the company, the date-and-role line, and the
+     first paragraph. Gutenberg keeps the first two together
+     (`h2 { page-break-after: avoid }`, `h2 + p { page-break-before: avoid }`),
+     but not the third, so a name and its date could still end a page with
+     no prose under them. `h2 + p + p` is that third link.
 
-     [WARNING] `break-before`, not `page-break-before`. The prefixed pair is what
-     Gutenberg speaks and browsers still honour it, but this file is new
-     code and the modern property is the one to write. They are aliases; do
-     not add both, and do not "fix" this one back.
+     `break-before`, the modern name; Gutenberg's `page-break-before` is an
+     alias. Do not write both.
 
-     There is deliberately no `break-inside: avoid` on a whole entry. It
-     would need every entry wrapped in an element, and /cv/ is flat Markdown
-     — h2 and p as siblings — so the wrapper could only come from editing
-     content. Guardrail 1. The chain above gets the part that matters
-     without touching a single word of the page. */
+     No `break-inside: avoid` on a whole entry. It would need each entry
+     wrapped in an element, and /cv/ is flat Markdown, so the wrapper could
+     only come from editing content (guardrail 1). The chain above gets the
+     part that matters without touching the page. */
   .page-cv :is(p, li) {
     orphans: 3;
     widows: 3;

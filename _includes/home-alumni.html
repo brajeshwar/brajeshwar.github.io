@@ -1,13 +1,6 @@
 {%- comment -%}
-  Home sidebar — Alumni. Split out of home-connect.html on 2026-07-31, when
-  the sidebar became an explicit three-part stack: Connect, Alumni, then
-  Support & Endorsements.
-
-  [WARNING] The markup was <p><ul>…</ul></p> in its old home. That is invalid — a <ul>
-  is not phrasing content, so every browser closes the <p> before the list and
-  leaves a stray </p> after it, giving an empty paragraph in the DOM that CSS
-  can still target. Fixed in the move: the list stands on its own. Includes are
-  template, not content, so this is ours to correct under guardrail 1.
+  Home sidebar: Alumni, second of three after Connect, before Support and
+  Endorsements. A <ul> may not sit inside a <p>, so the list stands alone.
 {%- endcomment -%}
 <home-alumni>
   <h3 class="aside__title aside__title--sub">Alumni</h3>
@@ -19,9 +12,8 @@
     <li><span>2010</span> <a href="https://fi.co">Founder Institute</a> USA</li>
   </ul>
   {%- comment -%}
-    Moved here with Alumni from home-connect.html, still commented out, still
-    Brajeshwar's to switch on. Same list form, so it belongs beside its sibling
-    rather than in the contact block.
+    Held back, and his to switch on. The same kind of list as Alumni, so it
+    waits beside it.
 
       <h3 class="aside__title aside__title--sub">Schools &amp; College (Manipur, INDIA)</h3>
       <ul class="aside__years">

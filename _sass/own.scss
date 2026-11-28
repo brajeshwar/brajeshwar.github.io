@@ -1,38 +1,32 @@
 @use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
 
 /* ============================================================
-   Own — /own/ only, via `style: page-own` on <main>.
+   Own: /own/ only, via `style: page-own` on <main>.
    ------------------------------------------------------------
-   An inventory, not an article. The page is a stack of LINES:
+   An inventory, not an article. The page is a stack of lines:
    a category on the left, its items running off to the right
    and scrolling when they outgrow the column.
 
-   [WARNING] EVERY SELECTOR IS ANCHORED TO .page-own. Since 2026-07-27
-   every stylesheet reaches every page, and this file overrides
-   .strip / .strip__viewport, which the HOME PAGE depends on.
-   An unanchored rule here would rewrite the book and photo
-   shelves on the front page. page.scss is the cautionary tale.
+   [WARNING] Every selector is anchored to .page-own. Every
+   stylesheet reaches every page, and this file overrides .strip
+   and .strip__viewport, which the home page depends on. An
+   unanchored rule here would rewrite the shelves on the front
+   page.
 
-   The visual brief comes from the wardrobe it describes
-   (Brajeshwar's own note, carried onto the page): monochrome,
-   minimal branding, no frills. So: hairlines, one weight of
-   type, no fills, no shadows, no colour of its own.
+   The visual brief comes from the wardrobe it describes:
+   monochrome, minimal branding, no frills. So hairlines, one
+   weight of type, no fills, no shadows, and no color of its own.
    ============================================================ */
 
-/* Width comes from `container-ideal` in the markup, not from here — the
-   measure is defined in one place site-wide and /film/ opts in the same way.
-   This rule is only the colour and the space under it. */
+/* Width comes from `container-ideal` in the markup, not from here; the
+   measure is defined in one place, and /film/ opts in the same way. This
+   rule is only the color and the space under it. */
 .page-own .own__lede {
   margin-bottom: var(--space-l);
   color: var(--text-color-low);
 }
 
 /* ---- A section: Wear / Carry / Keep -----------------------------
-   The page was /wear/ until 2026-08-07, which named only the first of
-   the three. "Own" is the honest superset and survives the first
-   laptop or bicycle; the group that used to be called Own is now
-   KEEP, which frees the word for the page.
-
    Deliberately weak dividers, a heading and space and no rule, so that
    merging two of them or lifting one onto its own page is an edit to
    the markup, not a redesign. */
@@ -49,14 +43,14 @@
 /* ---- One line of the inventory ----------------------------------
    Label left, rail right, a hairline between lines. Below bp.$medium
    the label stacks above its rail: at that width a fixed label column
-   would leave the rail about 60% of a phone, which is one and a half
-   items — the row would scroll before it had anything to say.
+   would leave the rail about 60% of a phone, one and a half items, and
+   the row would scroll before it had anything to say.
 
-   `min-width: 0` on the rail cell is load-bearing and easy to lose. A
-   grid item's automatic minimum size is its CONTENT, so without it the
-   track refuses to shrink below the full width of every item laid end
-   to end, the row never overflows, and the horizontal scroll — the
-   entire point of this page — silently never happens. */
+   [WARNING] `min-width: 0` on the rail cell is load-bearing and easy to
+   lose. A grid item's automatic minimum size is its content, so without
+   it the track will not shrink below every item laid end to end, the row
+   never overflows, and the horizontal scroll, the point of this page,
+   silently never happens. */
 .page-own .own__row {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
@@ -78,7 +72,7 @@
   }
 }
 
-/* The wrapper exists so the row's grid always has exactly two children —
+/* The wrapper exists so the row's grid always has exactly two children;
    see the comment in own.html. Nothing to style but the gap it holds. */
 .page-own .own__labelbox {
   min-width: 0;
@@ -96,7 +90,7 @@
 }
 
 /* An optional line under a label pointing somewhere fuller — /devices/ from
-   the Devices row, so far. Deliberately quiet and NOT uppercase: the label is
+   the Devices row, so far. Deliberately quiet and not uppercase: the label is
    a structural marker and this is a sentence, and setting both the same way
    would read as a two-line heading rather than a heading and a link. */
 .page-own .own__label-link {
@@ -118,21 +112,21 @@
 }
 
 /* ---- The rail ---------------------------------------------------
-   [WARNING] THESE THREE DECLARATIONS EXIST TO UNDO home.css, which owns the
-   component. Read them as a diff against it, not as a design:
+   [WARNING] These three declarations exist to undo home.scss, which owns
+   the component. Read them as a diff against it, not as a design:
 
      --strip-bleed  home makes the viewport 100vw so a shelf runs off
                     the page. Here it lives in a grid cell beside a
-                    label, so it takes the cell — 100%, which also
+                    label, so it takes the cell: 100%, which also
                     zeroes the negative margin computed from it.
      justify-content  home centers a short shelf in the bleed. An
                     inventory line starts at its label, always.
      --strip-item   narrower than home's 12rem: these are text chips
                     with a small mark, not book covers.
 
-   Everything else — the overflow, the scroll behaviour, the hidden
-   scrollbar, the arrow buttons and their reduced-motion handling —
-   is inherited unchanged, which is the whole reason for reusing it. */
+   Everything else (the overflow, the scroll behavior, the hidden
+   scrollbar, the arrow buttons and their reduced-motion handling) is
+   inherited unchanged, which is the whole reason for reusing it. */
 .page-own .strip__viewport {
   --strip-bleed: 100%;
 }
@@ -143,7 +137,7 @@
   gap: var(--space-xs);
 }
 
-/* The arrows overlay the ends of the rail. home.css reserves
+/* The arrows overlay the ends of the rail. home.scss reserves
    `bottom: var(--space-l)` for its captions; there are none here, so
    the button covers the line's full height and no more. */
 .page-own .strip__nav {
@@ -155,9 +149,8 @@
    The drawings (_includes/own/) are drawn on one grid in three tones: an
    outline in the text color, a body (.f) and its darker details (.s). All
    three are mixed from the theme's own tokens, so they follow light and
-   dark, and each sits on a gray tile that is neither the page nor white
-   (2026-11-15: "a bit of gray and not total white or the same color as the
-   website background"). Name and note sit centered under the picture. */
+   dark, and each sits on a gray tile that is neither the page nor white.
+   Name and note sit centered under the picture. */
 /* /devices/ borrows the phone drawing, and these tokens with it, for a
    phone that has no photograph yet. */
 .page-own,
@@ -232,8 +225,7 @@
 }
 
 /* ---- The brands under a line -------------------------------------
-   Present, not the point (2026-11-15: "minimal, clean, and are not the
-   focus"). A quiet row of names or logos under the items, each linking
+   Present, not the point. A quiet row of names or logos under the items, each linking
    to its Wikipedia page. A logo is gray and faint until it is pointed
    at, and then shows its own colors; a name simply darkens. */
 .page-own .own__brands {
@@ -490,10 +482,9 @@
 }
 
 /* ---- Carried-over notes -----------------------------------------
-   Brajeshwar's own planning prose from the old wear.md, kept visible
-   so he can decide what to do with it (2026-08-07). Set back and
-   narrow so it reads as a margin note rather than as page copy. When
-   it goes, this rule goes with it. */
+   Planning prose carried onto the page, kept visible until it is
+   settled. Set back and narrow so it reads as a margin note rather
+   than as page copy. When it goes, this rule goes with it. */
 .page-own .own__notes {
   margin-top: var(--space-xl);
   padding-top: var(--space-s);
@@ -528,11 +519,11 @@
   /* The @page margin is the only margin, as on /cv/: print.css also pads
      the body by 2.54cm, which on one sheet is a row of the inventory.
 
-     [WARNING] Chrome lays out the FIRST page of a named page at the default
-     paper's height (Letter, 18mm shorter than A4) and then paints it onto
-     A4: page one shows an 18mm band on top and the same short of the foot.
-     Measured 2026-11-15 on Chrome 157. So the sheet has about 900px, not
-     the 970 that A4 promises; keep the inventory under that or it spills. */
+     [WARNING] Chrome (157, at least) lays out the first page of a named
+     page at the default paper's height (Letter, 18mm shorter than A4) and
+     then paints it onto A4, leaving an 18mm band on top and the same short
+     at the foot. So the sheet has about 900px, not the 970 A4 promises;
+     keep the inventory under that or it spills. */
   body:has(> main.page-own) {
     page: own;
     padding: 0;

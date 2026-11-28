@@ -1,26 +1,14 @@
 <footer data-pagefind-ignore>
   <div class="footer-inner">
     {%- comment -%}
-      [WARNING] A FOOTER LINK MAY NOW LEAVE THE SITE (2026-09-01, "Albums"). Until then
-      every entry in nav.yaml's `footer` was a page here and this loop emitted a
-      bare `<a href>` with no test at all.
+      A link whose `url` starts with "http" leaves the site, and gets the mark
+      from icons/external.svg and an `aria-label` ending "(external link)".
+      Both, always: the mark is `aria-hidden`, so without the label only a
+      sighted reader would know.
 
-      An entry whose `url` starts with "http" gets the ↗ from icons/external.svg
-      and an `aria-label` reading "… (external link)". Both, always: the glyph is
-      `aria-hidden`, so without the label the fact that the link leaves the site
-      would exist only for people who can see it.
-
-      [WARNING] AND NO `target`. 2026-09-01: "I don't want to break convention and force
-      a target=_blank." Where a link opens is the reader's choice — they can ask
-      for a new tab with a modifier-click on any link — and the mark is there so
-      they can make that choice knowingly, not so the page can make it for them.
-      `rel="noopener"` came off with it: with no new browsing context there is
-      nothing for it to do.
-
-      [WARNING] Same rules as the strip heading in home-strip.html, which also carries
-      the history of the shared-named-window experiment that ran for one
-      afternoon and was measured out of existence. Keep the two in step.
-
+      No `target`, and so no `rel="noopener"`. Where a link opens is the
+      reader's choice; the mark lets them make it knowingly. The strip
+      headings in home-strip.html follow the same rules; keep the two in step.
     {%- endcomment -%}
     <nav class="footer-links" aria-label="Pages">
       {% for group in site.data.nav.footer -%}
@@ -46,13 +34,10 @@
     </nav>
 
     {%- comment -%}
-      The colophon numbers are rendered at build time rather than by JavaScript.
-      The site rebuilds on a daily cron (.github/workflows/jekyll-build-deploy.yml),
-      so the year and the age can never be more than a day stale — and unlike the
-      empty <span> this replaced, the line still reads correctly with JS disabled.
+      The colophon's numbers are worked out at build time, so they read right
+      with JavaScript off, and the daily rebuild keeps them at most a day old.
 
-      Age: brajeshwar.com went live on 11 June 2001. Whole months only; the day is
-      deliberately ignored, as it was in the original 2025 script.
+      The site went live in June 2001. The age counts whole months only.
     {%- endcomment -%}
     {%- assign year_now = site.time | date: "%Y" | plus: 0 -%}
     {%- assign month_now = site.time | date: "%-m" | plus: 0 -%}
@@ -65,9 +50,8 @@
     {%- if months_since == 1 %}{% assign months_label = "month" %}{% endif -%}
 
     {%- comment -%}
-      Thousands separator by hand: Liquid has no number-formatting filter and a
-      plugin is out of the question on GitHub Pages. One comma is enough up to
-      999,999 posts — revisit at seven digits, which is not a near-term problem.
+      A thousands separator by hand: Liquid has no number formatting, and
+      GitHub Pages allows no plugin. One comma holds to 999,999 posts.
     {%- endcomment -%}
     {%- assign post_digits = site.posts | size | append: "" -%}
     {%- assign comma_at = post_digits | size | minus: 3 -%}

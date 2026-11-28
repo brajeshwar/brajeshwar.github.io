@@ -209,6 +209,27 @@ the CV. The headers (`access-control-allow-origin: *`,
 A `301` is cached by browsers for a long time. To test without that, create the rule as
 `302`, confirm it with curl, then switch it to `301`.
 
+## Analytics: Cloudflare's, and nothing in the templates
+
+Measurement is Cloudflare's, in two parts, and neither is in this repository.
+
+- **Edge analytics** count requests at Cloudflare's edge. There is no markup and nothing a
+  reader can block, so trust these for counts.
+- **Web Analytics** is switched on for the brajeshwar.com domain, so Cloudflare inserts one
+  beacon (`static.cloudflareinsights.com`) into every page on the way out. It does so for real
+  browsers only: a curl never sees it, a browser always does (checked 2026-11-28, one beacon per
+  page, this domain's own). [WARNING] Add no analytics snippet to the templates; a second copy
+  would count every visit twice.
+
+The beacon has limits. It is a separate host, so it costs a reader a DNS lookup and a TLS
+handshake, and that host is on the common tracker blocklists, so it misses exactly the readers
+most likely to visit.
+
+A self-hosted Umami beacon ran here until 2026-07-31 and was removed for good that day: *"Remove
+oinam.net analytics. We will stick to Cloudflare."* If per-visit data is ever wanted, proxy a
+self-hosted beacon through this domain (a path such as `/js/script.js` passed through by
+Cloudflare) rather than add an origin; it is in [`todo.md`](todo.md).
+
 ## Cache headers we actually get (measured 2026-07-27)
 
 There is no `_headers` file in the repo. GitHub Pages sends `max-age=600`; the year on

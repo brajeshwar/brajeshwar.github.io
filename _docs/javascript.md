@@ -74,9 +74,9 @@ it fails silently *and truthily*, so hoisting it to a variable ships the script 
 while reading as correct. Same trap as `page.html` and the old conditional `code.css`.
 
 A typical post now fetches three scripts instead of five, a saving of 2,189 bytes gzipped,
-and the template makes no cross-origin request at all — the analytics beacon went the same
-day. It came back briefly on 2026-07-31 and was gone again within the hour; measurement is
-Cloudflare's edge logs now, which need no script. Every script the site loads is its own.
+and the template makes no cross-origin request at all: every script it names is the site's
+own. Cloudflare adds one of its own on the way out, the Web Analytics beacon; see
+[`hosting.md`](hosting.md), "Analytics".
 
 [WARNING] That is a claim about the *template*, not every page. 101 of 1,484 pages reach off-origin
 for embedded media the posts themselves contain — YouTube (89 references), `cdn.oinam.com`

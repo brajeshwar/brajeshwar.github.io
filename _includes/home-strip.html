@@ -1,6 +1,6 @@
 {%- comment -%}
-  Home — one thumbnail strip that breaks out past the band. Used by Books and
-  Photos, which are the same component at two aspect ratios.
+  Home: one strip of thumbnails that breaks out past the band, with its
+  heading in the band. Books and Albums are the same strip at two ratios.
 
   Parameters:
     items     the data array (site.data.books-favorites / site.data.albums)
@@ -9,127 +9,51 @@
     kind      "books" | "album" — picks the ratio class and the image folder
     intro     optional paragraph, rendered above the strip inside the band
     captions  "true" to print the item title under each thumbnail
-    more_href   optional — turns the LAST tile into a door rather than a picture
+    more_href   optional — turns the last tile into a door rather than a picture
     more_label  the words on it ("All Albums")
     decorative  "true" when the pictures carry no meaning of their own, so every
                 image ships alt="" instead of falling back to the title
 
-  A data item may carry `media: video` or `media: audio`, overlaying a small
-  icon so a reader can tell what the frame leads to. Omitted means a still.
+  An item may carry `media: video` or `media: audio`, which lays a small icon
+  over the frame. A still needs no marker.
 
-  The heading sits in the band; the strip breaks out symmetrically around it.
-  Both the title and every item are links.
+  Links, the heading's and each item's, may leave the site. A `url` or `href`
+  starting with "http" is written as is; anything else goes through
+  `relative_url`, which would mangle an absolute URL once there is a baseurl.
 
-  LINKS may point off-site. A `url` starting with "http" is emitted verbatim;
-  anything else goes through `relative_url`. Album items link to
-  albums.oinam.com, books to posts here — and `relative_url` prepends the
-  baseurl, so handing it an absolute URL is wrong the moment a baseurl exists.
+  An off-site heading gets the mark from icons/external.svg and an
+  `aria-label` ending "(external link)". Both: the mark is `aria-hidden`, so
+  the label is how anyone not looking learns the link leaves. The label opens
+  with the visible word, which keeps voice control working. It says
+  "external link" because that is all it does: no `target`, so no
+  `rel="noopener"`. Where a link opens is the reader's choice. The footer
+  follows the same rules; keep the two in step. Why a shared window name was
+  ruled out is in _docs/archive.md.
 
-  [WARNING] `href` — THE HEADING LINK — TAKES THE SAME TEST, added 2026-09-01 when the
-  Albums heading started pointing at https://albums.oinam.com. It had been an
-  unconditional `relative_url` because both callers were internal; an absolute
-  URL through that filter is the same latent bug as above. It also wants the ↗
-  every off-site link on this site now carries.
+  Images take three branches. An `img` starting with "http" or "/" is written
+  as is; a bare filename resolves under /static/<kind>/. A slice, not
+  `contains "/"`, since a file in a subfolder has a slash too.
 
-  [WARNING] NO `target` AT ALL — AN OFF-SITE LINK OPENS WHERE THE READER SENT IT.
-  2026-09-01: "I don't want to break convention and force a target=_blank."
-  Forcing a new tab overrides a choice that belongs to the reader, who can ask
-  for one with a modifier-click or a middle-click on any link. The ↗ tells them
-  the link leaves the site so they can make that choice knowingly; it does not
-  make it for them.
+  [WARNING] The "http" branch skips both the /static/ prefix and
+  `relative_url`. Every album image is a remote URL from albums.oinam.com's
+  feed. card-grid.html keeps the same branch so the two stay the same shape.
 
-  [WARNING] AND WITH NO TARGET, `rel="noopener"` IS DEAD WEIGHT. It only means anything
-  when a new browsing context is created. There is none here, so it is gone
-  rather than kept "to be safe" — an attribute that does nothing still has to be
-  read and reasoned about by whoever comes next.
+  [WARNING] `decorative` wins over any alt. The album strip passes it, since
+  its titles are mostly photo filenames, which the title fallback would read
+  aloud. It is a flag on the shelf rather than an empty `alt` on every row,
+  and the empty `alt=""` still ships: an <img> with no alt sends a screen
+  reader to the filename. Books pass no flag and fall back to the title,
+  which for a book is a real description.
 
-  [WARNING] THE NAMED-WINDOW IDEA IS CLOSED, and the measurement is kept because it is
-  not guessable from the markup. The idea was to give every off-site link ONE
-  window name so they would share a tab instead of opening a dozen. It works —
-  but a named target CANNOT carry `rel="noopener"`, because reuse finds the
-  window BY NAME and that lookup only succeeds if the two contexts are
-  "familiar", which across origins only the opener relationship provides.
-  Measured in Chrome, two cross-origin links sharing a name:
+  The arrows ship as <button>s marked `hidden`, and strip-nav.js shows them
+  only once it finds the strip overflows. With JavaScript off the strip still
+  scrolls by trackpad, touch, or keyboard. The chevron is `aria-hidden` and
+  the button carries the label, since "‹" is read as a quotation mark.
 
-    target="_name"                  -> 2 clicks, ONE tab (reused)
-    target="_name" rel="noopener"   -> 2 clicks, TWO tabs
-
-  So it was reuse or noopener, never both — and `rel="noreferrer"` is no third
-  option, it implies noopener. It went `_oinam-albums` -> `_oinam` -> `_blank`
-  -> nothing, in one afternoon. [WARNING] A grep over built HTML called every one of
-  those states correct; only the browser saw the difference.
-
-  [WARNING] AN OFF-SITE HEADING IS MARKED TWICE, AND BOTH HALVES ARE REQUIRED. It gets
-  the ↗ from icons/external.svg and an `aria-label` reading "… (external link)".
-  The glyph is `aria-hidden`, so WITHOUT THE LABEL the fact that the link leaves
-  the site would exist only for people who can see it. The label overrides the
-  accessible name and still opens with the visible word ("Albums …"), which is
-  what keeps voice control working.
-
-  [WARNING] The label says "external link" and not "opens in a new tab" — it said the
-  latter while a `target` was forced, and the moment that came off, the sentence
-  became false. An aria-label that describes behaviour has to be re-read every
-  time the behaviour changes.
-
-  The INTERNAL branch gets none of it. A link to a page on this site opening a
-  new tab is the behaviour every other link here does not have, and the mark
-  would be a lie.
-
-  IMAGE PATHS, in three branches. `img` starting with "http" is a remote file
-  and is emitted verbatim; one starting with "/" is site-absolute and also
-  verbatim; anything else is a bare filename resolving under /static/<kind>/.
-  Slice rather than `contains "/"`, because a filename in a subfolder would
-  contain one too.
-
-  [WARNING] THE "http" BRANCH ALSO SKIPS `relative_url`, and both halves matter — the
-  same fix, for the same reason, as _includes/card-grid.html. This strip reads
-  _data/albums.yaml, generated from albums.oinam.com's feed, where every `img`
-  is an absolute media.oinam.com URL. [WARNING] And this file is now the ONLY caller
-  that does — /album/ was deleted on 2026-09-01, so card-grid.html's copy of
-  the branch is unexercised. It is kept there deliberately, so the two includes
-  stay the same shape; do not delete it as dead code without reading the note
-  in that file first.
-
-  [WARNING] ALT: `decorative` WINS OVER EVERYTHING, and the album strip passes it
-  (2026-09-01: "remove alt from albums images"). Those thumbnails ship a bare
-  `alt=""` — the HTML for "decorative, skip me" — because their `title` is the
-  photograph's FILENAME ("London — IMG_9018.jpeg") on all but a couple of items,
-  and the fallback below would read filenames aloud to a screen reader.
-
-  [WARNING] THAT IS WHY THE FLAG EXISTS RATHER THAN AN EMPTY `alt` IN THE DATA.
-  _data/albums.yaml carried a scraped `alt` until 2026-09-01 and it was empty 48
-  times in 50; the flag says the same thing once, in the caller, where it is a
-  property of the SHELF rather than of every row.
-
-  [WARNING] AND THE ATTRIBUTE STILL SHIPS. `alt=""` is not the same as no alt: an <img>
-  with none is invalid HTML and sends assistive tech to the filename in the src,
-  which is the exact thing being avoided.
-
-  Books and the other shelves pass no flag, keep no `alt` key, and still fall
-  back to the title, which for a book is a real description.
-
-  THE ARROWS ARE PROGRESSIVE ENHANCEMENT. They ship as real <button>s but
-  carry `hidden`, and strip-nav.js removes that only once it has measured that
-  the strip actually overflows. With JS off they never appear — and nothing is
-  lost, because the strip is a native `overflow-x: auto` scroller that a
-  trackpad, a touchscreen or a keyboard can already move. The buttons are a
-  convenience for a mouse, not the mechanism.
-
-  `aria-hidden` on the chevron glyph with a real label on the button: "‹" is
-  announced as "single left-pointing angle quotation mark", which is not what
-  anyone needs to hear.
-
-  [WARNING] NOT ul.item__cards. That class is shared with the album pages
-  (/devices/, /film/, /music/) via album.scss, and reusing it here would have
-  coupled this to three pages that want a wrapping grid, not a clipped single
-  row.
-
-  /own/ used to be in that list and is not any more (2026-08-07): it is now an
-  inventory of scrolling rows and REUSES .strip__viewport / .strip from
-  home.css rather than the grid, overriding three declarations under a
-  `.page-own` prefix. So this component now has a second caller — keep any
-  change here anchored to what both pages need, and see _sass/own.scss for
-  which parts it deliberately undoes.
+  Not `ul.item__cards`: that is the album grid of /devices/, /film/, and
+  /music/, which wraps, where this is one clipped row. /own/ reuses
+  .strip__viewport and .strip, and undoes a few declarations under
+  `.page-own` (see _sass/own.scss), so a change here has to suit both.
 {%- endcomment -%}
 {% if include.items %}
 <home-strip class="strip-section">
@@ -173,24 +97,17 @@
       {%- endif -%}
       <li class="strip__item">
         {%- comment -%}
-          [WARNING] NO URL YET → a <span>, not an <a href="">. An empty href is not an
-          inert link, it points at the CURRENT page: it takes tab focus, it
-          announces as a link, and clicking it reloads the home page.
-
-          A span rather than dropping the element, because .strip__link carries
-          the layout AND every hover hook — the padding, the negative margins
-          that let the wash sit above the thumbnail, and the grayscale-to-colour
-          transition. CSS `:hover` is not anchor-specific, so a span keeps all
-          of it and only the navigation goes away. Books arrive before their
-          posts do, so this is the normal state here. (It was the album's normal
-          state too, once; every feed item now carries a permalink.)
+          No url yet gives a <span>, not an <a href="">, which would link to
+          this page: it tabs, announces as a link, and reloads. A span, not
+          nothing, because .strip__link carries the layout and every hover
+          hook, and `:hover` works on a span too. Books often arrive before
+          their posts do.
         {%- endcomment -%}
         {%- comment -%}
           A decorative shelf's link still needs a name: its picture is alt=""
-          and it has no caption, so without this it is announced as a bare
-          link (PageSpeed: "Links do not have a discernible name"). The album
-          feed's titles are "Album — IMG_1234.jpeg", so the name is the part
-          before the dash, as "Dubai Pictures" (2026-11-28).
+          and it has no caption. The album feed's titles read
+          "Album — IMG_1234.jpeg", so the name is the part before the dash, as
+          in "Dubai Pictures".
         {%- endcomment -%}
         {%- if item.url and include.decorative -%}
         {%- assign link_name = item.title | split: " — " | first | strip -%}
@@ -202,18 +119,11 @@
         {%- endif -%}
           <span class="strip__frame">
             {%- comment -%}
-              [WARNING] NO `img` → THE SAME CSS PLATE /books/ USES. This shelf reads
-              site.data.books, so the moment a book is added without a cover
-              picture — which is the point of the plate, 2026-08-04 — the home
-              page would otherwise render a broken image inside the frame.
-              Guarding only card-grid.html would have shipped that.
-
-              aria-hidden, and the .strip__caption below carries the title for
-              assistive tech. `captions = true` is passed for Books in
-              index.html; the album shelf passes none, but album entries always
-              have a picture. data-pagefind-ignore does the same job for the
-              search index, which aria-hidden does not touch. See
-              _sass/bookplate.scss.
+              No `img` gives the same CSS plate as /books/, not a broken image,
+              since this shelf reads the books data too. aria-hidden, with
+              the caption carrying the title; Books pass `captions`, and album
+              entries always have a picture. data-pagefind-ignore keeps the
+              title out of the index a second time. See _sass/bookplate.scss.
             {%- endcomment -%}
             {%- if item.img -%}
             {%- if include.decorative -%}{%- assign alt = "" -%}
@@ -240,31 +150,17 @@
       </li>
       {%- endfor %}
       {%- comment -%}
-        [WARNING] THE LAST TILE IS A DOOR, NOT A PHOTOGRAPH (2026-09-01: "Replace the
-        13th item with a big button (same size as the other items) that says
-        'View More Albums' that links to albums.oinam.com").
+        The last tile can be a door rather than a picture. It takes an item's
+        place rather than adding one, so index.html slices one picture fewer
+        and its count is the number of tiles. It reuses .strip__item and
+        .strip__frame, so it keeps the thumbnails' width at every breakpoint.
 
-        It REPLACES an item rather than being added after one — index.html
-        slices one photo fewer so the row still holds thirteen tiles. Appending
-        instead would have made the row longer, and the count in that file is
-        the number of TILES, not the number of pictures.
+        [WARNING] It must stay last. strip-nav.js sizes the arrows from the
+        first .strip__frame, and this one holds no picture.
 
-        It reuses .strip__item and .strip__frame, so its width comes from
-        `--strip-item` and it cannot drift out of step with the thumbnails when
-        that number is tuned — including at the small-screen breakpoint, which
-        it inherits for free. Only the aspect-ratio is restated per kind, the
-        same way .strip__img already is.
-
-        [WARNING] IT MUST STAY LAST, and strip-nav.js is the reason. That script
-        measures `strip.querySelector('.strip__frame')` — the FIRST frame — to
-        size the scroll buttons' backdrop. Moving this tile to the head would
-        have it measure a button with no image in it.
-
-        Off-site gets the full treatment (new tab, rel, ↗, aria-label); an
-        internal `more_href` gets `relative_url` and no mark, exactly like the
-        heading above. The label appears twice on purpose — visibly, and inside
-        the aria-label — because `aria-label` REPLACES the accessible name, so
-        it has to carry the words a voice-control user would say.
+        Off-site, it gets the aria-label and the mark, as the heading does;
+        internal, `relative_url` and no mark. The label carries the visible
+        words, since `aria-label` replaces the accessible name.
       {%- endcomment -%}
       {%- if include.more_href %}
       {%- assign more_proto = include.more_href | slice: 0, 4 -%}

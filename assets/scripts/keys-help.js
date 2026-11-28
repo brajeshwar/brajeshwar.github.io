@@ -1,7 +1,7 @@
 /* The list of keyboard shortcuts, shown by ?.
  *
  * Fetched by keys.js the first time ? is pressed, never before. It builds
- * a native <dialog>, which brings the focus trap, Escape to close and the
+ * a native <dialog>, which brings the focus trap, Escape to close, and the
  * backdrop with it. The look is in keys.scss: translucent, and the
  * opposite of the page's mode.
  *

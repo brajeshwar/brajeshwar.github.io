@@ -1,6 +1,5 @@
 {%- comment -%}
-  A thumbnail grid, as used by /film/ and /devices/ — now also /books/ and
-  /photos/ (2026-08-01: "For /books/ replicate /film/ but with the books.yml").
+  A grid of thumbnails, as on /books/.
 
   Parameters:
     items     the data array
@@ -8,115 +7,52 @@
     heading   optional <h2> text
     id        optional id for that heading, so it can be linked
     sub       optional subtitle paragraph under the heading
-    ratio     "3x4" (books) or "4x3" (album) — sets the intrinsic size hint
+    ratio     "3x4" or "4x3", the size hint for each image
     layout    "masonry" to drop the fixed ratio and let each image keep its own
     captions  "true" to print a <figcaption>; omit for images that speak alone
 
-  A data item may carry `media: video` or `media: audio`, which overlays a
-  small icon on the thumbnail so a reader can tell what a frame leads to before
-  clicking. Omitted means a still image, which needs no marker — the absence is
-  the default, not a third icon.
+  An item may carry `media: video` or `media: audio`, which lays a small icon
+  over the thumbnail. A still image needs no marker. The badge is
+  `aria-hidden`, and the word goes into the alt instead, "... (video)": the
+  site has no visually-hidden class, and the alt is where a screen reader
+  looks anyway.
 
-  [WARNING] ALT: a bare `if item.alt` test, NEVER `item.alt | default: item.title`.
-  The two disagree on exactly one value — the empty string. Liquid's `default`
-  filter substitutes when the input is `empty?`, so a deliberate `alt: ""`
-  became the title; a bare `if` is Ruby truthiness, so "" passes through as
-  written. Items with no `alt` key at all — which is every caller here today —
-  are nil, not empty, and still fall back to the title exactly as before.
+  It uses `ul.item__cards`, the album grid, rather than a card system of its
+  own. album.scss sizes it under an `.album` ancestor, which the calling page
+  provides.
 
-  Like the "http" branch below, this arrived for the album data and outlived
-  it twice over: /album/ was deleted, and then the album's `alt` field itself
-  went on 2026-09-01, replaced by a `decorative` flag in home-strip.html that
-  emits `alt=""` for a whole shelf at once. Nothing here passes an `alt` today.
-  Kept because a filter that overrides an author's intentional empty alt is a
-  bug wherever it sits, and because the two includes are read together.
+  [WARNING] Alt is a bare `if item.alt`, never `item.alt | default:
+  item.title`. Liquid's `default` replaces an empty string, so a deliberate
+  `alt: ""` would become the title. No caller sets `alt` today, so every image
+  takes its title, but the test stays right for the one that does.
 
-  [WARNING] The badge is `aria-hidden` and the word goes into the image's ALT instead
-  — "… (video)". The first attempt used a `.visually-hidden` span, which this
-  site does not have: base.css's copy was deleted after the 2026-07-19 audit
-  flagged it unreferenced, so the span would have printed the word "video"
-  under the thumbnail as plain visible text. The alt needs no class, cannot
-  rot the same way, and is where a screen reader expects to find what an image
-  is anyway.
+  A `url` starting with "http" is written as is, with `rel="noopener"`;
+  anything else goes through `relative_url`. An `img` takes three branches,
+  as in home-strip.html: "http" and "/" are written as is, and a bare
+  filename resolves under /static/<dir>/.
 
-  [WARNING] This uses `ul.item__cards`, the SHARED album grid, on purpose. The home
-  page's scrolling strips deliberately do not (they want one clipped row where
-  this wants a wrapping grid) — but a full listing page wants exactly what
-  /film/ and /devices/ already have, so it should reuse it rather than grow a
-  third card system. album.scss supplies the sizing via a `.album` ancestor,
-  which the calling page provides with a wrapper div.
+  [WARNING] The "http" branch must skip both the /static/ prefix and
+  `relative_url`, or a remote image ships as `/static/<dir>/https://...`, with
+  the baseurl in front once there is one. No caller here passes a remote
+  image today. The branch stays so this file and home-strip.html keep the
+  same shape, since they are read and edited together.
 
-  LINKS may be internal or external. A `url` starting with "http" is emitted
-  verbatim and gets `rel="noopener"` plus an external marker; anything else is
-  run through `relative_url`. That split matters — `relative_url` prepends the
-  baseurl, so passing it an absolute URL is at best a no-op and at worst a
-  mangled href the moment a baseurl exists. Books point at posts here; the
-  off-site case belonged to the album, which is albums.oinam.com now.
+  No `img` at all renders a .bookplate, a board drawn in CSS carrying the
+  title and author, so a book can be listed before its cover is ready. See
+  the tag below and _sass/bookplate.scss.
 
-  IMAGE PATHS follow the same rule as the home strips, in THREE branches: an
-  `img` starting with "http" is a remote file and is emitted verbatim, one
-  starting with "/" is a site-absolute path and is also verbatim, and anything
-  else is a bare filename resolving under /static/<dir>/.
+  `width` and `height` only reserve each cell before the file lands; CSS
+  sizes the image, at the file's natural ratio.
 
-  [WARNING] THE "http" BRANCH MUST SKIP `relative_url`, WHICH IS THE WHOLE POINT OF
-  HAVING IT. Added 2026-09-01, when /album/ moved onto albums.oinam.com's feed
-  and every `img` became an absolute media.oinam.com URL. Without it a remote
-  thumbnail was concatenated onto the folder prefix and shipped as
-  `/static/album/https://media.oinam.com/...` — and then `relative_url` would
-  prepend the baseurl to that. The `url` test below already had this split;
-  `img` simply never needed it until the pictures stopped being local files.
+  [WARNING] The `card-grid--*` class on the <ul> is what crops (page.scss),
+  so change the class, not these numbers.
 
-  [WARNING] AND IT IS UNEXERCISED TODAY, KEPT ON PURPOSE. /album/ was deleted hours
-  later the same day — the album is albums.oinam.com now, and the only surface
-  left here is the home strip, which uses home-strip.html, not this file. So
-  every current caller (/books/, /film/, /devices/) passes local filenames and
-  never reaches this branch. It stays because home-strip.html has the identical
-  three-way test on the identical field: the two includes get read together and
-  edited together, and one of them quietly lacking the branch is how the
-  `/static/album/https://…` bug gets reintroduced by someone who checked the
-  other file. Three lines is a cheap way to keep them the same shape.
-
-  [WARNING] AND `relative_url` IS THE SECOND HALF OF IT. Skipping only the /static/
-  prefix is not enough: handing an absolute URL to `relative_url` is a no-op
-  today and a mangled src the moment a baseurl exists, which is exactly the
-  trap documented for `url`. Both halves, or neither.
-
-  NO `img` AT ALL renders a .bookplate — a bound board drawn in CSS carrying the
-  title and author — rather than a broken image. Added 2026-08-04 so books can
-  be listed before their covers are cut. Full reasoning is at the tag below and
-  in _sass/bookplate.scss.
-
-  `width`/`height` are intrinsic hints so the grid reserves each cell before
-  the file lands and the page does not reflow as it loads. They are a ratio,
-  not a rendered size — CSS sizes the image.
-
-  [WARNING] AND THEY DO NOT ENFORCE THE RATIO. album.scss sets `img { width: 100% }`
-  with height auto, so a card renders at the file's NATURAL ratio and the
-  attributes only reserve space. Measured 2026-08-01: /photos/ came out at 0.75
-  (portrait) while `ratio: "4x3"` was passed, because the placeholder files are
-  book covers. The `card-grid--*` class on the <ul> is what actually crops —
-  see page.scss. Change the class, not these numbers.
-
-  [WARNING] AND ON THE MASONRY GRID THEY RESERVE NOTHING AT ALL, WHICH IS ACCEPTED.
-  page.scss declares `aspect-ratio: auto` on masonry images, and because the
-  initial value of aspect-ratio IS auto that reads like a no-op and is not — it
-  cancels the UA rule that derives a ratio from these attributes. Measured in
-  Chrome, 244.8px container, image never loading:
-
-    w/h 600x464, no aspect-ratio declared  → 189.3px reserved (correct)
-    w/h 225x300, no aspect-ratio declared  → 326.4px reserved (wrong shape)
-    w/h 600x464, aspect-ratio: auto        →  16px  (nothing reserved)
-    no attributes at all                   →  16px
-
-  The consequence is that /album/'s first row is flush in Chrome, which
-  re-balances its columns after the images land, and uneven in Safari, which
-  does not. Per-item `w`/`h` support was added to fix that and removed again
-  the same day — 2026-08-01, "I'd rather live with a non-aligned masonry than
-  introduce size in the album.yaml." A knowingly accepted trade, not a bug.
-
-  If it is ever revisited, BOTH halves are needed: the fields here AND deleting
-  that declaration in page.scss. Either alone makes things worse rather than
-  better. Both files carry the full warning.
+  On the masonry grid they reserve nothing: page.scss sets `aspect-ratio:
+  auto`, which looks like a no-op and is not, since it cancels the ratio the
+  browser would take from these attributes. So the first row can sit uneven
+  until the images land, a trade accepted over keeping sizes in the data.
+  Changing it takes both a size per item here and removing that declaration;
+  either alone makes it worse. See page.scss.
 {%- endcomment -%}
 {% if include.items and include.items.size > 0 %}
   {%- if include.heading %}
@@ -150,44 +86,28 @@
     {%- endif -%}
     <li>
       {%- comment -%}
-        [WARNING] A URL-LESS ITEM RENDERS UNLINKED, not as an empty anchor. Without
-        this test an entry with no `url` emitted `<a href="">`, which is not a
-        dead link — it is a link back to the CURRENT page, so it tabs, it
-        announces as a link, and clicking it reloads. Album entries arrive
-        before their destinations exist (2026-08-01: "I'm going to have custom
-        URLs for each"), so this is the normal state here, not an edge case.
-        Add the `url` later and the card becomes a link with no other change.
+        An item with no `url` renders unlinked. An `<a href="">` would link
+        back to this page: it tabs, announces as a link, and reloads. Add the
+        `url` later and the card becomes a link with no other change.
       {%- endcomment -%}
       {%- if item.url -%}
       <a href="{{ href }}"{% if ext %} rel="noopener"{% endif %}>
       {%- endif -%}
         <figure>
           {%- comment -%}
-            [WARNING] NO `img` → A TYPESET PLATE, NOT A BROKEN IMAGE. Without this test
-            an entry with no `img` resolved to `/static/<dir>/` — the folder,
-            not a file — and rendered the browser's broken-image glyph with the
-            alt text beside it. Brajeshwar 2026-08-04: "I want to start adding
-            more books but I don't want to spend time editing the book cover
-            pictures now."
+            No `img` gives a typeset plate, not a broken image, so a book can be
+            listed with a title, an author, and a url, and its cover added
+            later with no other change. See _sass/bookplate.scss.
 
-            So a book is now a title, an author and a url; the picture is
-            optional and can arrive later, at which point the plate is replaced
-            by the cover with no other change. The plate draws a plain bound
-            board in CSS — see _sass/bookplate.scss for what and why.
-
-            [WARNING] aria-hidden, AND IT RELIES ON THE CAPTION. The plate prints the
-            title, and the <figcaption> below prints it again; hiding the plate
-            from assistive tech is what stops the link announcing it twice. The
-            consequence is that a caption-less call would leave an img-less
-            card's link with NO accessible name at all — both callers pass
-            `captions` today, and a third that does not would need an
+            [WARNING] The plate is aria-hidden, and relies on the caption. The
+            <figcaption> repeats the title, and hiding the plate keeps the
+            link from announcing it twice. A call without `captions` would
+            leave a plate's link with no accessible name, and would need an
             aria-label on the anchor.
 
-            data-pagefind-ignore for the same duplication, one layer out:
-            aria-hidden means nothing to the search indexer, so without it
-            /books/ would carry every img-less title and author TWICE in the
-            index and could return an excerpt that reads as a stutter. Same
-            attribute header.html and footer.html already use, same reason.
+            data-pagefind-ignore for the same reason, one layer out: the
+            indexer ignores aria-hidden, and would hold every plate's title
+            twice.
           {%- endcomment -%}
           {%- if item.img -%}
           {%- if item.alt -%}{%- assign alt = item.alt -%}{%- else -%}{%- assign alt = item.title -%}{%- endif -%}

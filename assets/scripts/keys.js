@@ -17,7 +17,7 @@
  * rewrite it with the rest of the HTML.
  *
  * Every key steps aside when it should: while the reader types into a
- * field, when a modifier is held (Cmd, Ctrl and Alt belong to the
+ * field, when a modifier is held (Cmd, Ctrl, and Alt belong to the
  * browser and the system), and when another script has already taken
  * the key. A reader can switch the single keys off from the list, for
  * speech input and anyone else a stray letter would trip up. ? stays on
