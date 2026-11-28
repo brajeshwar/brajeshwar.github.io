@@ -92,14 +92,36 @@
   user-select: none;
 }
 
-/* Every button wears the shared `.icon-button` from chrome.scss, the same
-   component as the header's tools: a 32px circle with a --icon-glyph-size
-   glyph, the same hover fill, and the same focus ring. One size for one job,
-   so the bar follows the header if that token is ever retuned.
+/* Each button is an `.icon-button`: a 32px circle round a --icon-glyph-size
+   glyph, the same whether it is a link or a button, so its resets for border,
+   background, cursor, and underline are all here. The bar is its only user;
+   the header's icons wore it until search became a field. */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-   All that is left here is what the header does not want: a resting color
-   one tier quieter, because this bar sits beside a title rather than in the
-   page furniture. */
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  border-radius: 50%;
+
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  color: var(--icon-color);
+  text-decoration: none;
+  transition: color var(--transition-duration) ease;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  color: var(--icon-color-hover);
+  text-decoration: none;
+}
+
+/* A resting color one tier quieter than the text, since the bar sits beside
+   a title. */
 .page-actions__btn {
   color: var(--text-color-lower);
 }

@@ -140,7 +140,7 @@ and inside the dark media query to `:root:not([data-theme='light'])`.
 - **The column line** (2026-11-28) stands halfway between the reading column and the
   sidenotes, `--column-line`, 40px from each (`--sidenote-gap` is 5rem), from 1024px. It runs
   from the top of the window to the footer's rule on every page except Archives, Film, Books,
-  Own, and Devices, where it stays in the header (`$lined` in `chrome.scss` holds that list).
+  Own, and Devices, where it stays in the header (`$lined` in `column.scss` holds that list).
   On a lined page everything read stays in the column: titles, quotes, captions, PREV and
   NEXT, /about/'s timeline, the home page's lists. Pictures, videos, galleries, sidenotes, the
   home sidebar and "Open in" (in the gutter, centered on the title's first line) go past it.
@@ -184,7 +184,7 @@ hover state, which out-reads an ordinary border.
 
 [WARNING] **Only those two may use `--rule-strong`.** The point is that they outrank every other
 border by exactly one tier; a third user starts eroding that. Note `chrome.scss` still uses
-plain `--rule` for the search-result separator and the tool-icon divider, which is correct.
+plain `--rule` for the search-result separator and the search field, which is correct.
 
 [WARNING] **Measuring an `oklch()` color with alpha needs a canvas.** `getComputedStyle().color` now
 returns `oklch(…)` rather than `rgb(…)` in Chrome, so the usual trick of parsing the computed
@@ -337,7 +337,8 @@ Flattened 2026-07-19 from 25 numbered ITCSS partials to 12 plainly-named files (
       themes.css      palettes, light/dark, webfonts         ← only file with raw color
       base.css        reset, type, tables, images, cards,
                       footnotes, block utilities
-      chrome.css      header, footer, appearance, search
+      chrome.css      header, cord, search, back to top, footer
+      column.css      the column line, and what keeps to it
       bookplate.css   the CSS stand-in for a book with no cover picture
                       (2026-08-04) — sits inside the cards grid
       post.css        article bundle
@@ -369,7 +370,7 @@ Flattened 2026-07-19 from 25 numbered ITCSS partials to 12 plainly-named files (
 — without the fence Jekyll copies it verbatim and the browser gets Liquid as text), and it
 `{% include %}`s every stylesheet in cascade order inside one `capture`, then `scssify`s it.
 
-    Foundation      config → themes → base → chrome
+    Foundation      config → themes → base → chrome → column
     Layout          cards → album → page → post
     Page one-offs   archives → home → now → search → timeline → own → cv
 

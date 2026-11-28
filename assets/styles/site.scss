@@ -90,6 +90,7 @@
 @use "themes";
 @use "base";
 @use "chrome";
+@use "column";
 
 // Layout. cards before album: album styles the page around the grid cards
 // defines. (home.scss used to @include cards itself, which quietly emitted it

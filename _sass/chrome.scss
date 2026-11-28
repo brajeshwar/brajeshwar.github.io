@@ -3,29 +3,23 @@
 /* ============================================================
    Chrome — site furniture on every page.
    ------------------------------------------------------------
-   Header, footer, theme toggle, search palette.
+   The header, the theme's pull cord, search, Back to Top, and the
+   footer. The column line's stretch through the header is here; the
+   rest of it, and what keeps to it, is in column.scss.
    ============================================================ */
 
 header {
-  /* Logo hard left, menu flushed right.
-     This has been round the houses, so the trail: space-between originally →
-     centered earlier on 2026-07-27 (the nav read tighter) → back to
-     space-between the same day. Centering looked adrift on a small screen, and
-     more to the point the header now carries a border-bottom: a centered cluster
-     floating above a full-width rule reads as unanchored, where ends anchor it. */
+  /* Logo hard left, menu flush right: with a full-width rule under it, a
+     centered cluster reads as adrift, where the two ends anchor it. */
   width: var(--body-width);
   max-width: var(--body-width-max);
   margin: 0 auto var(--space-l);
   padding: var(--space-s) 0;
 
-  /* Thin rule under the header, 2026-07-27. Because the rule sits on the header
-     box itself — which is already the content band — it stops at the content
-     edges rather than running to the browser edges.
-
-     --rule since 2026-11-28, the color and the 1px of the column line, so the
-     three lines that frame the page are one family (it was --rule-strong, a
-     tier darker, from 2026-08-01). Mirrored on the footer's border-top:
-     change one and change the other. */
+  /* The rule sits on the header box, which is the band, so it stops at the
+     content's edges. The same --rule and 1px as the column line and the
+     footer's rule, the three lines that frame the page: change one, change
+     all three. */
   border-bottom: var(--border-size) var(--border-style) var(--rule);
 
   /* From 1024px the theme's pull cord hangs from here; see "Theme toggle". */
@@ -44,13 +38,8 @@ site-menu {
   gap: var(--space-2xs);
 }
 
-/* NOTE: the narrow-screen header block lives at the END of this header section,
-   not here. It has to come after site-logo / site-nav / site-tools: those are
-   plain element selectors of equal specificity, so an earlier @media block loses
-   to them on source order and silently does nothing. (Custom-property overrides
-   like --logo-size would still have worked from up here, since those cascade by
-   inheritance — which is exactly what made the bug hard to see: the icons shrank
-   while the font and padding didn't.) */
+/* The narrow-screen header block is at the end of this section, after the
+   element rules it overrides; see there. */
 
 /* logo */
 site-logo {
@@ -97,15 +86,12 @@ site-logo a {
   box-sizing: border-box;
   padding: var(--logo-inset);
 
-  /* Was `all 0.5s` — half a second, on every property. Quick and specific:
-     only the two things that actually change on hover. */
   transition: background-color 0.15s ease;
 }
 
 /* The glyph fills the link's inset box. The SVG itself says 40 by 40, so a
-   page painted before this stylesheet arrives shows a logo of the right size;
-   it said 100% until 2026-11-15, and on a slow load Safari would paint it as
-   wide as the page, then snap it down when the CSS landed. */
+   page painted before this stylesheet arrives shows the logo at its size,
+   not as wide as the page. */
 site-logo .logo__img {
   display: block;
   width: 100%;
@@ -138,7 +124,7 @@ site-logo a:focus-visible .logo__img--path {
   fill: var(--bg-color-lower);
 }
 
-/* menu — flat text links (no pill) */
+/* The nav: plain text links. */
 site-nav {
   display: flex;
   align-items: center;
@@ -146,15 +132,9 @@ site-nav {
   font-size: var(--step--1);
 }
 
-/* Nav labels sit at the body text color (2026-08-01: "Make it darker, same as
-   the default text color"). They were --text-color-lower, the subtle tier, which
-   put the primary navigation a full two steps below the prose it sits above.
-
-   [WARNING] This narrows the gap to the hover/active state below, which uses
-   --text-color-higher. That is still a distinct step, and the underline is what
-   actually carries hover now — the color shift was never doing the work on its
-   own. Do not "restore contrast" by darkening hover further; the resting state
-   is the thing that was wrong. */
+/* Nav labels are in the body text color. Hover is one step darker, but the
+   underline is what carries it; do not darken hover further to "restore
+   contrast". */
 site-nav a,
 site-nav a:visited {
   padding: var(--space-3xs) var(--space-2xs);
@@ -171,9 +151,7 @@ site-nav a:hover,
 site-nav a:focus-visible {
   color: var(--text-color-higher);
   text-decoration: underline;
-  /* Hairline, like every hover underline on the site (2026-08-02 —
-     standardized on the token; the nav was on the browser default, which
-     is font-derived and thicker). */
+  /* A hairline, like every hover underline on the site. */
   text-decoration-thickness: var(--border-size-hairline);
 }
 
@@ -190,85 +168,29 @@ site-tools {
   align-items: center;
   gap: var(--space-3xs);
 
-  /* Icons sit BELOW the nav text in contrast, not above it.
-     They used to use --text-muted (--color-fg-muted), which is *darker* than
-     the nav's --text-color-lower (--color-fg-subtle) — the icons were the
-     loudest thing in the header. The token ladder bottoms out at fg-subtle, so
-     going quieter than the text means mixing toward the background rather than
-     picking a token. Measured against the page background: stays clear of the
-     WCAG 1.4.11 3:1 bar for non-text UI in both light and dark. */
+  /* Icons sit a step below the nav text: mixed toward the page, since the
+     token ladder ends at --text-color-lower. It still clears WCAG's 3:1 for
+     non-text controls in light and dark. */
   --icon-color: color-mix(in oklch, var(--text-color-lower) 72%, var(--bg-color-lower));
   --icon-color-hover: var(--text-color);
 }
 
-/* Glyphs are authored at 20px in _includes/icons/*.svg; scale them here so the
-   size lives with the layout instead of in 7 separate files. */
+/* Size the glyphs here, so the size lives with the layout and not in each
+   icon's file. */
 site-tools svg {
   width: var(--icon-glyph-size);
   height: var(--icon-glyph-size);
 }
 
-/* ---- Icon button ------------------------------------------------
-   The round icon controls of the page-actions bar. The header's search, RSS,
-   and Twitter wore it until 2026-11-28, and the theme toggle until it became
-   the pull cord. All had
-   their own copy of this — same circle, same size, same colors, differing
-   only in the two or three lines an <a> needs versus a <button> (2026-07-27
-   audit). A fourth would have been a fourth copy, which is how the first
-   three happened.
+/* ---- Narrow screens: one row, and a shorter one -----------------
+   Everything shrinks so the row still fits, with no menu button, and the
+   padding and the margin below come down so the content starts sooner.
 
-   `.icon-button` is the look; a specific class beside it in the markup stays
-   as the JS hook and the place for anything genuinely per-button.
-
-   Element-agnostic on purpose: the resets for `border`/`background`/`cursor`
-   and for `text-decoration` are BOTH here, so it does not matter whether the
-   next one is a link or a button. Neither reset costs anything on the element
-   that did not need it.
-
-   Note this is NOT the footer's social row. Those are deliberately a
-   different treatment — padded rather than fixed-size, no circle, and on
-   --text-muted rather than --icon-color, because they sit in muted footer
-   text and not in the header's tool cluster. They were listed with these
-   three in the audit; measuring them says otherwise, so they stay separate.
-   ------------------------------------------------------------------ */
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: var(--icon-button-size);
-  height: var(--icon-button-size);
-  border-radius: 50%;
-
-  border: none;
-  background: none;
-  cursor: pointer;
-
-  color: var(--icon-color);
-  text-decoration: none;
-  transition: color var(--transition-duration) ease;
-}
-
-.icon-button:hover,
-.icon-button:focus-visible {
-  color: var(--icon-color-hover);
-  text-decoration: none;
-}
-
-/* ---- Narrow screens: ONE ROW, and a shorter one -----------------
-   This used to stack into a column — logo, then nav, then tools — three rows of
-   chrome before a phone reader saw any content. Everything shrinks instead so
-   the row still fits, with no hamburger.
-
-   MUST STAY LAST in the header section. site-logo / site-nav / site-tools are
-   element selectors of the same specificity, so if this block appears before
-   them it loses on source order. Measured cost of getting that wrong: the nav
-   kept --step--1 and 10px link padding, and the header needed 445px of width at
-   a 360px viewport — a horizontal-scroll bug that looked fine on desktop.
-
-   The header's own padding and bottom margin also come down here, which is what
-   "start the content sooner" means. Scoped to this breakpoint on purpose: the
-   desktop header spacing was not the complaint. */
+   [WARNING] This block stays last in the header section. site-logo,
+   site-nav, and site-tools are element selectors of equal weight, so placed
+   earlier it loses on source order. Custom properties would still win, by
+   inheritance, which is what makes the mistake hard to see: the icons
+   shrink and the words do not, and a 360px screen scrolls sideways. */
 @media (max-width: 600px) {
   header {
     --logo-size: 28px;
@@ -302,11 +224,9 @@ site-tools svg {
   }
 }
 
-/* Smallest phones (320px — iPhone SE 1st gen and similar). Measured: the row
-   above needs 327px, against 307px of usable width at 320, so it overflowed and
-   introduced a horizontal scroll. One more notch down closes it. 24px is the
-   floor for the icons — the WCAG 2.2 target-size minimum — so the remaining
-   savings come from padding and the logo, not the hit areas. */
+/* The smallest phones, 320px wide: one more notch down. 24px is the floor
+   for a control, WCAG 2.2's target size, so the room comes from padding and
+   the logo. */
 @media (max-width: 360px) {
   header {
     --logo-size: 24px;
@@ -320,174 +240,19 @@ site-tools svg {
   }
 }
 
-/* ---- The column line --------------------------------------------
-   A faint vertical line just past the reading column (2026-11-28), halfway
-   across the gap to the sidenotes (--column-line), so ragged prose never
-   touches it. It runs from the top of the window to the footer's rule, and
-   the page's text stays left of it; sidenotes, the home page's sidebar and
-   wide pictures go past it.
-
-   Every page has it except five whose content is a wall of things rather than
-   a column of text: Archives, Film, Books, Own, and Devices. There it runs
-   only through the header, where it parts the nav words from the icons.
-   $lined below is the one place that list lives, read off what those pages
-   already carry: Film, Own and Devices are `main.album`, Books is
-   `main.page-books`, Archives holds <page-archives>.
-
-   It needs a gutter to stand in, so it starts at bp.$large. Below that the
-   column is the band and the header is the one row it always was.
-
-   Three stretches make one line, each on a box that is the band, so the x is
-   simply --column-line: the header's, which reaches down across the header's
-   margin; <main>'s, a background, so everything on the page paints over it
-   (a wide figure, a video, a strip of covers); and the footer's, up across
-   the footer's margin to its rule. Not one background on <body>: <html> is a
-   viewport tall, and a body background sized to it stopped there.
-
-   A post with a cover photo draws its line from the article down: the cover
-   is pulled up under the header's margin, and a line reaching down across it
-   would draw over the picture. */
-$lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
-
 @media (min-width: bp.$large) {
-  #{$lined} > main {
-    background: linear-gradient(var(--rule), var(--rule)) var(--column-line) 0 / 1px 100% no-repeat;
-  }
-
-  #{$lined}:not(:has(> photo-cover)) > header::after {
-    bottom: calc(-1 * (var(--space-l) + var(--border-size)));
-  }
-
-  #{$lined} .footer-inner {
-    position: relative;
-  }
-
-  #{$lined} .footer-inner::before {
-    content: '';
-    position: absolute;
-    top: calc(-1 * var(--footer-gap));
-    left: var(--column-line);
-    width: 1px;
-    height: var(--footer-gap);
-    background: var(--rule);
-  }
-
-  /* A post's h1, its title above all, stops at the column rather than run
-     across the line. It ran the band before the line arrived, to wrap less; a
-     title crossing a rule reads as a fault, so the column wins. */
-  /* article.post, not .post: post.scss sets `.post h1` to the band at the
-     same weight and loads after this file, so the plainer selector loses. */
-  article.post h1 {
-    max-width: var(--measure);
-  }
-
-  /* A few early posts carry links typed out in full, one unbroken word wider
-     than the column. Let such a word break rather than run across the line. */
-  .post {
-    overflow-wrap: break-word;
-  }
-
-  /* A page keeps to the column, as a post does. Most already did
-     (.container-ideal); /now/, /cv/, /hire/ and the rest ran the band. */
-  #{$lined} > main > article.page {
-    max-width: var(--measure);
-    margin-inline: 0 auto;
-  }
-
-  /* /about/'s timeline ran the band (timeline.scss) so its entries had room;
-     with the line it keeps to the column like the prose around it. */
-  #{$lined} .page-about .timeline {
-    width: auto;
-  }
-
-  /* The home page: the intro, the articles and Popular in the column, the
-     sidebar past the line, the same gap either side of it as the sidenotes. */
-  #{$lined} home-container {
-    grid-template-columns: var(--measure) minmax(0, 1fr);
-    column-gap: var(--sidenote-gap);
-  }
-
-  /* Its strips of covers and albums run the width of the window. They wear
-     the page's color, so the line passes behind a whole strip, captions and
-     gaps included, the way it passes behind a picture. */
-  #{$lined} home-strip {
-    background-color: var(--bg-color-lower);
-    transition: background-color 500ms ease-in-out;
-  }
-
-  /* Everything that is read stays in the column: a quote, which broke out to
-     the band where there were no sidenotes (post.scss), and a caption, which
-     ran as wide as its picture. Only pictures, videos and galleries go past
-     the line. */
-  #{$lined} main :is(blockquote, figcaption) {
-    max-width: var(--measure);
-  }
-
-  /* PREV and NEXT keep to the column too, under the article they belong to. */
-  #{$lined} .post-nav {
-    max-width: var(--measure);
-  }
-
-  /* That frees the band's right end on the bar's row, so Back to Top settles
-     there, its middle on the bar's middle, rather than a row above it. The
-     bar is its links' padding plus one line of its text (post.scss); pulling
-     the arrow's row down by half of each lines the two up. */
-  #{$lined} main > .back-to-top-row:has(+ .post-nav) {
-    margin-bottom: calc(
-      -1 * (var(--icon-button-size) + 2 * var(--space-2xs) + var(--step--1) * var(--scale)) / 2
-    );
-  }
-
-  /* "Open in" leaves the date's row for the gutter: flush to the left of it,
-     just past the line, and centered on the title's first line. The title is
-     the article's first child, so its first line's middle is half its line
-     height down; the bar is one icon button tall. The page layout writes the
-     title inside .page-head instead, so there the row is the anchor. */
-  #{$lined} :is(article.post, article.page .page-head) {
-    position: relative;
-  }
-
-  /* A page's title carries the browser's own top margin for an h1, 0.67em,
-     inside .page-head, which would set the bar that much too high. The row
-     takes the margin instead, so the title is its first line, as on a post. */
-  #{$lined} article.page .page-head {
-    margin-top: calc(0.67 * var(--step-3));
-  }
-
-  #{$lined} article.page .page-head .page-title {
-    margin-top: 0;
-  }
-
-  #{$lined} :is(article.post, article.page .page-head) .page-actions {
-    position: absolute;
-    top: calc((var(--step-3) * var(--scale-small) - var(--icon-button-size)) / 2);
-    left: calc(var(--column-line) + var(--sidenote-gap) / 2);
-    width: max-content; /* past its containing block's edge, it would shrink to nothing */
-    margin: 0;
-  }
-
-  /* With four buttons (a page with a PDF) the bar is wider than the gutter
-     until the band reaches its full 1024px. Short of that the words "Open in"
-     go; each button's own label still says it. */
-  @container main (width < 1024px) {
-    #{$lined} .page-actions__label {
-      display: none;
-    }
-  }
-
   /* The header becomes two columns that meet on the line: the logo and the
-     nav words before the line, the icons past it. site-menu steps aside so its
-     two children can take a column each. */
+     nav before it, search past it. site-menu steps aside so its children can
+     take a column each. */
   header {
     display: grid;
     grid-template-columns: var(--column-line) 1fr;
     column-gap: 0; /* the columns meet on the line itself */
     align-items: center;
 
-    /* Taller than a header needs to be, on purpose (2026-11-28): room for the
-       cord to be pulled down a good way and swung, as on oinam.com. The row
-       sits below the middle, the padding split on the golden ratio: of two
-       --space-m, 1/phi above and 1/phi squared below. */
+    /* Taller than a header needs to be, on purpose: room to pull the cord a
+       good way down. The row sits below the middle, the padding split on the
+       golden ratio: of two --space-m, 1/phi above and 1/phi squared below. */
     --header-pad-top: calc(2 * var(--space-m) / var(--golden));
     --header-pad-bottom: calc(2 * var(--space-m) / (var(--golden) * var(--golden)));
 
@@ -532,369 +297,25 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
   }
 }
 
-/* ---- Back to Top ------------------------------------------------
-   Built by assets/scripts/back-to-top.js, and only on a page tall enough to
-   want one. Inserted before the <footer>, in normal flow.
-
-   It FLOATS, then SETTLES (Brajeshwar, 2026-07-27: "I wanted it to be visible
-   once a user starts scrolling and beyond certain scroll height. So, this
-   should start floating and then settle above the footer"). Both halves come
-   from one `position: sticky` — no fixed/static swap, no measuring on scroll:
-
-     - mid-page, the row's own place in the document is far below the fold, so
-       sticky pulls it up to --space-l off the viewport bottom. It floats.
-     - near the end, that place scrolls into view, no pull is needed any more,
-       and the row simply comes to rest where it actually lives — the band's
-       right edge, above the footer, in the standard rhythm.
-
-   The settle is therefore not an effect; it is the row arriving at itself.
-
-   Sticky needs room to travel, which is why base.css had to stop giving <body>
-   a definite `height: 100%` — see the note there.
-
-   JavaScript decides only WHETHER it is shown (a scroll threshold), never
-   where. Arrow only, no label: the glyph is the whole control, and the
-   accessible name lives on aria-label.
-   ------------------------------------------------------------------ */
-
-.back-to-top-row {
-  position: sticky;
-  bottom: var(--space-l);
-  z-index: 5; /* over content, under the header (50) and the search palette */
-
-  /* Match the band, the way `main` does — for the case where this row is a
-     BODY child (every page that has no .post-nav). */
-  width: var(--body-width);
-  max-width: var(--body-width-max);
-
-  /* ONE standard space either side, wherever it lands.
-     On a post the order is now  article → arrow → PREV|NEXT → footer, so this
-     margin does double duty: it separates the arrow from the prose above and
-     from the bar below, at the same rhythm.
-
-     History, because the numbers were surprising: this was --space-2xl above
-     and --space-m below, which on a post produced a 182px void — 40 from
-     .post-nav's trapped bottom margin, 80 here, 32 for the control, 30 below.
-     A page with no Back to Top gets 80px from `footer`'s own --space-2xl, so
-     182 was more than twice the site's own standard for the same seam. */
-  margin: var(--space-m) auto;
-
-  display: flex;
-  justify-content: flex-end; /* band's right edge, floating and settled alike */
-
-  /* The row is a full-band-width strip. While floating it lies across the
-     content, so it must not swallow clicks meant for the text underneath —
-     only the button itself takes the pointer back. */
-  pointer-events: none;
-
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--transition-duration) ease,
-    visibility var(--transition-duration) ease;
-}
-
-/* Inside <main> — on a post — the parent already IS the band, so the sizing
-   above would apply the 96% a second time and pull the arrow 20px short of the
-   right edge every other element lines up on. Measured: 1248 against the
-   band's 1268. Take the parent's full width instead. */
-main > .back-to-top-row {
-  width: 100%;
-  max-width: none;
-}
-
-/* Added by back-to-top.js once the reader is far enough down. `visibility`
-   rather than `display` so the row keeps its box: the space above the footer
-   stays reserved whether or not the control is showing, and the footer never
-   jumps as it fades in. */
-.back-to-top-row.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* …the settled position only works if the footer gives up its own top margin.
-   Adjacent margins collapse to the LARGER of the two, so footer's --space-2xl
-   would otherwise win and leave the control marooned mid-gap, further from the
-   footer than from the content it belongs to. Applies on pages, where the row
-   IS the last thing before the footer. */
-.back-to-top-row + footer {
-  margin-top: 0;
-}
-
-/* On a POST the row is inside <main>, so the rule above cannot reach the
-   footer — it would keep its --space-2xl and push the prev/next bar 80px clear
-   of it, the opposite of "bring the nav bar closer to the footer".
-
-   `:has()` makes it expressible: style the footer by what an EARLIER SIBLING
-   contains. Same 2023+ bar the `/about/` filter and the `rch` unit already set.
-   It also covers a short post with no arrow — the condition is the bar, not
-   the arrow, so the spacing is the same either way.
-
-   [WARNING] `~`, NOT `+`. `post.html` emits `<script defer src=".../anchors.js">`
-   between `</main>` and `<footer>`, so main and footer are NOT adjacent and
-   `+` silently matched nothing — the footer kept its 80px and the change
-   looked like it had failed. The general-sibling combinator does not care what
-   sits between. There is exactly one footer, so it cannot over-match. */
-main:has(.post-nav) ~ footer {
-  --footer-gap: var(--space-m);
-}
-
-.back-to-top {
-  pointer-events: auto; /* the one part of the strip that is clickable */
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: var(--icon-button-size);
-  height: var(--icon-button-size);
-  border-radius: 50%;
-  border: var(--border-size) var(--border-style) var(--rule);
-
-  /* Opaque, not transparent. It spends most of its life floating over running
-     text, and a see-through disc with a line of prose crossing it is unreadable
-     — the disc has to hold the page color with it. */
-  background-color: var(--bg-color-lower);
-  color: var(--text-muted);
-  text-decoration: none;
-
-  transition:
-    color var(--transition-duration) ease,
-    background-color var(--transition-duration) ease;
-}
-
-/* Darken on hover. A color-mix of the foreground rather than a --bg-* token:
-   --bg-color-high and --bg-color-higher both bridge to --color-primary, which
-   is a FOREGROUND color (near-black in light mode) — using one here would
-   paint a black chip under dark text. Mixed INTO the page background rather
-   than into `transparent`, so the disc stays opaque while it floats. */
-.back-to-top:hover,
-.back-to-top:focus-visible {
-  color: var(--text);
-  background-color: color-mix(in oklch, var(--text) 10%, var(--bg-color-lower));
-  text-decoration: none;
-}
-
-/* ---- Pill: a reusable segmented selector -------------------------
-   One rounded track, hairline divisions, the chosen segment filled.
-
-   Extracted from the old appearance panel 2026-07-27 so other controls could
-   wear the same shape. The /about/ Life/Work filter is the one left. Lives in
-   chrome.css (base bundle) precisely because it is shared; a tier-2 copy would
-   have to be kept in step, which is the trap .headerlink already sits in.
-
-   Two mechanisms drive the "on" state, because the two users differ:
-     [aria-pressed="true"]   a <button> whose state JS sets
-     .pill__option--on       anything else
-     :checked + label        the CSS-only checkbox filter (see timeline.css)
-   All three land on the same declarations below, so the look has one source.
-   ------------------------------------------------------------------ */
-
-.pill {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: stretch;
-
-  border: var(--border-size) var(--border-style) var(--rule);
-  border-radius: 999px;
-  overflow: hidden; /* clips the segments to the rounded ends */
-}
-
-.pill__option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3xs);
-
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: var(--space-3xs) var(--space-2xs);
-
-  font-family: inherit;
-  font-size: var(--step--2);
-  line-height: 1.15;
-  white-space: nowrap;
-  text-align: center;
-
-  color: var(--text-muted);
-  background: transparent;
-  border: 0;
-  border-inline-end: var(--border-size) var(--border-style) var(--rule);
-  border-radius: 0;
-  cursor: pointer;
-  text-decoration: none;
-
-  transition:
-    color var(--transition-duration) ease,
-    background-color var(--transition-duration) ease;
-}
-
-.pill__option:last-child {
-  border-inline-end: 0;
-}
-
-.pill__option:hover {
-  color: var(--text);
-}
-
-.pill__option[aria-pressed='true'],
-.pill__option--on {
-  color: var(--color-primary-fg);
-  background: var(--color-primary);
-}
-
-/* Focus ring. `currentColor`, NOT --accent — the offset is negative, so the
-   ring is drawn INSIDE the segment on top of its own fill, and on a chosen
-   segment that fill is --color-primary while --accent resolves to essentially
-   the same color: a near-black ring on near-black in light mode, near-white
-   on near-white in dark. Invisible in both, which is the one state a focus
-   ring must not be. currentColor is --color-primary-fg when chosen and
-   --text-muted when not, so it contrasts with whatever it sits on by
-   construction. (The accent swatches below keep --accent — their offset is
-   positive, so their ring lands on the page background.) */
-.pill__option:focus-visible {
-  outline: var(--border-size-small) solid currentColor;
-  outline-offset: -3px;
-}
-
-/* Optional marker inside a segment. A ring at rest, solid once chosen — the
-   filled state reads even where the segment's own darkening is subtle. */
-.pill__marker {
-  width: 0.62em;
-  height: 0.62em;
-  border-radius: 50%;
-  border: var(--border-size) var(--border-style) currentColor;
-  opacity: 0.55;
-  flex: 0 0 auto;
-  transition:
-    opacity var(--transition-duration) ease,
-    background-color var(--transition-duration) ease;
-}
-
-/* ---- Footer ---------------------------------------------------- */
-
-/* The outer footer still spans the full viewport, but it no longer carries the
-   rule. Changed 2026-07-27: the top rule moved down to .footer-inner so it
-   stops at the content edges instead of running edge-to-edge, matching the new
-   header rule. (This reverses the earlier edge-to-edge decision — that is why
-   the outer element exists at all; it now only carries the spacing and the
-   muted text color, and is kept for that plus any future full-bleed footer
-   background.) */
-footer {
-  /* A property, so the column line knows how far to reach up to the rule. */
-  --footer-gap: var(--space-2xl);
-  margin-top: var(--footer-gap);
-
-  color: var(--text-muted);
-}
-
-/* Inner content stays at the reading/content width, centered. */
-.footer-inner {
-  width: var(--body-width);
-  max-width: var(--body-width-max);
-  margin-inline: auto;
-  padding: var(--space-l) 0 var(--space-xl);
-
-  /* Rule sits here, not on <footer>, so it spans the content band and not the
-     browser width — the mirror of the header's border-bottom, and it takes the
-     same --rule as it and the column line. */
-  border-top: var(--border-size) var(--border-style) var(--rule);
-
-  text-align: center;
-}
-
-/* Page links — one centered, wrapping row; groups split by a subtle bullet. */
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-3xs) var(--space-s);
-
-  font-size: var(--step--1);
-}
-
-.footer-links__sep {
-  color: var(--text-color-lower);
-  opacity: var(--opacity-lower);
-  user-select: none;
-}
-
-.footer-links a,
-.footer-links a:visited {
-  color: var(--text-color-lower);
-  text-decoration: none;
-  transition: color var(--transition-duration) ease;
-}
-
-.footer-links a:hover,
-.footer-links a:active {
-  color: var(--text-color-higher);
-  text-decoration: none;
-}
-
-/* Social icons — centered row below the links. */
-.footer-social {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-2xs);
-
-  margin-top: var(--space-m);
-}
-
-.footer-social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-2xs);
-
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color var(--transition-duration) ease;
-}
-
-.footer-social a:hover,
-.footer-social a:focus-visible {
-  color: var(--text);
-}
-
-.footer-social svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-}
-
-/* Copyright — the last line. */
-.footer-colophon {
-  margin: var(--space-l) 0 0;
-  font-size: var(--step--2);
-  color: var(--text-muted);
-}
-
 /* ---- Theme toggle: a pull cord -------------------------------------------
-   Light or Dark, as a cord hanging from the top of the window (2026-11-28,
-   after the one on oinam.com). It always hangs between the nav words and the
-   icons. Below 1024px it is a flex item in that gap, where the divider used
-   to be; from 1024px it hangs on the column line, a darker stretch of it.
+   Light or dark, as a cord hanging from the top of the window, after the one
+   on oinam.com. Below 1024px it hangs in the gap between the nav and search;
+   from 1024px, on the column line, a darker stretch of it.
 
    The knob is the one thing on the site drawn in depth: a pill with a 2px
-   rim, a lighter tone inside, a light edge on its upper left and a dark one
-   on its lower right. It is dark on a light page and light on a dark one.
+   rim, a lighter tone inside, light on its upper left edge and dark on its
+   lower right. It is dark on a light page and light on a dark one.
 
-   The knob sits level with the nav words and the cord's line ends at its
-   top. A press drops the cord until the knob meets the header's rule.
+   The knob sits level with the nav words, and the cord ends at its top. A
+   press drops the cord until the knob meets the header's rule.
    theme-cord.js moves it; theme-toggle.js changes the theme. */
 .site-cord {
   --cord-knob: 1em;
 
-  /* How far below the middle of the menu's row the knob's bottom sits. The
-     words' baseline is 0.315em down, measured in the system sans at 1280px
-     and 390px (2026-11-28). The knob goes lower still, 0.2em and then 2px more
-     (judged by eye, 2026-11-28): a rounded end set exactly on the baseline
-     looks as if it floats above it, the way round letters overshoot the
-     line in type. */
+  /* How far below the middle of the row the knob's bottom sits: the words'
+     baseline, 0.315em down in the system sans, and then 0.2em and 2px lower,
+     judged by eye. A rounded end set exactly on a baseline looks as if it
+     floats above it, the way round letters overshoot the line in type. */
   --cord-baseline: calc(0.315em + 0.2em + 2px);
 
   position: relative;
@@ -1005,8 +426,8 @@ footer {
 }
 
 /* The whisper: a few words saying what a press or a pull just did.
-   theme-cord.js makes it and fades it. It
-   never takes a click or moves the page. From 1024px it sits past the line,
+   theme-cord.js makes it and fades it. It never takes a click or moves the
+   page. From 1024px it sits past the line,
    just above the header's rule; on a narrow header there is no room above
    the rule, so it hangs just under it, centered on the cord. */
 .site-cord__tip {
@@ -1082,8 +503,8 @@ footer {
 
 /* ---- Search palette ---------------------------------------------------- */
 
-/* Header search — trigger + lazy panel. See assets/scripts/search.js + _docs/search.md.
-   UI chrome, semantic tokens only. */
+/* The trigger and its palette. How they work is in search.js and
+   _docs/search.md. */
 site-search {
   display: inline-flex;
   align-items: center;
@@ -1157,12 +578,8 @@ site-search {
   }
 }
 
-/* The trigger's backdrop and the shared
-   half of its card are in the overlay-chrome block above. What is left is
-   what makes this one a CENTERED COMMAND PALETTE rather than a panel
-   hanging off a trigger — and the Pagefind theming, which was already a
-   second .site-search__panel block 30 lines further down and is now folded
-   into this one. */
+/* The palette: centered over the page, and Pagefind's results themed with
+   the site's tokens. The backdrop and the card's frame are above. */
 .site-search__panel {
   position: fixed;
   top: 12vh;
@@ -1233,4 +650,204 @@ site-search {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--step--1);
+}
+
+/* ---- Back to Top ------------------------------------------------
+   Built by back-to-top.js, only on a page tall enough to want one, and put
+   before the footer, in the flow. It floats, then settles, both from one
+   `position: sticky`: mid-page its own place is far below the fold, so it
+   is pulled up to float off the window's bottom; near the end that place
+   comes into view, and it rests there, above the footer. The settle is not
+   an effect; it is the row arriving at itself. Sticky needs room to travel,
+   which is why <body> has no fixed height (base.scss).
+
+   The script decides only whether it shows, never where. The arrow is the
+   whole control; its name is on aria-label.
+   ------------------------------------------------------------------ */
+
+.back-to-top-row {
+  position: sticky;
+  bottom: var(--space-l);
+  z-index: 5; /* over content, under the header (50) and the search palette */
+
+  /* The band's width, for the pages where the row is a child of <body>. */
+  width: var(--body-width);
+  max-width: var(--body-width-max);
+
+  /* One standard space either side. On a post the order is article, arrow,
+     PREV and NEXT, footer, so it parts the arrow from the prose and the bar
+     at the same rhythm. */
+  margin: var(--space-m) auto;
+
+  display: flex;
+  justify-content: flex-end; /* band's right edge, floating and settled alike */
+
+  /* The row is a full-band-width strip. While floating it lies across the
+     content, so it must not swallow clicks meant for the text underneath —
+     only the button itself takes the pointer back. */
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-duration) ease,
+    visibility var(--transition-duration) ease;
+}
+
+/* Inside <main>, on a post, the parent is already the band; the sizing above
+   would take 96% of it again and pull the arrow short of the right edge. */
+main > .back-to-top-row {
+  width: 100%;
+  max-width: none;
+}
+
+/* Shown by back-to-top.js. Visibility, not display, so the row keeps its
+   space and the footer never jumps as it fades in. */
+.back-to-top-row.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The settled arrow needs the footer to give up its top margin, or the two
+   margins collapse to the larger and leave the arrow adrift mid-gap. */
+.back-to-top-row + footer {
+  margin-top: 0;
+}
+
+/* On a post the row is inside <main>, out of reach of the rule above, so
+   the footer is styled by what comes before it: a page with PREV and NEXT
+   brings the footer closer, arrow or not.
+
+   [WARNING] `~`, not `+`: post.html puts a script between </main> and the
+   footer, so they are not adjacent and `+` matches nothing. */
+main:has(.post-nav) ~ footer {
+  --footer-gap: var(--space-m);
+}
+
+.back-to-top {
+  pointer-events: auto; /* the one part of the strip that is clickable */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  border-radius: 50%;
+  border: var(--border-size) var(--border-style) var(--rule);
+
+  /* Opaque: it floats over running text, and prose showing through a
+     see-through disc is unreadable. */
+  background-color: var(--bg-color-lower);
+  color: var(--text-muted);
+  text-decoration: none;
+
+  transition:
+    color var(--transition-duration) ease,
+    background-color var(--transition-duration) ease;
+}
+
+/* Hover mixes the text color into the page's, not a --bg-* token: the high
+   ones are the foreground's near-black, which would paint a black chip under
+   dark text. Mixed into the page, not into transparent, so it stays opaque. */
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--text);
+  background-color: color-mix(in oklch, var(--text) 10%, var(--bg-color-lower));
+  text-decoration: none;
+}
+
+/* ---- Footer ---------------------------------------------------- */
+
+/* The footer spans the window for its spacing and its muted color; its rule
+   is on .footer-inner, so it stops at the band's edges like the header's. */
+footer {
+  /* A property, so the column line knows how far to reach up to the rule. */
+  --footer-gap: var(--space-2xl);
+  margin-top: var(--footer-gap);
+
+  color: var(--text-muted);
+}
+
+/* The footer's content, in the band. */
+.footer-inner {
+  width: var(--body-width);
+  max-width: var(--body-width-max);
+  margin-inline: auto;
+  padding: var(--space-l) 0 var(--space-xl);
+
+  /* The same --rule as the header's and the column line. */
+  border-top: var(--border-size) var(--border-style) var(--rule);
+
+  text-align: center;
+}
+
+/* Page links — one centered, wrapping row; groups split by a subtle bullet. */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3xs) var(--space-s);
+
+  font-size: var(--step--1);
+}
+
+.footer-links__sep {
+  color: var(--text-color-lower);
+  opacity: var(--opacity-lower);
+  user-select: none;
+}
+
+.footer-links a,
+.footer-links a:visited {
+  color: var(--text-color-lower);
+  text-decoration: none;
+  transition: color var(--transition-duration) ease;
+}
+
+.footer-links a:hover,
+.footer-links a:active {
+  color: var(--text-color-higher);
+  text-decoration: none;
+}
+
+/* Social icons — centered row below the links. */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2xs);
+
+  margin-top: var(--space-m);
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xs);
+
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-duration) ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: var(--text);
+}
+
+.footer-social svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Copyright — the last line. */
+.footer-colophon {
+  margin: var(--space-l) 0 0;
+  font-size: var(--step--2);
+  color: var(--text-muted);
 }
