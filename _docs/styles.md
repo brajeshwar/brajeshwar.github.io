@@ -242,102 +242,6 @@ every section heading are `--font-weight-light`, which was **200** — very thin
 washed out no matter what the contrast ratio says. It became 300 on 2026-11-15, with Geist,
 because Windows drew it thinner still.
 
-## Verified (live, 1440px)
-- [x] Default = light, neutral, sans — bg `gray-100`, fg `gray-900`.
-- [x] Nord + Dark + Geist → Nord-dark slate bg, light fg, Geist body font; panel shows all three pressed.
-- [x] Persisted across reload via no-flash (no flash; `data-theme/palette/font` reapplied before paint).
-- [x] Builds clean; inlined CSS ~29 KB raw (budget is now ≤ 13 KB gzipped per page — see [`memory.md`](memory.md)).
-
-## Iterate-later
-- Migrate components off the legacy bridge onto `--color-*` directly (cleanup, optional).
-
-> Accent = five swatches (Default + Blue/Green/Amber/Red), on the "Accent" row of the
-> panel grid like every other control; no custom color picker. Set via `applyAccent`
-> → inline `--ov-accent` + `data-accent="custom"`, persisted as `localStorage('accent')`.
-> Panel controls are segmented pills — see *Pill* in §6, which is now a shared component
-> rather than something the panel owns.
->
-> Panel layout is a two-column grid (2026-07-27): labels in column 1, controls in column 2,
-> set on `.appearance-panel` itself with `.appearance-group { display: contents }`. Rows used to
-> lay themselves out, which let every control start at a different x. There is no
-> `.appearance-group--inline` any more.
-
----
-
-# 3. Branding
-
-Light for now — the place for brand/identity specifics to grow.
-
-The wordmark is the header's inline SVG at `_includes/brajeshwar-logo.svg` (included in
-`header.html`, wrapped in `<site-logo>`, linking home). Raster and alternate forms live at
-the repo root (`brajeshwar-logo.svg`, `brajeshwar-logotype.svg`, `brajeshwar-logo*.png`,
-`-circle`, `-bg`, `-nobg`, `-light`). The inline SVG picks up `currentColor`, so the mark
-follows the active theme and accent.
-
-The accent axis (§2) is the brand hook — where brand color is expressed. `Default` is the
-restrained neutral identity; the swatches + custom picker let a reader (or a future brand
-refresh) recolour links, nav pill, and the logo in one move via `--ov-accent`.
-
-Voice lives in type, not ornament. Identity comes from typographic spacing and restraint
-(see [`design.md`](design.md)), not logos or chrome — the mark is small, the nav quiet.
-
----
-
-# 4. Icons
-
-**Every icon is [Phosphor](https://phosphoricons.com), regular weight** (2026-11-28: every Oinam
-product and asset uses Phosphor icons). Version 2.1.1, MIT; the license is
-`_includes/icons/LICENSE-phosphor.txt`. The copy to take them from is Oinam UI's, at
-<https://oinam.dev/ui/icons/>, whose `icons.md` sets the rules and whose `icons.json` finds an
-icon by meaning.
-
-- **Regular on every screen.** Fill only for a state that is on; bold and duotone are for
-  assets such as social cards. One weight per screen.
-- **Inline, never linked.** One file per icon in `_includes/icons/`, pulled in with
-  `{% include icons/rss.svg %}`, or by name from data, as the footer does over `_data/nav.yaml`
-  `social`. No icon font, no sprite, no `<img>`: each costs a request and loses `currentColor`.
-- **Phosphor's markup, untouched:** `viewBox="0 0 256 256"`, `fill="currentColor"`, sized
-  `1.25em` in the file and by the site's icon CSS on top. Never a color of its own.
-- **`aria-hidden="true"`** on every icon; an icon-only link or button carries the `aria-label`.
-- **The site's file names stay**, so the includes and `nav.yaml` did not change:
-
-  | file | Phosphor | | file | Phosphor |
-  |---|---|---|---|---|
-  | `search` | `magnifying-glass` | | `openai` | `open-ai-logo` |
-  | `rss` | `rss` | | `markdown` | `markdown-logo` |
-  | `twitter` | `x-logo` | | `pdf` | `file-pdf` |
-  | `github` | `github-logo` | | `shuffle` | `shuffle` |
-  | `mastodon` | `mastodon-logo` | | `audio` | `waveform` |
-  | `instagram` | `instagram-logo` | | `video` | `play-circle` |
-  | `memos` | `chat-text` | | `external` | `arrow-up-right` |
-
-  Back to Top's arrow is `arrow-up`, inline in `assets/scripts/back-to-top.js`.
-- **One exception: `claude`.** Phosphor has no Claude mark, and the rule is not to draw one, so
-  the old glyph stays until Oinam UI draws one (it would live in its `icons/oinam/`).
-- **Not icons:** the drawings on /own/ (`_includes/own/`) are illustrations of the things
-  themselves, and the logo is the logo.
-
----
-
-# 5. CSS architecture — bundles, layouts, tiers
-
-How CSS is split, which layout pulls which bundle, and the rules for adding more.
-Theming — mode × palette × font × accent — is §2 above; the byte budget lives in
-[`design.md`](design.md) → *Performance budget*.
-
-Decided 2026-07-19. Supersedes the ad-hoc mix of `styles:` keys that had grown up to
-that point. Folded into this doc on 2026-07-26, from what used to be `css-architecture.md`.
-
-> [NOTE] Where the files live, as of 2026-07-27: `_sass/*.scss`. They were
-> `_includes/css/*.css` until then — Liquid includes, because the CSS was inlined into the
-> HTML. Nothing includes them into HTML any more, so they are ordinary Sass partials compiled
-> by `assets/styles/site.scss`.
->
-> This doc still says `config.css`, `base.css`, `themes.css` in many places — those are
-> dated entries kept as written, and they mean `_sass/config.scss` and so on. Same content,
-> same names, different extension and directory. (There is an older rename too: the numbered
-> ITCSS partials, `0.0-config.css` and friends — see *Old → new filename map* below.)
-
 ## The principle
 
 > [WARNING] **Superseded 2026-07-27. The CSS is now ONE EXTERNAL FILE.** The two paragraphs
@@ -552,7 +456,7 @@ re-stating it at (0,2,0). Everything at (0,1,1) or higher already won and is unt
 `.footer-links a`, `.footer-social a`, `.archive-years a`, the Pagefind result titles.
 
 ### Old → new filename map
-Historical entries in [`memory.md`](memory.md) and in the sections above still use the
+Historical entries in [`archive.md`](archive.md) and in the sections above still use the
 numbered names. They are kept as written — this table resolves them.
 
 | Old | New |
@@ -909,61 +813,6 @@ the site's `--step--2` (same computed 12.8px, now on the type scale).
 files. That page has always shipped that way; fixing it needs real images plus a data edit
 (guardrail #1 territory).
 
-## Merging `page-full.html` into `page.html`
-Today the two layouts have identical front matter and differ only in the wrapper:
-
-    page.html       <main class="container-ideal {{ page.style }}"><article>…  ← reading width
-    page-full.html  <main class="{{ page.style }}">…                          ← full bleed
-
-They are not interchangeable. 22 pages use `page` (about, books, contact, blogroll,
-styleguide, 404, …); only 2 use `page-full` (`_pages/film.html`, `_pages/devices.html`).
-Defaulting the merged layout to the full-bleed body would drop `container-ideal` from all 22
-and push prose edge-to-edge.
-
-*(Counts as of 2026-08-08: **20** on `page`, **3** on `album` — `/film/`, `/devices/`, `/own/` —
-and **2** on `default`. `page-full.html` is `album.html` now, and `/blogroll/` is gone: deleted
-2026-08-07 and not coming back, "I'm not doing blogroll". The paragraph above is kept as the
-record of why the two layouts were merged, not as a current inventory.)*
-
-Done 2026-07-19. The merge kept one file with a conditional wrapper, defaulting to reading
-width:
-
-    ---
-    layout: default
-    styles: styles-pages.html
-    ---
-    {% if page.full %}
-      <main role="main" class="{{ page.style }}">{{ content }}</main>
-    {% else %}
-      <main role="main" class="container-ideal {{ page.style }}"><article>{{ content }}</article></main>
-    {% endif %}
-
-One layout, both behaviors, 22 pages unchanged (verified: every page that was on
-`container-ideal` still is). `page-full.html` is deleted.
-
-`full: true` has no users — film and devices went to `album` instead. It stays as a
-documented capability for a future full-bleed page that isn't a gallery; if that never
-arrives, drop the conditional and the layout gets simpler again.
-
-## Bugs found while mapping this (2026-07-19)
-Three partials are never included by anything — dead weight in the repo and, for two of
-them, visibly missing styles in production:
-
-| Partial | Size | Impact |
-|---|---|---|
-| `post.css` | 4.8 KB | ~~**Syntax highlighting is monochrome site-wide.**~~ **FIXED 2026-07-19** — see *Syntax highlighting* below. Affected 55 posts. |
-| `4.1-pages-books.css` | 850 B | **Correction (2026-07-19):** not a rendering bug. The file is a **byte-for-byte copy of `4.1-pages-film.css`** and contains no `page-books` selectors at all — `/books/` is a prose page on `layout: page` that needs no gallery CSS and renders fine. Pure dead weight. Deleted. |
-| `4.1-pages-bookmarks.css` | 781 B | No page references it; likely dead since a past restructure. |
-
-Also: `4.1-pages.css` is 0 bytes, so the `layout: page` tier currently adds nothing —
-harmless, but it means tier 1 for pages is a placeholder rather than a working bundle.
-
-And `_pages/devices.html` sets `style: page-devices`, but its selectors live inside
-`4.1-pages-film.css`, which only `film.html` loads — so `/devices/` is unstyled too.
-
-The `album` consolidation fixes books, devices, and film together.
-`4.1-pages-bookmarks.css` needs a confirm-then-delete.
-
 ## Syntax highlighting (fixed 2026-07-19)
 `post.css` was the upstream pygments "native" theme: ~100 hardcoded hex values and its
 own fixed dark slab, theme-blind. Wiring it in unchanged would have put a dark block on every
@@ -994,55 +843,6 @@ Cost: the `--code-*` tokens live in `themes.css`, which is base, so every page c
 (+0.18 KB gzip on the homepage) even though only 55 posts have code. Kept there anyway — the
 guardrail puts color in `themes.css`, and it's where you'd look for them.
 
-## Audit + cleanup, 2026-07-19
-A pass over all 12 files, checking every selector against real markup and every custom
-property against real `var()` reads. −2,012 B raw / −0.35 KB gzip on every page
-(−2,571 B on `/search/`). Roughly 2.9 MB across the site.
-
-### Bugs fixed
-- Palette + auto-dark hung on source order. `:root[data-theme="auto"]` is specificity
-  (0,2,0) — exactly tied with `:root[data-palette="eink"]`, which sets a *light*
-  `--color-surface`. It won only because it appeared later in the file. Reordering the
-  palettes, splitting `themes.css`, or shuffling `styles.html` would have silently given
-  eink/nord readers a light surface in dark mode. The explicit-dark branch always carried a
-  `[data-palette]` guard; auto did not. Both do now, so it is settled on specificity.
-- The two dark branches are now SCSS mixins. Dark has to be written twice (a media query
-  can't merge with a bare selector), and the copies were identical only by luck. The values
-  now exist once; drift is structurally impossible. Merging the two `@media` wrappers paid
-  for the added selector — net +1 byte.
-- `search.css` referenced seven tokens that don't exist. `--link-color`, `--accent-color`,
-  `--text-color-muted`, `--text-color-secondary`, `--highlight-bg`, `--highlight-text`,
-  `--bg-color-medium` are declared nowhere, so every one fell through to a hardcoded hex and
-  the search UI ignored the reader's theme entirely. Repointed at real tokens; verified in-browser
-  that light/dark now invert and eink yields warm cream instead of `#fff`.
-- `search.css` leaked into global `mark`. An unscoped `mark` rule repainted *every* `<mark>`
-  on `/search/`, not just search hits. Scoped to `.pagefind-ui`. A second, earlier `mark` rule
-  was fully overridden by it — dead, removed.
-
-### Dead weight removed (all verified, not guessed)
-- 28 custom properties in `config.css` — Utopia one-up pairs and `--space-3xl` (never
-  referenced), `--display-*` (dead *and* a hand-synced duplicate of `$breakpoint-*`), unused
-  border/radius/weight variants, `--icon-size`, `--image-width-full`, `--scale-large` +
-  `--minor-seventh`, `--space-small`/`--space-smallest`, `--phi` (a duplicate of `--golden`).
-- 7 semantic tokens in `themes.css` (16 declaration sites) — `--color-accent-fg` alone was
-  assigned in six places and read in none.
-- Empty rulesets in `base.css`, `home.css`, `post.css`. Zero byte impact (compression drops
-  them) but pure source noise.
-- All hardcoded color outside `themes.css`. `search.css` was the last documented exception;
-  there are now zero exceptions.
-
-### The correction that made this necessary
-An earlier comment in `config.css` claimed unused custom properties cost nothing in the shipped
-CSS. **That is wrong.** Comments are stripped by `style: compressed`; *declarations are not*. The
-note was licensing dead weight, and roughly 1.6 KB of unread tokens had accumulated behind it.
-Corrected in place.
-
-## Audit backlog
-Verified findings, deliberately not acted on yet — see [`todo.md`](todo.md) for the list.
-The big one: `search.css` hand-copies ~6 KB of Pagefind's own stylesheet, which
-`_pages/search.html` already links separately. Confirming that needs a Pagefind build
-(`make serve`), so it was left rather than cut on inference.
-
 ## Rules for adding CSS
 0. Put an `@media` override AFTER the rules it overrides. These files are full of bare
    element selectors (`header`, `site-nav`, `page-archives table`), so a media block competing
@@ -1050,7 +850,7 @@ The big one: `search.css` hand-copies ~6 KB of Pagefind's own stylesheet, which
    partial: custom-property overrides inside the block still apply, because those cascade by
    inheritance — so sizes driven by tokens change while `font-size`, `padding` and `gap` do
    not, and it reads as "mostly working". Cost the header rework a horizontal-scroll bug on
-   phones (2026-07-27); see [`memory.md`](memory.md).
+   phones (2026-07-27); see [`archive.md`](archive.md).
 1. Default to a tier-1 layout bundle. New page type → new layout → one bundle.
 2. Adding to base needs a reason. It costs every page. Re-measure gzip after.
 3. Tier 2 is for one-offs only — a page nothing else resembles.
@@ -1165,7 +965,7 @@ cause. Use a raw tag or describe it in prose.
 **What is NOT worth splitting**, having measured it: the theme-state rules
 (`[data-theme]`/`[data-palette]`/`[data-font]`/`[data-text-size]`) look dead on any given page —
 16 rules matching nothing — but they *are* the reader's options and must ship. Likewise
-`.sidenote*`, `.back-to-top-row.is-visible`, `.pill__*` and `.pagefind-modular-*` match nothing
+`.sidenote*`, `.back-to-top-row.is-visible`, and `.pagefind-modular-*` match nothing
 until JS creates the elements. A naive "unused CSS" tool will flag all of these. Don't.
 
 ## Breaking out of the reading column — RIGHT ONLY
@@ -1273,43 +1073,6 @@ selector. A default, not a decree. Scoped to `main`, so it cannot reach the head
 footer icons — both verified at `0px`.
 
 `photo-cover` is excluded on purpose; see the exception above.
-
-## Pill — the one shared control
-
-Brajeshwar, 2026-07-27: *"Create a pill-like component, which we will re-use where needed. For
-instance, the one from the Theme Selector."*
-
-A segmented selector: one rounded track, hairline divisions, the chosen segment filled. It was
-the appearance panel's private styling until 2026-07-27, when the (since-removed) `/about/` Life/Work filter
-needed the same control and the rules were extracted into `.pill` in `chrome.css`.
-
-| Class | Role |
-|---|---|
-| `.pill` | the track — `inline-flex`, rounded, `overflow: hidden` so segments clip to the ends |
-| `.pill__option` | one segment |
-| `.pill__marker` | optional dot inside a segment: a ring at rest, solid once chosen |
-
-It lives in `chrome.css` (the base bundle) *because* it is shared. A tier-2 copy would have to
-be kept in step by hand, which is the trap `/about/` and `/now/` already sit in for the timeline
-— worth it there, where the two are large and never co-loaded; not worth it for ~40 lines.
-
-Three ways to say "on", one set of declarations. The two users drive selection differently,
-so `.pill__option[aria-pressed="true"]` (the panel's `<button>`s, set by JS),
-`.pill__option--on`, and `:checked + .pill__option` (the filter's real checkboxes, in
-`timeline.css`) all land on the same colors. Adding a third user means adding a selector, not a
-second look.
-
-The filter uses checkboxes rather than buttons because it has to work with JavaScript off
-(guardrail 4) — `:has()` and `:checked` do the filtering, so the pill had to accept a
-label-driven mechanism as well as an ARIA-driven one.
-
-[WARNING] **The focus ring must be `currentColor`, not `--accent`.** `outline-offset` is negative, so
-the ring is drawn inside the segment on its own fill — and a chosen segment's fill is
-`--color-primary`, which is near enough to `--accent` that the ring disappears in *both* modes.
-This shipped broken in the appearance panel until 2026-07-27. `currentColor` resolves to
-`--color-primary-fg` when chosen and `--text-muted` when not, so it always contrasts with what
-it sits on. Same trap as the `--bg-color-high` one: two tokens that look unrelated by name and
-resolve to the same color.
 
 ## Back to Top
 

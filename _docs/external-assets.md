@@ -101,7 +101,7 @@ edge adds it only for browser-shaped requests. `curl` with a real User-Agent and
 `Accept: text/html` reproduces it; so does reading `document.querySelectorAll('script[src]')`
 on the live page. That is why it never showed up in any audit run against the build.
 
-[WARNING] **This contradicts a decision already on the record.** [`memory.md`](memory.md), session
+[WARNING] **This contradicts a decision already on the record.** [`archive.md`](archive.md), session
 2026-07-27: *"Cloudflare **Web** Analytics is a different product and is not the answer — its
 beacon is a third origin and is blocked by Brajeshwar's own DNS (measured)."* Analytics was
 removed from the templates for exactly this reason, with edge analytics chosen instead.
