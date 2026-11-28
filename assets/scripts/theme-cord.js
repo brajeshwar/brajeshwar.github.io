@@ -2,7 +2,7 @@
  *
  * theme-toggle.js owns the theme: what is chosen, what is stored, what the
  * button says. This file only makes the button behave like a cord, and asks
- * theme-toggle.js for the other mode with a `cord:flip` event on
+ * theme-toggle.js for the next step with a `cord:flip` event on
  * <theme-toggle>.
  *
  * Two ways to use it:

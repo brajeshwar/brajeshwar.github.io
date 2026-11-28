@@ -130,11 +130,11 @@ and inside the dark media query to `:root:not([data-theme='light'])`.
   one on oinam.com): a line from the top of the window to a knob between the nav words and
   the icons, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
   `assets/scripts/theme-toggle.js` owns the theme; `assets/scripts/theme-cord.js` makes the
-  cord move (press, pull, and a whisper saying what happened), and asks for the other mode
-  with a `cord:flip` event. The sideways swing and the once-a-visit hint were removed on
-  2026-11-28. A choice is
-  saved only while it differs from the system: switch back to what the system says and
-  `localStorage('theme')` is removed, so the page follows the system again. Hidden, gap kept,
+  cord move (press, pull, and a whisper saying what happened), and asks for the next step
+  with a `cord:flip` event. There are three: from following the system, a press goes to the
+  opposite mode, then to the system's own mode pinned, then back to following the system,
+  which removes `localStorage('theme')`. The first press always shows a change; the third looks
+  the same and lets the system lead again. The button's `title` says where a press goes. Hidden, gap kept,
   under `@media (scripting: none)`. The cord moves with the Web Animations API, which the
   reduced-motion rule does not reach, as on oinam.com: it moves only when a hand moves it.
 - **The column line** (2026-11-28) stands halfway between the reading column and the

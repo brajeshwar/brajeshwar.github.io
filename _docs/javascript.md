@@ -28,7 +28,7 @@ Gzip is per file at `-9`. "Pages" is out of the 1,485 built pages that carry the
 
 | Script | Source | Shipped (min) | Gzipped | Loaded on |
 |---|---:|---:|---:|---|
-| `theme-toggle.js` | 2.6 KB | 1.1 KB | 0.5 KB | every page (Light/Dark; replaced the 4.3 KB `appearance.js` panel, 2026-11-15) |
+| `theme-toggle.js` | 2.9 KB | 1.1 KB | 0.5 KB | every page (the system, its opposite, or the system's own mode pinned) |
 | `theme-cord.js` | 6.0 KB | 2.2 KB | 1.0 KB | every page (the pull cord's press, pull, and whisper, 2026-11-28; measured by `esbuild --minify` alone) |
 | `search.js` | 9.1 KB | 3.0 KB | 1.3 KB | every page (⌘K palette, `/`, **and the `/search/` page**) |
 | `keys.js` | 4.8 KB | 1.8 KB | 0.9 KB | every page (single-key shortcuts: `h` `r` `a` `d` `w` `s` `g g` `Shift+G` `t` `?`, 2026-11-15) |

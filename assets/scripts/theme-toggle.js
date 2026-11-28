@@ -1,16 +1,17 @@
-/* Theme toggle: Light or Dark, starting from the system's choice.
+/* Theme toggle: the system's mode, its opposite, or the system's own pinned.
  *
  * The page arrives already in the right mode. The no-flash snippet in
  * default.html reads the saved choice and sets data-theme before first
  * paint; this file only wires the button and keeps it honest.
  *
- * A choice is remembered only while it differs from the system. Pick Dark
- * on a light system and Dark is saved; pick Light again and the saved value
- * is dropped, so the page goes back to following the system, wherever the
- * system goes next.
+ * Each press takes one step round three: from following the system to its
+ * opposite, then to the system's own mode, pinned, then back to following
+ * the system. So the first press always changes what the reader sees, and
+ * the third, which looks the same, is the one that lets the system lead
+ * again. Light and dark are saved; following the system saves nothing.
  *
  * The button is the knob of a pull cord. theme-cord.js makes it move, and
- * asks for the other mode with a `cord:flip` event on <theme-toggle>.
+ * asks for the next step with a `cord:flip` event on <theme-toggle>.
  *
  * With JavaScript off the cord is hidden (chrome.scss) and the page simply
  * follows the system.
@@ -31,19 +32,31 @@
     return t === 'light' || t === 'dark' ? t : systemMode();
   }
 
-  function show() {
-    var dark = currentMode() === 'dark';
-    button.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    button.title = dark ? 'Switch to light' : 'Switch to dark';
+  function opposite(mode) {
+    return mode === 'dark' ? 'light' : 'dark';
   }
 
-  function choose(mode) {
-    var follow = mode === systemMode();
-    root.dataset.theme = follow ? 'auto' : mode;
-    document.querySelector('meta[name=color-scheme]').content = follow ? 'light dark' : mode;
+  // Where the next press goes: 'light', 'dark', or 'auto'.
+  function next() {
+    var t = root.dataset.theme;
+    if (t !== 'light' && t !== 'dark') return opposite(systemMode());
+    return t === systemMode() ? 'auto' : systemMode();
+  }
+
+  // aria-pressed says whether the page is dark; the title says where a press goes.
+  function show() {
+    button.setAttribute('aria-pressed', currentMode() === 'dark' ? 'true' : 'false');
+    var to = next();
+    button.title = to === 'auto' ? 'Follow the system' : 'Switch to ' + to;
+  }
+
+  function choose(theme) {
+    var follow = theme === 'auto';
+    root.dataset.theme = theme;
+    document.querySelector('meta[name=color-scheme]').content = follow ? 'light dark' : theme;
     try {
       if (follow) localStorage.removeItem('theme');
-      else localStorage.setItem('theme', mode);
+      else localStorage.setItem('theme', theme);
     } catch (e) {}
     show();
   }
@@ -53,7 +66,7 @@
     if (!button) return;
 
     function flip() {
-      choose(currentMode() === 'dark' ? 'light' : 'dark');
+      choose(next());
     }
 
     button.addEventListener('click', flip);

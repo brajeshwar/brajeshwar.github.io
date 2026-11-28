@@ -50,8 +50,8 @@ reset ("Failed to load resource" in tests with nothing wrong). Its 404 message a
 to match the old favicon filter, so it had been hiding a broken image on `/about/`:
 
 - **Theme matrix**: OS light/dark × saved light/dark/auto gives the right `color-scheme`, meta
-  and page color. The Light/Dark toggle flips at once, and switching back to the system's
-  own mode forgets the choice so the page follows the system again.
+  and page color. The toggle changes at once, and three presses go to the opposite of the
+  system, then the system's own mode pinned, then back to following the system, saving nothing.
 - **No script errors** on the home page, a footnoted post, `/about/`, `/archives/`, `/books/`,
   `/cv/`, `/search/`, `/random/` and the 404.
 - **Sidenotes** appear on a wide screen.

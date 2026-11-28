@@ -391,8 +391,9 @@ which is accepted.
 ## The reader's controls
 
 One: light or dark, a pull cord hanging from the top of the window beside the menu. Press it,
-or pull it down, and the theme flips; `t` does the same from the keyboard. The page starts in
-the system's own mode, and choosing that mode again forgets the choice, so it goes back to
+or pull it down, and the theme takes the next of three steps; `t` does the same from the
+keyboard. The page starts by following the system. The first press goes to the opposite mode,
+the second to the system's own mode, kept even if the system changes, and the third back to
 following the system. The choice is applied before first paint, so nothing flashes. Text size
 belongs to the browser.
 

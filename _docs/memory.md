@@ -20,7 +20,8 @@ stopped updating.
   with ⌘K. RSS and Twitter are in the footer.
 - Light and dark is a pull cord hanging on the line (`theme-cord.js` moves it,
   `theme-toggle.js` owns the theme): a press or a pull flips it, and a whisper says what changed.
-  The system's mode is the default, and choosing it again forgets the choice.
+  It steps round three: the system's opposite, the system's own mode pinned, and following
+  the system, the default.
 - Text is in the system's own faces. Headings are Alumni Sans, the only webfont.
 - Icons are Phosphor, regular (`_includes/icons/`).
 

@@ -61,14 +61,19 @@ test('theme: the toggle flips the mode and pins color-scheme at once', async ({ 
   expect(await isDark(page)).toBe(true);
 });
 
-test('theme: toggling back to the system forgets the choice', async ({ page }) => {
+test('theme: three presses go dark, light, and back to the system', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'Dark mode' });
+  const saved = () => page.evaluate(() => localStorage.getItem('theme'));
   await toggle.click();
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+  expect(await saved()).toBe('dark');
+  await expect(toggle).toHaveAttribute('title', 'Switch to light');
   await toggle.click();
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(null);
+  expect(await saved()).toBe('light');
+  await expect(toggle).toHaveAttribute('title', 'Follow the system');
+  await toggle.click();
+  expect(await saved()).toBe(null);
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('auto');
   // Following the system again: it goes dark when the system does.
   await page.emulateMedia({ colorScheme: 'dark' });
