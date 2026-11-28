@@ -292,7 +292,7 @@ a height. Worth fixing one day.
 ## Rounded corners
 
 Images, videos and embeds inside `main` get `--border-radius` (7px) — the same curve as the
-appearance panel, the search palette and the prev/next bar, so media matches the chrome instead
+search palette and the prev/next bar, so media matches the chrome instead
 of inventing a second one. It is a default at the lowest possible specificity, so anything with
 its own opinion simply overrides it.
 
@@ -300,8 +300,8 @@ its own opinion simply overrides it.
 
 **Avoid gradients.** Still true, and still zero of them in the CSS.
 
-~~Avoid box-shadows.~~ **No longer true, and deliberately so.** The appearance panel, the search
-palette and the archives year strip each use one. They are floating surfaces, and a shadow is
+~~Avoid box-shadows.~~ **No longer true, and deliberately so.** The search palette and the
+archives year strip each use one. They are floating surfaces, and a shadow is
 how a floating surface says so. Everything flat stays flat.
 
 Custom, strange, and *why I did that* ones — a shorter list than it used to be:
@@ -390,17 +390,15 @@ which is accepted.
 
 ## The reader's controls
 
-The gear in the header. Five axes, all remembered between visits and all applied before first
-paint, so nothing flashes:
+One: light or dark, a pull cord hanging from the top of the window beside the menu. Press it,
+or pull it down, and the theme flips; `t` does the same from the keyboard. The page starts in
+the system's own mode, and choosing that mode again forgets the choice, so it goes back to
+following the system. The choice is applied before first paint, so nothing flashes. Text size
+belongs to the browser.
 
-- **Mode** — Auto · Light · Dark
-- **Palette** — Default (monotone) · Cool (Nord) · Warm ([Flexoki](https://stephango.com/flexoki))
-- **Font** — System · Sans-Serif (Geist) · Serif (Libre Baskerville)
-- **Text Size** — five steps, scaling everything inside `main`
-- **Accent** — five swatches
-
-Color is **opt-in**. The resting theme is monotone gray and links are underlined rather than
-colored. Prose follows the reader's font choice; the interface never does.
+**Fonts.** Text is in the reader's system face; nothing to download. Headings are
+[Alumni Sans](https://github.com/googlefonts/alumni), the only webfont. Color is **opt-in**: the
+resting theme is monotone gray, and links are underlined rather than colored.
 
 ---
 
