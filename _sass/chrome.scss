@@ -891,9 +891,8 @@ footer {
   --cord-knob: 1em;
 
   /* How far below the middle of the menu's row the knob's bottom sits. The
-     words' baseline is 0.315em down, measured at 1280px and 390px
-     (2026-11-28); 'Geist Fallback' is shaped to Geist, so that holds before
-     the font arrives. The knob goes lower still, 0.2em and then 2px more
+     words' baseline is 0.315em down, measured in the system sans at 1280px
+     and 390px (2026-11-28). The knob goes lower still, 0.2em and then 2px more
      (judged by eye, 2026-11-28): a rounded end set exactly on the baseline
      looks as if it floats above it, the way round letters overshoot the
      line in type. */

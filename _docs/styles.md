@@ -20,37 +20,28 @@ philosophy they serve — see [`design.md`](design.md).
 How type works on the site. Lives in `_sass/config.scss` (scales, families),
 `themes.css` (variable fonts), and `base.css` (headings, rhythm).
 
-## Families: Geist, and the system's own (2026-11-15)
+## Families: the system's own, and one face for headings (2026-11-28)
 
-> *"No complaints from 99% of the audience is the target. They should not even know."*
+Body text, the header, the footer, and code are all in the reader's system faces: `--font-sans`,
+`--font-serif`, and `--font-mono` in `config.scss` are plain system stacks. Geist, the body face
+from 2026-11-15, was removed on 2026-11-28 (*"keep and use only Alumni Sans for the headings.
+Remove Geist."*), taking two downloads of about 37 and 39 KB off every first visit.
 
-`--font-sans`, the face for everything but code, is **Geist**, self-hosted. Serif and mono are
-system stacks. This reverses the morning of the same day, when every webfont was deleted
-(*"Font is system fonts"*); he weighed the costs and chose Geist back, on the condition that
-nobody notices it load. How that holds, and how to regenerate the files, is in
-`_sass/fonts.scss`. In short:
+**Headings: Alumni Sans.** `h1` to `h6` take `--font-heading`, Alumni Sans, the tall condensed
+face oinam.com uses for its headings, chosen after a day's trial beside Fraunces. It is the
+site's only webfont:
 
-- **Two files, ~37 KB roman and ~39 KB italic**, variable, clamped to wght 300-700 and subset to
-  Latin. Cached a year under hashed names, so a reader pays once.
-- **Preloaded in `default.html`**, with `crossorigin`, and **`font-display: optional`**: Geist
-  paints first or not at all on that page. There is no swap, so there is no flicker.
-- **`'Geist Fallback'`** is Arial with `size-adjust` and the vertical overrides set to Geist's
-  metrics. Measured on a post: Geist and the fallback lay out to the same 94 lines and the same
-  height, where plain Arial ran four lines longer. A page that misses the window looks right,
-  and the next page does not reflow.
-- `hash-assets.mjs` rewrites the preload URLs along with the CSS's, and a build test fails if a
+- **One file, ~34 KB**, variable, clamped to wght 300-700 and subset to Latin. Cached a year
+  under a hashed name, so a reader pays once.
+- **Preloaded in `default.html`**, with `crossorigin`, and **`font-display: optional`**: it
+  paints first or not at all on that page, so there is no flicker. A miss draws the headings in
+  the system sans.
+- `hash-assets.mjs` rewrites the preload URL along with the CSS's, and a build test fails if a
   page's preloads and the stylesheet's fonts ever disagree.
 
-The header and footer pin `--font-family-sans-serif`, so they stay sans whatever
-the body face becomes.
-
-**Headings: Alumni Sans (2026-11-28).** `h1` to `h6` take `--font-heading`, set in
-`config.scss` to Alumni Sans, the tall condensed face oinam.com uses for its headings, chosen
-after a day's trial beside Fraunces. It loads the way Geist does (one ~34 KB file, the same
-clamp and subset, preloaded, `optional`), and a miss draws the headings in Geist. Page and post
-titles went up to `--step-3` with it, one step above `h2`. A face is never parked in the CSS
-unused: the build test requires every face to be preloaded, so a standby would be a wasted
-download on every page.
+How to regenerate the file is in `_sass/fonts.scss`. Page and post titles are `--step-3`, one
+step above `h2`. A face is never parked in the CSS unused: the build test requires every face to
+be preloaded, so a standby would be a wasted download on every page.
 
 **Text size belongs to the browser.** The Kindle-style `[data-text-size]` buttons and the
 `--text-scale` multiplier are gone. The scale is in `rem`, and `body` is `1rem` rather than the

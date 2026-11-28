@@ -95,7 +95,7 @@ test('every page preloads the fonts the stylesheet uses', () => {
   // font-display: optional's window and the reader gets the fallback.
   const css = read(stylesheetPath());
   const faces = [...css.matchAll(/url\("?(\/assets\/fonts\/[^")]+\.woff2)/g)].map((m) => m[1]);
-  expect(faces.length).toBe(3);
+  expect(faces.length).toBe(1);
   const bad = [];
   for (const p of ownPages()) {
     const preloads = [...read(p).matchAll(/<link rel="preload"[^>]*>/g)].map((m) => m[0]);
