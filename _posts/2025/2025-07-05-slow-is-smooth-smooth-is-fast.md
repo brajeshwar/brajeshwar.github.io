@@ -6,11 +6,11 @@ Before you roll your eyes and mumble, “Yeah, yeah, another macho aphorism,” 
 
 ## The Fastest People ain’t in a Hurry
 
+Ever seen a Formula One pit crew? They change four tires, refuel, wipe the windshield, and maybe tuck in the driver’s seatbelt, all in under three seconds.
+
 <video class="right" width="300" height="auto" autoplay playsinline muted controls loop>
   <source src="/static/2025/f1-pit-stop-2024.mp4" type="video/mp4">
 </video>
-
-Ever seen a Formula One pit crew? They change four tires, refuel, wipe the windshield, and maybe tuck in the driver’s seatbelt, all in under three seconds.
 
 But look closely. Their movements are rehearsed, calm, and almost elegant. No fumbling, no flailing, no shouting, “Where’s the damn wrench?” That’s smooth.
 
