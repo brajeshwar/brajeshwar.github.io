@@ -22,13 +22,11 @@ header {
      box itself — which is already the content band — it stops at the content
      edges rather than running to the browser edges.
 
-     --rule-strong, not --rule, since 2026-08-01: an 18% mix of the foreground
-     against --rule's 10%, so the two lines that bound the page read as more
-     structural than every other border on the site. Still a color-mix rather
-     than a solid, so it stays a hairline in both modes instead of a hard line,
-     and still follows the palette. Mirrored on the footer's border-top —
+     --rule since 2026-11-28, the color and the 1px of the column line, so the
+     three lines that frame the page are one family (it was --rule-strong, a
+     tier darker, from 2026-08-01). Mirrored on the footer's border-top:
      change one and change the other. */
-  border-bottom: var(--border-size) var(--border-style) var(--rule-strong);
+  border-bottom: var(--border-size) var(--border-style) var(--rule);
 
   /* From 1024px the theme's pull cord hangs from here; see "Theme toggle". */
   position: relative;
@@ -476,8 +474,13 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     align-items: center;
 
     /* Taller than a header needs to be, on purpose (2026-11-28): room for the
-       cord to be pulled down a good way and swung, as on oinam.com. */
-    padding-block: var(--space-l);
+       cord to be pulled down a good way and swung, as on oinam.com. The row
+       sits below the middle, the padding split on the golden ratio: of two
+       --space-m, 1/phi above and 1/phi squared below. */
+    --header-pad-top: calc(2 * var(--space-m) / var(--golden));
+    --header-pad-bottom: calc(2 * var(--space-m) / (var(--golden) * var(--golden)));
+
+    padding-block: var(--header-pad-top) var(--header-pad-bottom);
   }
 
   site-menu {
@@ -785,9 +788,8 @@ footer {
 
   /* Rule sits here, not on <footer>, so it spans the content band and not the
      browser width — the mirror of the header's border-bottom, and it takes the
-     same --rule-strong. These two are a pair: they bracket the page, so they
-     match each other and outrank every other border by one tier. */
-  border-top: var(--border-size) var(--border-style) var(--rule-strong);
+     same --rule as it and the column line. */
+  border-top: var(--border-size) var(--border-style) var(--rule);
 
   text-align: center;
 }
@@ -878,6 +880,12 @@ footer {
 .site-cord {
   --cord-knob: 1em;
 
+  /* How far the menu words' baseline sits below the middle of their row, so
+     the knob's bottom can stand on it, level with the words. Measured in the
+     browser, at 1280px and 390px (2026-11-28); 'Geist Fallback' is shaped to
+     Geist's metrics, so it holds before the font arrives too. */
+  --cord-baseline: 0.315em;
+
   position: relative;
   flex: none;
   align-self: stretch;
@@ -887,24 +895,39 @@ footer {
   font-size: var(--step--1);
 }
 
+/* On a phone the menu words step down to --step--2 (above), so the knob and
+   its baseline step with them. */
+@media (max-width: 600px) {
+  .site-cord {
+    font-size: var(--step--2);
+  }
+}
+
 /* The cord itself, up past the top of the window, so it always starts at the
    edge however far the page is scrolled. */
 .site-cord::before {
   content: '';
   position: absolute;
   top: -100vh;
-  bottom: calc(50% + var(--cord-knob) / 2);
+  bottom: calc(50% - var(--cord-baseline) + var(--cord-knob));
   left: 0;
   width: 1px;
   background: var(--text-color-lower);
 }
 
 @media (min-width: bp.$large) {
+  /* From the header's padding edge up to the cord's end: the bottom padding,
+     half the row (the logo is its tallest thing), less the baseline's drop,
+     plus the knob that hangs below. */
   .site-cord {
+    --cord-lift: calc(
+      var(--header-pad-bottom) + var(--logo-size) / 2 - var(--cord-baseline) + var(--cord-knob)
+    );
+
     position: absolute;
     z-index: 1;
     top: -100vh;
-    bottom: calc(50% + var(--cord-knob) / 2);
+    bottom: var(--cord-lift);
     left: var(--column-line);
     margin: 0;
   }
@@ -942,7 +965,7 @@ footer {
    there. */
 .site-cord button {
   position: absolute;
-  top: calc(50% - var(--cord-knob) / 2);
+  top: calc(50% + var(--cord-baseline) - var(--cord-knob));
   left: 50%;
   translate: -50% 0;
   transform-origin: 50% 0;
@@ -992,9 +1015,9 @@ footer {
 
 /* The whisper: a few words saying what a pull or a swing just did, and once a
    visit that the knob can be pulled. theme-cord.js makes it and fades it. It
-   never takes a click or moves the page. It sits just under the header's
-   rule, clear of the icons: centered on the cord, and from 1024px starting
-   at the line, in the open space past it. */
+   never takes a click or moves the page. From 1024px it sits past the line,
+   just above the header's rule; on a narrow header there is no room above
+   the rule, so it hangs just under it, centered on the cord. */
 .site-cord__tip {
   position: absolute;
   top: calc(100% + var(--space-xs));
@@ -1015,8 +1038,12 @@ footer {
 }
 
 @media (min-width: bp.$large) {
+  /* Just above the header's rule, never on it: its bottom 1px over the
+     header's padding edge, which is --cord-lift below the cord's end. Any
+     higher and it reaches the icons. */
   .site-cord__tip {
-    top: calc(100% + var(--cord-knob) + var(--space-l));
+    top: auto;
+    bottom: calc(-1 * var(--cord-lift) + 1px);
     left: var(--space-xs);
     translate: 0 0;
   }
