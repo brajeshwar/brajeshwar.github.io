@@ -262,6 +262,9 @@
   /* Tufte sidenotes (Phase 2) — right-margin gutter. See _docs/sidenotes.md. */
   --sidenote-width: 16rem; /* the maximum — notes shrink to fit the margin (base.css) */
   --sidenote-gap: 3.5rem; /* gap between reading column and sidenote */
+  /* The column line (chrome.scss) stands in the middle of that gap, so the prose
+     and the notes keep the same air either side of it. */
+  --column-line: calc(var(--measure) + var(--sidenote-gap) / 2);
   /* --sidenote-min-gutter was here (17rem). Removed 2026-07-27: it was
      declared and read by NOTHING in CSS. The real threshold is
      MIN_GUTTER_REM in assets/scripts/sidenotes.js, which is where the

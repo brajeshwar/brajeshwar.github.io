@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp; // media queries cannot read var(--x); see _sass/breakpoints.scss
+
 /* ============================================================
    Chrome — site furniture on every page.
    ------------------------------------------------------------
@@ -337,6 +339,105 @@ site-tools svg {
   }
 }
 
+/* ---- The column line --------------------------------------------
+   A faint vertical line just past the reading column (2026-11-28), halfway
+   across the gap to the sidenotes (--column-line), so ragged prose never
+   touches it. On a post it runs from the top of the window to the footer's
+   rule. Every other page has content wider than the column
+   (the archives table, the CV, /about/'s timeline, the book shelves), so there
+   it runs only through the header, where it parts the nav words from the icons.
+
+   It needs a gutter to stand in, so it starts at bp.$large. Below that the
+   column is the band and the header is the one row it always was.
+
+   Three stretches make one line, each on a box that is the band, so the x is
+   simply --column-line: the header's, which on a post reaches down across the
+   header's margin; <main>'s, a background, so everything in the article paints
+   over it (a wide figure, a video, the PREV and NEXT bar); and the footer's,
+   up across the footer's margin to its rule. Not one background on <body>:
+   <html> is a viewport tall, and a body background sized to it stopped there.
+
+   A post with a cover photo draws its line from the article down: the cover
+   is pulled up under the header's margin, and a line reaching down across it
+   would draw over the picture. */
+@media (min-width: bp.$large) {
+  body:has(> main > article.post) > main {
+    background: linear-gradient(var(--rule), var(--rule)) var(--column-line) 0 / 1px 100% no-repeat;
+  }
+
+  body:has(> main > article.post):not(:has(> photo-cover)) > header::after {
+    bottom: calc(-1 * (var(--space-l) + var(--border-size)));
+  }
+
+  body:has(> main > article.post) .footer-inner {
+    position: relative;
+  }
+
+  body:has(> main > article.post) .footer-inner::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--footer-gap));
+    left: var(--column-line);
+    width: 1px;
+    height: var(--footer-gap);
+    background: var(--rule);
+  }
+
+  /* A long title stops at the line rather than run across it. */
+  .post .page-head .page-title {
+    max-width: var(--measure);
+  }
+
+  /* The header becomes two columns that meet on the line: the logo and the
+     nav words before the line, the icons past it. site-menu steps aside so its
+     two children can take a column each. */
+  header {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--column-line) 1fr;
+    column-gap: 0; /* the columns meet on the line itself */
+    align-items: center;
+  }
+
+  site-menu {
+    display: contents;
+  }
+
+  site-logo,
+  site-nav {
+    grid-area: 1 / 1;
+  }
+
+  site-nav {
+    justify-self: end;
+    margin-right: var(--space-2xs);
+  }
+
+  site-tools {
+    grid-area: 1 / 2;
+    justify-self: start;
+    margin-left: 0;
+    /* With the button's own air round its glyph, this puts the first glyph as
+       far past the line as the last word sits before it. */
+    padding-left: var(--space-2xs);
+    border-left: 0;
+  }
+
+  /* The line through the header, on every page: from above the top of the
+     window to the header's rule. Starting above the window means it always
+     begins at the edge, wherever the page is scrolled. */
+  header::after {
+    content: '';
+    position: absolute;
+    top: -100vh;
+    bottom: 0;
+    left: var(--column-line);
+    width: 1px;
+    background: var(--rule);
+    pointer-events: none;
+  }
+}
+
 /* ---- Back to Top ------------------------------------------------
    Built by assets/scripts/back-to-top.js, and only on a page tall enough to
    want one. Inserted before the <footer>, in normal flow.
@@ -441,7 +542,7 @@ main > .back-to-top-row {
    looked like it had failed. The general-sibling combinator does not care what
    sits between. There is exactly one footer, so it cannot over-match. */
 main:has(.post-nav) ~ footer {
-  margin-top: var(--space-m);
+  --footer-gap: var(--space-m);
 }
 
 .back-to-top {
@@ -586,7 +687,9 @@ main:has(.post-nav) ~ footer {
    muted text color, and is kept for that plus any future full-bleed footer
    background.) */
 footer {
-  margin-top: var(--space-2xl);
+  /* A property, so the column line knows how far to reach up to the rule. */
+  --footer-gap: var(--space-2xl);
+  margin-top: var(--footer-gap);
 
   color: var(--text-muted);
 }
