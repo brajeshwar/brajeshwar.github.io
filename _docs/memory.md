@@ -4,7 +4,16 @@
 > working memory: what we're building, the rules, and where things stand. Read it
 > first each session; keep it current.
 
-## Where we are (updated 2026-11-15, fifteenth session) — READ FIRST
+## Where we are (updated 2026-11-28) — READ FIRST
+
+**2026-11-28: the header changed shape.** From 1024px a faint column line (`--column-line`,
+halfway between the reading column and the sidenotes) parts the nav words from the icons, and
+on posts runs from the top of the window to the footer's rule. The light and dark switch is a
+pull cord hanging on that line (`theme-cord.js`; `theme-toggle.js` still owns the theme).
+Twitter joined search and RSS. Headings are Alumni Sans, page and post titles one step up, at
+`--step-3`. See [`styles.md`](styles.md), "Light and dark" and "Families".
+
+The 2026-11-15 notes below still hold, except where the header and fonts above supersede them.
 
 **THE SITE HAS A TEST SUITE AND A LINTER, AND BOTH GATE THE DEPLOY.** `make test` builds a
 production-parity copy into `_test/site/` and runs Playwright (build checks plus real-Chrome

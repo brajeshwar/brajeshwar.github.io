@@ -210,14 +210,15 @@ site-tools svg {
 }
 
 /* ---- Icon button ------------------------------------------------
-   The header's round icon controls: search, RSS, the theme toggle. All three had
+   The header's round icon controls: search, RSS, Twitter; also the page-actions
+   bar. The theme toggle wore it too until it became the pull cord. All had
    their own copy of this — same circle, same size, same colors, differing
    only in the two or three lines an <a> needs versus a <button> (2026-07-27
    audit). A fourth would have been a fourth copy, which is how the first
    three happened.
 
    `.icon-button` is the look; the specific class beside it in the markup
-   (`.site-rss`, `.theme-toggle`, `.site-search__trigger`) stays as the JS
+   (`.site-rss`, `.site-twitter`, `.site-search__trigger`) stays as the JS
    hook and the place for anything genuinely per-button.
 
    Element-agnostic on purpose: the resets for `border`/`background`/`cursor`
@@ -364,9 +365,27 @@ site-tools svg {
     background: var(--rule);
   }
 
-  /* A long title stops at the line rather than run across it. */
-  .post .page-head .page-title {
+  /* A post's h1, its title above all, stops at the column rather than run
+     across the line. It ran the band before the line arrived, to wrap less; a
+     title crossing a rule reads as a fault, so the column wins. */
+  /* article.post, not .post: post.scss sets `.post h1` to the band at the
+     same weight and loads after this file, so the plainer selector loses. */
+  article.post h1 {
     max-width: var(--measure);
+  }
+
+  /* A few early posts carry links typed out in full, one unbroken word wider
+     than the column. Let such a word break rather than run across the line. */
+  .post {
+    overflow-wrap: break-word;
+  }
+
+  /* Quotes and captions still run the band, and take the page's own color so
+     the line passes behind them the way it passes behind a picture. Same fade
+     as <body>, or they would change color a beat ahead of the page. */
+  body:has(> main > article.post) main :is(blockquote, figcaption) {
+    background-color: var(--bg-color-lower);
+    transition: background-color 500ms ease-in-out;
   }
 
   /* The header becomes two columns that meet on the line: the logo and the
