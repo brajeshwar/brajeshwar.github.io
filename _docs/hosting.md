@@ -72,11 +72,12 @@ how we run Jekyll 4.
   2026-08-09, not rejected**. When it happens, move the WORKFLOW's value first and leave
   `.ruby-version` alone: that is what makes it a canary rather than a simultaneous move on
   every builder — see the Cloudflare section for why the two files are not interchangeable.
-- Jekyll 4.4.1, kramdown 2.5.1, kramdown-parser-gfm 1.1.0, Liquid 4.0.4, Rouge 4.5.2.
+- Jekyll 4.4.1, kramdown 2.5.1, Liquid 4.0.4, Rouge 4.5.2. kramdown-parser-gfm 1.1.0 is still
+  installed, because Jekyll itself depends on it, but the site does not use it: the Markdown
+  is plain kramdown.
 - Dart Sass: jekyll-sass-converter 3.1.0, sass-embedded 1.89.2. The old Sass 3.7.4 line
   meant Ruby Sass.
-- Five plugins: jekyll-feed 0.17.0, jekyll-sitemap 1.4.0, jekyll-paginate 1.1.0,
-  jekyll-optional-front-matter 0.3.2, jekyll-titles-from-headings 0.5.3.
+- Four plugins: jekyll-feed 0.17.0, jekyll-sitemap 1.4.0, jekyll-optional-front-matter 0.3.2, jekyll-titles-from-headings 0.5.3.
 - Actions: checkout@v7, setup-ruby@v1, setup-node@v7, configure-pages@v6,
   upload-pages-artifact@v5, deploy-pages@v5.
   [WARNING] Corrected 2026-08-09 — this line had gone stale at v4/v4/v5/v3/v4 and was five

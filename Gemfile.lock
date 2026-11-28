@@ -47,7 +47,6 @@ GEM
       jekyll (>= 3.7, < 5.0)
     jekyll-optional-front-matter (0.3.2)
       jekyll (>= 3.0, < 5.0)
-    jekyll-paginate (1.1.0)
     jekyll-sass-converter (3.1.0)
       sass-embedded (~> 1.75)
     jekyll-sitemap (1.4.0)
@@ -97,10 +96,8 @@ DEPENDENCIES
   jekyll
   jekyll-feed
   jekyll-optional-front-matter
-  jekyll-paginate
   jekyll-sitemap
   jekyll-titles-from-headings
-  kramdown-parser-gfm
   logger
   webrick
 
