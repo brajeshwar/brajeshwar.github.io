@@ -324,38 +324,46 @@ site-tools svg {
 /* ---- The column line --------------------------------------------
    A faint vertical line just past the reading column (2026-11-28), halfway
    across the gap to the sidenotes (--column-line), so ragged prose never
-   touches it. On a post it runs from the top of the window to the footer's
-   rule. Every other page has content wider than the column
-   (the archives table, the CV, /about/'s timeline, the book shelves), so there
-   it runs only through the header, where it parts the nav words from the icons.
+   touches it. It runs from the top of the window to the footer's rule, and
+   the page's text stays left of it; sidenotes, the home page's sidebar and
+   wide pictures go past it.
+
+   Every page has it except five whose content is a wall of things rather than
+   a column of text: Archives, Film, Books, Own, and Devices. There it runs
+   only through the header, where it parts the nav words from the icons.
+   $lined below is the one place that list lives, read off what those pages
+   already carry: Film, Own and Devices are `main.album`, Books is
+   `main.page-books`, Archives holds <page-archives>.
 
    It needs a gutter to stand in, so it starts at bp.$large. Below that the
    column is the band and the header is the one row it always was.
 
    Three stretches make one line, each on a box that is the band, so the x is
-   simply --column-line: the header's, which on a post reaches down across the
-   header's margin; <main>'s, a background, so everything in the article paints
-   over it (a wide figure, a video, the PREV and NEXT bar); and the footer's,
-   up across the footer's margin to its rule. Not one background on <body>:
-   <html> is a viewport tall, and a body background sized to it stopped there.
+   simply --column-line: the header's, which reaches down across the header's
+   margin; <main>'s, a background, so everything on the page paints over it
+   (a wide figure, a video, a strip of covers); and the footer's, up across
+   the footer's margin to its rule. Not one background on <body>: <html> is a
+   viewport tall, and a body background sized to it stopped there.
 
    A post with a cover photo draws its line from the article down: the cover
    is pulled up under the header's margin, and a line reaching down across it
    would draw over the picture. */
+$lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
+
 @media (min-width: bp.$large) {
-  body:has(> main > article.post) > main {
+  #{$lined} > main {
     background: linear-gradient(var(--rule), var(--rule)) var(--column-line) 0 / 1px 100% no-repeat;
   }
 
-  body:has(> main > article.post):not(:has(> photo-cover)) > header::after {
+  #{$lined}:not(:has(> photo-cover)) > header::after {
     bottom: calc(-1 * (var(--space-l) + var(--border-size)));
   }
 
-  body:has(> main > article.post) .footer-inner {
+  #{$lined} .footer-inner {
     position: relative;
   }
 
-  body:has(> main > article.post) .footer-inner::before {
+  #{$lined} .footer-inner::before {
     content: '';
     position: absolute;
     top: calc(-1 * var(--footer-gap));
@@ -380,10 +388,38 @@ site-tools svg {
     overflow-wrap: break-word;
   }
 
+  /* A page keeps to the column, as a post does. Most already did
+     (.container-ideal); /now/, /cv/, /hire/ and the rest ran the band. */
+  #{$lined} > main > article.page {
+    max-width: var(--measure);
+    margin-inline: 0 auto;
+  }
+
+  /* /about/'s timeline ran the band (timeline.scss) so its entries had room;
+     with the line it keeps to the column like the prose around it. */
+  #{$lined} .page-about .timeline {
+    width: auto;
+  }
+
+  /* The home page: the intro, the articles and Popular in the column, the
+     sidebar past the line, the same gap either side of it as the sidenotes. */
+  #{$lined} home-container {
+    grid-template-columns: var(--measure) minmax(0, 1fr);
+    column-gap: var(--sidenote-gap);
+  }
+
+  /* Its strips of covers and albums run the width of the window. They wear
+     the page's color, so the line passes behind a whole strip, captions and
+     gaps included, the way it passes behind a picture. */
+  #{$lined} home-strip {
+    background-color: var(--bg-color-lower);
+    transition: background-color 500ms ease-in-out;
+  }
+
   /* Quotes and captions still run the band, and take the page's own color so
      the line passes behind them the way it passes behind a picture. Same fade
      as <body>, or they would change color a beat ahead of the page. */
-  body:has(> main > article.post) main :is(blockquote, figcaption) {
+  #{$lined} main :is(blockquote, figcaption) {
     background-color: var(--bg-color-lower);
     transition: background-color 500ms ease-in-out;
   }
