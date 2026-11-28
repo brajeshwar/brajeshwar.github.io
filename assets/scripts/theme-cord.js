@@ -46,12 +46,11 @@
     return Math.max(0, header.getBoundingClientRect().bottom - knob.getBoundingClientRect().bottom);
   }
 
-  // The button is centered on the cord by its CSS `translate: -50% 0`, so a
-  // pull moves it with that same property, keeping the -50%, rather than
-  // stacking a `transform` on top of it.
+  // The whole cord moves, line and knob together, as on oinam.com. The dot it
+  // hangs from is drawn by its neighbor, so it stays put.
   function play(frames, options) {
     if (motion) motion.cancel();
-    motion = button.animate(frames, options);
+    motion = cord.animate(frames, options);
   }
 
   /* ---- The whisper ---- */
@@ -109,13 +108,13 @@
     var dy = event.clientY - start;
     if (Math.max(Math.abs(dy), Math.abs(event.clientX - startX)) >= STRAY) strayed = true;
     drop = Math.max(0, Math.min(limit, dy));
-    button.style.translate = '-50% ' + drop + 'px';
+    cord.style.translate = '0 ' + drop + 'px';
   }
 
   function release() {
     if (start === null) return;
     start = null;
-    button.style.translate = '';
+    cord.style.translate = '';
 
     // A hand that moved was a pull, or a drag that went nowhere. Either way
     // the click the browser sends next is not a press, so it is kept from
@@ -133,7 +132,7 @@
       cord.dispatchEvent(new CustomEvent('cord:flip'));
       whisper(said());
     }
-    play([{ translate: '-50% ' + drop + 'px' }, { translate: '-50% 0' }], {
+    play([{ translate: '0 ' + drop + 'px' }, { translate: '0 0' }], {
       duration: flips ? 700 : 250,
       easing: flips ? RISE : 'ease-out',
     });
@@ -154,9 +153,9 @@
     }, 0);
     play(
       [
-        { translate: '-50% 0', easing: 'cubic-bezier(0.4, 0, 1, 1)' },
-        { translate: '-50% ' + reach() + 'px', offset: 0.22, easing: RISE },
-        { translate: '-50% 0' },
+        { translate: '0 0', easing: 'cubic-bezier(0.4, 0, 1, 1)' },
+        { translate: '0 ' + reach() + 'px', offset: 0.22, easing: RISE },
+        { translate: '0 0' },
       ],
       { duration: 900 }
     );

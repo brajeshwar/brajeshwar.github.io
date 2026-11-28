@@ -33,13 +33,16 @@ header {
 }
 
 /* Menu cluster: nav links + tool icons. */
-/* As tall as the header's row, so the cord in it starts at the row's top,
-   a known --header-pad-top below the top of the page. */
+/* As tall as the header's row, so its children start at the row's top, a
+   known --header-pad-top below the top of the page; the cord's dot is
+   placed from there. */
 site-menu {
+  --menu-gap: var(--space-2xs);
+
   display: flex;
   align-self: stretch;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--menu-gap);
 }
 
 /* The narrow-screen header block is at the end of this section, after the
@@ -168,7 +171,9 @@ site-nav a.active {
 /* The header's one tool, search, past the cord. RSS and Twitter are in the
    footer. */
 site-tools {
+  position: relative;
   display: flex;
+  align-self: stretch;
   align-items: center;
   gap: var(--space-3xs);
 
@@ -210,7 +215,7 @@ site-tools svg {
   }
 
   site-menu {
-    gap: var(--space-3xs);
+    --menu-gap: var(--space-3xs);
   }
 
   site-nav {
@@ -340,16 +345,34 @@ site-tools svg {
   }
 }
 
-/* Where the cord hangs from: a dot at the top of the page, half of it above
-   the edge, so what shows is a small half circle. It stays put while the
-   knob is pulled; theme-cord.js moves only the button. */
-.site-cord::after {
+/* The cord itself, up past the top of the window, so it always starts at the
+   edge however far the page is scrolled. A pull moves the whole cord, line
+   and knob together, as on oinam.com. */
+.site-cord::before {
+  content: '';
+  position: absolute;
+  top: -100vh;
+  bottom: calc(50% - var(--cord-baseline) + var(--cord-knob));
+  left: 0;
+  width: 1px;
+  background: var(--text-color-lower);
+}
+
+/* Where the cord hangs from: a 3px dot at the top of the page, half of it
+   above the edge, so what shows is a small half circle. It is drawn by
+   site-tools, the cord's neighbor, which never moves, so it stays put while
+   the cord is pulled. site-tools starts at the row's top, and its left edge
+   is the cord's width and margin plus the menu's gap past the cord; from
+   1024px, the column line itself. */
+site-tools::before {
+  --cord-dot: 3px;
+
   content: '';
   position: absolute;
   top: calc(-1 * var(--header-pad-top));
-  left: -1px;
-  width: 3px;
-  height: 3px;
+  left: calc(-1 * (var(--menu-gap) + var(--space-2xs) + 1px) + (1px - var(--cord-dot)) / 2);
+  width: var(--cord-dot);
+  height: var(--cord-dot);
   translate: 0 -50%;
 
   border-radius: 50%;
@@ -373,8 +396,17 @@ site-tools svg {
     margin: 0;
   }
 
-  .site-cord::after {
-    top: 100vh;
+  .site-cord::before {
+    top: 0;
+    bottom: 0;
+  }
+
+  site-tools {
+    align-self: stretch;
+  }
+
+  site-tools::before {
+    left: calc((1px - var(--cord-dot)) / 2);
   }
 }
 
@@ -398,20 +430,6 @@ site-tools svg {
   font-size: inherit;
   cursor: grab;
   touch-action: none;
-}
-
-/* The cord itself: up from the knob, past the top of the page, so it moves
-   with the knob and never shows a gap. It takes no pointer, or a 1px line the
-   height of two windows would be part of the button. */
-.site-cord button::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: calc(50% - 0.5px);
-  width: 1px;
-  height: 200vh;
-  background: var(--text-color-lower);
-  pointer-events: none;
 }
 
 @media (min-width: bp.$large) {
@@ -491,7 +509,8 @@ site-tools svg {
     visibility: hidden; /* not display: none, so the gap it hangs in stays */
   }
 
-  .site-cord button {
+  .site-cord button,
+  site-tools::before {
     display: none;
   }
 }
