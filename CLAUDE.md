@@ -163,6 +163,9 @@ for a stranger who will read it.
    was re-pointed at albums.oinam.com directly rather than left aimed at `/album/`, which had
    itself become a stub. Deleting a page without a stub is a broken URL, and guardrail 2 does
    not stop applying because the page was his idea to delete.
+   Files count too, even with nothing on the site linking to them. `/backups/` is served as it
+   is, as proof, and the logo images in the root are linked from elsewhere and handed out as
+   URLs. Keep both, and do not suggest removing them.
 3. **Stay on Jekyll + Pagefind + kramdown.** No new SSG, no Markdown-engine swap, no new plugins
    unless the spec calls for it. No `_plugins/` hooks (GitHub Pages-incompatible).
 4. **Progressive enhancement.** The site must fully work with JavaScript disabled — real footnotes
