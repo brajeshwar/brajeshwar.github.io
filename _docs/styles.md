@@ -536,7 +536,7 @@ Six places, found by audit rather than by eye:
 | `site-nav a` | (0,0,2) | header nav |
 | `.post-nav__link` | (0,1,0) | PREV / NEXT |
 | `.headerlink` | (0,1,0) | the § anchors |
-| `.icon-button` | (0,1,0) | search, RSS, Twitter |
+| `.icon-button` | (0,1,0) | the page-actions bar |
 | `home-books li a` | (0,0,3) | homepage book list — *retired 2026-07-31, now `.strip__link`* |
 | `.pagefind-modular-list-link` | (0,1,0) | search results |
 

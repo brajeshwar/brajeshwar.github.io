@@ -30,13 +30,18 @@
 
     <site-tools>
       {%- comment -%}
-        Search — a link to /search/ (the JS-off fallback). search.js upgrades it to an
-        in-place ⌘K palette. There is no visible ⌘K badge, but the shortcut still fires.
-        See _docs/search.md.
+        Search, drawn as a field: the glyph, the word, and the shortcut. It is
+        a link to /search/, which is the whole of it with scripting off.
+        search.js turns a click into the in-place palette, and loads Pagefind
+        only when it opens. The shortcut shows only while scripts run, since
+        that is when it works, and search.js names Ctrl K off a Mac. On a
+        narrow header it folds to the glyph alone. See _docs/search.md.
       {%- endcomment -%}
       <site-search>
-        <a class="icon-button site-search__trigger" href="/search/" aria-label="Search" title="Search (⌘K)" aria-expanded="false" aria-controls="site-search-panel">
+        <a class="site-search__trigger" href="/search/" aria-label="Search" title="Search (⌘K)" aria-expanded="false" aria-controls="site-search-panel">
           {%- include icons/search.svg -%}
+          <span class="site-search__word" aria-hidden="true">Search</span>
+          <kbd class="site-search__hint" aria-hidden="true">⌘K</kbd>
         </a>
         <div class="site-search__backdrop" hidden></div>
         <div class="site-search__panel" id="site-search-panel" role="dialog" aria-label="Search" hidden>
@@ -45,19 +50,6 @@
           <div id="header-search-results"></div>
         </div>
       </site-search>
-
-      {%- comment -%} RSS feed (jekyll-feed → /feed.xml). Same filled glyph as the footer. {%- endcomment -%}
-      <a class="icon-button site-rss" href="/feed.xml" aria-label="RSS feed" title="RSS feed">
-        {%- include icons/rss.svg -%}
-      </a>
-
-      {%- comment -%} Twitter, from the same entry the footer's row reads in _data/nav.yaml. {%- endcomment -%}
-      {%- assign twitter = site.data.nav.social | where: "icon", "twitter" | first -%}
-      {%- if twitter -%}
-      <a class="icon-button site-twitter" href="{{ twitter.url }}" aria-label="{{ twitter.title }}" title="{{ twitter.title }}">
-        {%- include icons/twitter.svg -%}
-      </a>
-      {%- endif -%}
     </site-tools>
   </site-menu>
 </header>

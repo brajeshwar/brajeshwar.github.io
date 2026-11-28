@@ -183,7 +183,8 @@ site-nav a.active {
   text-decoration: none;
 }
 
-/* Tool icons: search, RSS, Twitter. The theme is the pull cord, below. */
+/* The header's one tool, search, past the cord. RSS and Twitter are in the
+   footer. */
 site-tools {
   display: flex;
   align-items: center;
@@ -208,16 +209,16 @@ site-tools svg {
 }
 
 /* ---- Icon button ------------------------------------------------
-   The header's round icon controls: search, RSS, Twitter; also the page-actions
-   bar. The theme toggle wore it too until it became the pull cord. All had
+   The round icon controls of the page-actions bar. The header's search, RSS,
+   and Twitter wore it until 2026-11-28, and the theme toggle until it became
+   the pull cord. All had
    their own copy of this — same circle, same size, same colors, differing
    only in the two or three lines an <a> needs versus a <button> (2026-07-27
    audit). A fourth would have been a fourth copy, which is how the first
    three happened.
 
-   `.icon-button` is the look; the specific class beside it in the markup
-   (`.site-rss`, `.site-twitter`, `.site-search__trigger`) stays as the JS
-   hook and the place for anything genuinely per-button.
+   `.icon-button` is the look; a specific class beside it in the markup stays
+   as the JS hook and the place for anything genuinely per-button.
 
    Element-agnostic on purpose: the resets for `border`/`background`/`cursor`
    and for `text-decoration` are BOTH here, so it does not matter whether the
@@ -502,9 +503,9 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     grid-area: 1 / 1;
   }
 
-  /* The last word and the first glyph each sit half the sidenote gap from
+  /* The last word and the search field each sit half the sidenote gap from
      the line, the same air the prose and the notes have. The link's own
-     padding and the button's air round its glyph come off that. */
+     padding comes off that. */
   site-nav {
     justify-self: end;
     margin-right: calc(var(--sidenote-gap) / 2 - var(--space-2xs));
@@ -513,9 +514,7 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
   site-tools {
     grid-area: 1 / 2;
     justify-self: start;
-    padding-left: calc(
-      var(--sidenote-gap) / 2 - (var(--icon-button-size) - var(--icon-glyph-size)) / 2
-    );
+    padding-left: calc(var(--sidenote-gap) / 2);
   }
 
   /* The line through the header, on every page: from above the top of the
@@ -1090,9 +1089,77 @@ site-search {
   align-items: center;
 }
 
-/* .site-search__trigger's look is .icon-button; its backdrop and the shared
+/* The trigger, drawn as a search field: a pill holding the glyph, the word,
+   and the shortcut, in the icons' quiet color and the rule's hairline. It is
+   a link, not an input, so nothing loads until it is opened. */
+.site-search__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: var(--icon-button-size);
+  padding: 0 var(--space-3xs) 0 var(--space-xs);
+
+  border: var(--border-size) var(--border-style) var(--rule);
+  border-radius: 999px;
+  background: var(--bg-color-lower);
+  color: var(--icon-color);
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition:
+    color var(--transition-duration) ease,
+    border-color var(--transition-duration) ease;
+}
+
+.site-search__trigger:hover,
+.site-search__trigger:focus-visible {
+  border-color: var(--text-color-lower);
+  color: var(--icon-color-hover);
+  text-decoration: none;
+}
+
+.site-search__word {
+  padding-right: var(--space-l);
+  color: var(--text-color-lower);
+}
+
+.site-search__hint {
+  padding: 0 var(--space-3xs);
+  border: var(--border-size) var(--border-style) var(--rule);
+  border-radius: 999px;
+  color: var(--text-color-lower);
+  font-family: inherit;
+  font-size: var(--step--2);
+  line-height: 1.6;
+}
+
+/* The shortcut works only while scripts run, so it is shown only then. */
+@media (scripting: none) {
+  .site-search__hint {
+    display: none;
+  }
+
+  .site-search__word {
+    padding-right: var(--space-xs);
+  }
+}
+
+/* A narrow header has room for the glyph only: the pill folds to a circle. */
+@media (max-width: 600px) {
+  .site-search__trigger {
+    justify-content: center;
+    width: var(--icon-button-size);
+    padding: 0;
+  }
+
+  .site-search__word,
+  .site-search__hint {
+    display: none;
+  }
+}
+
+/* The trigger's backdrop and the shared
    half of its card are in the overlay-chrome block above. What is left is
-   only what makes this one a CENTERED COMMAND PALETTE rather than a panel
+   what makes this one a CENTERED COMMAND PALETTE rather than a panel
    hanging off a trigger — and the Pagefind theming, which was already a
    second .site-search__panel block 30 lines further down and is now folded
    into this one. */
