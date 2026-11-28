@@ -30,6 +30,9 @@ header {
      change one and change the other. */
   border-bottom: var(--border-size) var(--border-style) var(--rule-strong);
 
+  /* From 1024px the theme's pull cord hangs from here; see "Theme toggle". */
+  position: relative;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -182,31 +185,11 @@ site-nav a.active {
   text-decoration: none;
 }
 
-/* tool icons: search + rss + theme changer */
+/* Tool icons: search, RSS, Twitter. The theme is the pull cord, below. */
 site-tools {
   display: flex;
   align-items: center;
   gap: var(--space-3xs);
-
-  /* Hairline dividing the words from the glyphs. Safe to keep unconditional:
-     site-nav no longer wraps at any width (the narrow rule shrinks instead of
-     wrapping), so the bar can't be orphaned at the head of a second row. */
-  /* [WARNING] --border-color-high (18%), NOT --rule (10%). A vertical hairline shows
-     far less of itself than a horizontal one — it is one or two device pixels
-     tall per line of text rather than spanning the page — so the tier that
-     reads correctly as a horizontal rule disappears as a pipe. Brajeshwar,
-     2026-08-09: "they are too light to be seen, use the default border color
-     (I think that is the ones lighter than the header/footer but darker than
-     the pipe separator)".
-
-     That places it exactly: darker than --rule (10%), lighter than the
-     header/footer's --rule-strong (32%). The middle rung, 18%.
-
-     [WARNING] BOTH SEPARATORS TAKE THIS — the header's and page-actions'. They do the
-     same job at the same size; if one is retuned, retune the other. */
-  border-left: var(--border-size) var(--border-style) var(--border-color-high);
-  padding-left: var(--space-2xs);
-  margin-left: var(--space-2xs);
 
   /* Icons sit BELOW the nav text in contrast, not above it.
      They used to use --text-muted (--color-fg-muted), which is *darker* than
@@ -316,8 +299,6 @@ site-tools svg {
 
   site-tools {
     gap: 0;
-    padding-left: var(--space-3xs);
-    margin-left: var(--space-3xs);
   }
 }
 
@@ -392,7 +373,6 @@ site-tools svg {
      nav words before the line, the icons past it. site-menu steps aside so its
      two children can take a column each. */
   header {
-    position: relative;
     display: grid;
     grid-template-columns: var(--column-line) 1fr;
     column-gap: 0; /* the columns meet on the line itself */
@@ -416,11 +396,9 @@ site-tools svg {
   site-tools {
     grid-area: 1 / 2;
     justify-self: start;
-    margin-left: 0;
     /* With the button's own air round its glyph, this puts the first glyph as
        far past the line as the last word sits before it. */
     padding-left: var(--space-2xs);
-    border-left: 0;
   }
 
   /* The line through the header, on every page: from above the top of the
@@ -780,53 +758,175 @@ footer {
   color: var(--text-muted);
 }
 
-/* ---- Theme toggle ------------------------------------------------------ */
+/* ---- Theme toggle: a pull cord -------------------------------------------
+   Light or Dark, as a cord hanging from the top of the window (2026-11-28,
+   after the one on oinam.com). It always hangs between the nav words and the
+   icons. Below 1024px it is a flex item in that gap, where the divider used
+   to be; from 1024px it hangs on the column line, a darker stretch of it.
 
-/* One button, Light or Dark, built on .icon-button like its neighbours.
-   theme-toggle.js wires it and sets aria-pressed when the page is dark.
+   The knob is the one thing on the site drawn in depth: a pill with a 2px
+   rim, a lighter tone inside, a light edge on its upper left and a dark one
+   on its lower right. It is dark on a light page and light on a dark one.
 
-   The icon is a moon in light and a sun in dark (2026-11-15, after the
-   one on arslan.io: "I like their simplicity"). One SVG, three parts: a
-   disc, a bite taken out of it by a mask, and eight dots for rays. Going
-   dark, the bite slides off the disc, the disc shrinks to a sun, and the
-   rays come out around it. Under reduced motion it simply changes. */
-theme-toggle {
-  display: inline-flex;
-  align-items: center;
+   The knob sits level with the nav words and the cord's line ends at its
+   top. A press drops the cord until the knob meets the header's rule.
+   theme-cord.js moves it; theme-toggle.js changes the theme. */
+.site-cord {
+  --cord-knob: 1em;
+
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin-inline: var(--space-2xs);
+
+  font-size: var(--step--1);
 }
 
-.sun-moon * {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    transform 0.45s ease,
-    opacity 0.45s ease;
+/* The cord itself, up past the top of the window, so it always starts at the
+   edge however far the page is scrolled. */
+.site-cord::before {
+  content: '';
+  position: absolute;
+  top: -100vh;
+  bottom: calc(50% + var(--cord-knob) / 2);
+  left: 0;
+  width: 1px;
+  background: var(--text-color-lower);
 }
 
-.sun-moon__rays {
+@media (min-width: bp.$large) {
+  .site-cord {
+    position: absolute;
+    z-index: 1;
+    top: -100vh;
+    bottom: calc(50% + var(--cord-knob) / 2);
+    left: var(--column-line);
+    margin: 0;
+  }
+
+  .site-cord::before {
+    top: 0;
+    bottom: 0;
+  }
+}
+
+/* A swing bends the cord like a rubber band: theme-cord.js draws it as a
+   curve from the top of the window to the knob, and the straight cord
+   steps aside until it hangs still again. */
+.site-cord.is-bending::before {
+  display: none;
+}
+
+.site-cord__bend {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--text-color-lower);
+  stroke-width: 1px;
+}
+
+.site-cord:not(.is-bending) .site-cord__bend {
+  display: none;
+}
+
+/* The knob, inside a button wide enough to find with a finger, as wide as the
+   gap it hangs in. It hangs from its top, so as the cord bends it turns about
+   there. */
+.site-cord button {
+  position: absolute;
+  top: calc(50% - var(--cord-knob) / 2);
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+
+  display: grid;
+  justify-items: center;
+  width: calc(var(--space-2xs) * 2);
+  height: calc(var(--cord-knob) + var(--space-3xs) * 2);
+  padding: 0;
+
+  border: 0;
+  border-radius: var(--border-radius-small);
+  background: transparent;
+  font-size: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+
+@media (min-width: bp.$large) {
+  .site-cord button {
+    top: 100%;
+  }
+}
+
+.site-cord button:focus-visible {
+  outline: var(--border-size) solid var(--text-color);
+  outline-offset: 2px;
+}
+
+/* Each tone is taken a third of the way toward the page, so the knob is
+   softer than the text in either mode. */
+.site-cord button > span {
+  --knob-ink: color-mix(in oklab, var(--text-color), var(--bg-color-lower) 33%);
+
+  box-sizing: border-box;
+  width: 7px;
+  height: var(--cord-knob);
+
+  border: 2px solid var(--knob-ink);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--knob-ink), var(--color-white) 28%);
+  box-shadow:
+    inset 1px 1px 0 color-mix(in oklab, var(--knob-ink), var(--color-white) 60%),
+    inset -1px -1px 0 color-mix(in oklab, var(--knob-ink), var(--color-gray-950) 15%),
+    0 1px 2px color-mix(in oklab, var(--text-color) 23%, transparent);
+}
+
+/* The whisper: a few words saying what a pull or a swing just did, and once a
+   visit that the knob can be pulled. theme-cord.js makes it and fades it. It
+   never takes a click or moves the page. It sits just under the header's
+   rule, clear of the icons: centered on the cord, and from 1024px starting
+   at the line, in the open space past it. */
+.site-cord__tip {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: 0;
+  translate: -50% 0;
+  padding: 1px var(--space-2xs);
+
+  border: var(--border-size) var(--border-style) var(--rule);
+  border-radius: 999px;
+  background: var(--bg-color-lower);
+  color: var(--text-color-low);
+  font-size: var(--step--2);
+  line-height: 1.6;
+  white-space: nowrap;
+
   opacity: 0;
-  transform: scale(0.5) rotate(-45deg);
-  transform-box: view-box;
+  pointer-events: none;
 }
 
-.theme-toggle[aria-pressed='true'] .sun-moon__body {
-  transform: scale(0.55);
+@media (min-width: bp.$large) {
+  .site-cord__tip {
+    top: calc(100% + var(--cord-knob) + var(--space-l));
+    left: var(--space-xs);
+    translate: 0 0;
+  }
 }
 
-.theme-toggle[aria-pressed='true'] .sun-moon__bite {
-  transform: translate(8px, -8px);
-}
-
-.theme-toggle[aria-pressed='true'] .sun-moon__rays {
-  opacity: 1;
-  transform: none;
-}
-
-/* No script, no toggle. With scripting off the site follows the system, and
-   a button that did nothing would be the one dead control on the page.
-   Search needs no such rule: its trigger is a real link to /search/. */
+/* No script, no cord. With scripting off the site follows the system, and a
+   knob that did nothing would be the one dead control on the page. Search
+   needs no such rule: its trigger is a real link to /search/. */
 @media (scripting: none) {
-  theme-toggle {
+  .site-cord {
+    visibility: hidden; /* not display: none, so the gap it hangs in stays */
+  }
+
+  .site-cord button {
     display: none;
   }
 }

@@ -9,7 +9,11 @@
  * is dropped, so the page goes back to following the system, wherever the
  * system goes next.
  *
- * With JavaScript off the button is hidden (chrome.scss) and the page simply
+ * The button is the knob of a pull cord. theme-cord.js makes it move, and
+ * asks for a change with two events on <theme-toggle>: `cord:flip` for the
+ * other mode, `cord:system` to follow the system again.
+ *
+ * With JavaScript off the cord is hidden (chrome.scss) and the page simply
  * follows the system.
  */
 (function () {
@@ -49,8 +53,14 @@
     button = document.querySelector('theme-toggle .theme-toggle');
     if (!button) return;
 
-    button.addEventListener('click', function () {
+    function flip() {
       choose(currentMode() === 'dark' ? 'light' : 'dark');
+    }
+
+    button.addEventListener('click', flip);
+    button.parentElement.addEventListener('cord:flip', flip);
+    button.parentElement.addEventListener('cord:system', function () {
+      choose(systemMode());
     });
     system.addEventListener('change', show);
     show();

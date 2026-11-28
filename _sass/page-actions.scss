@@ -163,10 +163,9 @@
      the pipe separator)".
 
      That places it exactly: darker than --rule (10%), lighter than the
-     header/footer's --rule-strong (32%). The middle rung, 18%.
-
-     [WARNING] BOTH SEPARATORS TAKE THIS — the header's and page-actions'. They do the
-     same job at the same size; if one is retuned, retune the other. */
+     header/footer's --rule-strong (32%). The middle rung, 18%. The header had
+     a twin of this divider until 2026-11-28, when the theme's pull cord took
+     its place. */
   border-left: var(--border-size) var(--border-style) var(--border-color-high);
 }
 

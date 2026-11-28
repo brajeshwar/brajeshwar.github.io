@@ -135,10 +135,20 @@ reader with JavaScript off gets), follow `prefers-color-scheme`. `themes.scss` h
 scale, the light semantic tokens, and one dark mixin applied twice: to `[data-theme='dark']`,
 and inside the dark media query to `:root:not([data-theme='light'])`.
 
-- **The toggle** is `<theme-toggle>` in the header: one `.icon-button`, `aria-pressed` while
-  dark, wired by `assets/scripts/theme-toggle.js`. A choice is saved only while it differs from
-  the system: switch back to what the system says and `localStorage('theme')` is removed, so
-  the page follows the system again. Hidden under `@media (scripting: none)`.
+- **The toggle** is a pull cord, `<theme-toggle class="site-cord">` (2026-11-28, after the
+  one on oinam.com): a line from the top of the window to a knob between the nav words and
+  the icons, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
+  `assets/scripts/theme-toggle.js` owns the theme; `assets/scripts/theme-cord.js` makes the
+  cord move (press, pull, a sideways swing that returns to the system, and a whisper saying
+  what happened), and asks for changes with `cord:flip` and `cord:system` events. A choice is
+  saved only while it differs from the system: switch back to what the system says and
+  `localStorage('theme')` is removed, so the page follows the system again. Hidden, gap kept,
+  under `@media (scripting: none)`. The cord moves with the Web Animations API, which the
+  reduced-motion rule does not reach, as on oinam.com: it moves only when a hand moves it.
+- **The column line** (2026-11-28) stands halfway between the reading column and the
+  sidenotes, `--column-line`, from 1024px. On a post it runs from the top of the window to the
+  footer's rule; elsewhere only through the header, where it parts the nav words from the
+  icons. See "The column line" in `chrome.scss`.
 - **No flash.** The inline snippet in `default.html` sets `data-theme` from storage before
   first paint, and for an explicit mode rewrites `<meta name="color-scheme">`; `base.scss`
   pins `color-scheme` to match. There is no `theme-color` meta, on purpose: written late, it
@@ -545,7 +555,7 @@ Six places, found by audit rather than by eye:
 | `site-nav a` | (0,0,2) | header nav |
 | `.post-nav__link` | (0,1,0) | PREV / NEXT |
 | `.headerlink` | (0,1,0) | the § anchors |
-| `.icon-button` | (0,1,0) | search, RSS |
+| `.icon-button` | (0,1,0) | search, RSS, Twitter |
 | `home-books li a` | (0,0,3) | homepage book list — *retired 2026-07-31, now `.strip__link`* |
 | `.pagefind-modular-list-link` | (0,1,0) | search results |
 

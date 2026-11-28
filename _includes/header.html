@@ -16,6 +16,18 @@
       {% endfor -%}
     </site-nav>
 
+    {%- comment -%}
+      Light or Dark, as a pull cord hanging from the top of the window between
+      the nav words and the icons; from 1024px it hangs on the column line.
+      theme-toggle.js owns the theme and keeps the button honest: aria-pressed
+      is true while the page is dark, so the label stays "Dark mode" and the
+      state carries the rest, and `title` says where a press goes.
+      theme-cord.js makes it move. Hidden with scripting off (chrome.scss).
+    {%- endcomment -%}
+    <theme-toggle class="site-cord">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span></span></button>
+    </theme-toggle>
+
     <site-tools>
       {%- comment -%}
         Search — a link to /search/ (the JS-off fallback). search.js upgrades it to an
@@ -39,22 +51,13 @@
         {%- include icons/rss.svg -%}
       </a>
 
-      {%- comment -%}
-        Light or Dark, wired by /assets/scripts/theme-toggle.js (defer). A
-        toggle button: aria-pressed is true while the page is dark, so the
-        label stays "Dark mode" and the state carries the rest. `title` and
-        `aria-label` both, like every icon-only control here: one names it
-        for a screen reader, the other is the tooltip, which the script keeps
-        current ("Switch to light" or "Switch to dark").
-
-        [WARNING] Search's title is replaced at runtime by search.js, which
-        writes the platform's own shortcut. Do not hardcode a better one.
-      {%- endcomment -%}
-      <theme-toggle>
-        <button class="icon-button theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
-          {%- include icons/sun-moon.svg -%}
-        </button>
-      </theme-toggle>
+      {%- comment -%} Twitter, from the same entry the footer's row reads in _data/nav.yaml. {%- endcomment -%}
+      {%- assign twitter = site.data.nav.social | where: "icon", "twitter" | first -%}
+      {%- if twitter -%}
+      <a class="icon-button site-twitter" href="{{ twitter.url }}" aria-label="{{ twitter.title }}" title="{{ twitter.title }}">
+        {%- include icons/twitter.svg -%}
+      </a>
+      {%- endif -%}
     </site-tools>
   </site-menu>
 </header>
