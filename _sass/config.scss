@@ -140,6 +140,9 @@
                                         = 977px  ← article + its sidenote
                                         + 47px breathing room
                                         = 1024px (64rem)
+                                      (The 1024 was set by those sums in 2026-07. The gap is
+                                      80px since 2026-11-28, for the column line; the notes
+                                      shrink to fit, as they always could.)
 
                                       WHY THE ARTICLE IS NOT CENTERED ANY MORE. It was, and that
                                       is exactly why the width was 1296px: a centered column has
@@ -261,7 +264,9 @@
 
   /* Tufte sidenotes (Phase 2) — right-margin gutter. See _docs/sidenotes.md. */
   --sidenote-width: 16rem; /* the maximum — notes shrink to fit the margin (base.css) */
-  --sidenote-gap: 3.5rem; /* gap between reading column and sidenote */
+  /* Gap between the reading column and the sidenotes. 5rem since 2026-11-28 (it
+     was 3.5rem), so the column line in its middle has room either side. */
+  --sidenote-gap: 5rem;
   /* The column line (chrome.scss) stands in the middle of that gap, so the prose
      and the notes keep the same air either side of it. */
   --column-line: calc(var(--measure) + var(--sidenote-gap) / 2);

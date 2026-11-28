@@ -432,6 +432,10 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     grid-template-columns: var(--column-line) 1fr;
     column-gap: 0; /* the columns meet on the line itself */
     align-items: center;
+
+    /* Taller than a header needs to be, on purpose (2026-11-28): room for the
+       cord to be pulled down a good way and swung, as on oinam.com. */
+    padding-block: var(--space-l);
   }
 
   site-menu {
@@ -443,17 +447,20 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     grid-area: 1 / 1;
   }
 
+  /* The last word and the first glyph each sit half the sidenote gap from
+     the line, the same air the prose and the notes have. The link's own
+     padding and the button's air round its glyph come off that. */
   site-nav {
     justify-self: end;
-    margin-right: var(--space-2xs);
+    margin-right: calc(var(--sidenote-gap) / 2 - var(--space-2xs));
   }
 
   site-tools {
     grid-area: 1 / 2;
     justify-self: start;
-    /* With the button's own air round its glyph, this puts the first glyph as
-       far past the line as the last word sits before it. */
-    padding-left: var(--space-2xs);
+    padding-left: calc(
+      var(--sidenote-gap) / 2 - (var(--icon-button-size) - var(--icon-glyph-size)) / 2
+    );
   }
 
   /* The line through the header, on every page: from above the top of the
