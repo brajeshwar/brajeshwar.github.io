@@ -109,6 +109,10 @@
   --color-primary-fg: var(--color-gray-900);
   --color-accent: var(--color-gray-100);
   --color-accent-hover: var(--color-gray-300);
+
+  /* The theme cord's knob (chrome.scss), lit up in the dark: the end of the
+     ramp, not the softened gray the light mode uses (2026-11-28). */
+  --cord-knob-ink: var(--color-gray-50);
 }
 
 :root[data-theme='dark'] {

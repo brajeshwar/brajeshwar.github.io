@@ -1008,10 +1008,14 @@ footer {
   outline-offset: 2px;
 }
 
-/* Each tone is taken a third of the way toward the page, so the knob is
-   softer than the text in either mode. */
+/* In light mode each tone is taken a third of the way toward the page, so
+   the knob is softer than the text. In dark mode it is lit to the end of the
+   ramp instead (--cord-knob-ink, themes.scss), since softened it read gray. */
 .site-cord button > span {
-  --knob-ink: color-mix(in oklab, var(--text-color), var(--bg-color-lower) 33%);
+  --knob-ink: var(
+    --cord-knob-ink,
+    color-mix(in oklab, var(--text-color), var(--bg-color-lower) 33%)
+  );
 
   box-sizing: border-box;
   width: 7px;
