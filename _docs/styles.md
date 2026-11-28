@@ -293,52 +293,37 @@ Voice lives in type, not ornament. Identity comes from typographic spacing and r
 
 # 4. Icons
 
-Recommendation: [Lucide](https://lucide.dev) — adopt it, don't hand-draw icons.
+**Every icon is [Phosphor](https://phosphoricons.com), regular weight** (2026-11-28: every Oinam
+product and asset uses Phosphor icons). Version 2.1.1, MIT; the license is
+`_includes/icons/LICENSE-phosphor.txt`. The copy to take them from is Oinam UI's, at
+<https://oinam.dev/ui/icons/>, whose `icons.md` sets the rules and whose `icons.json` finds an
+icon by meaning.
 
-Why Lucide: MIT-licensed (free, no attribution required), ~1,600 icons, actively maintained.
-It's the community continuation of Feather — and the site's existing header search icon is
-already a Feather/Lucide-style stroke SVG (24×24, `fill="none"`, `stroke="currentColor"`,
-`stroke-width="2"`, round caps/joins), so adopting Lucide *standardises what's already here*
-rather than introducing a new look. The thin, monochrome stroke style fits the monotone,
-text-first design exactly.
+- **Regular on every screen.** Fill only for a state that is on; bold and duotone are for
+  assets such as social cards. One weight per screen.
+- **Inline, never linked.** One file per icon in `_includes/icons/`, pulled in with
+  `{% include icons/rss.svg %}`, or by name from data, as the footer does over `_data/nav.yaml`
+  `social`. No icon font, no sprite, no `<img>`: each costs a request and loses `currentColor`.
+- **Phosphor's markup, untouched:** `viewBox="0 0 256 256"`, `fill="currentColor"`, sized
+  `1.25em` in the file and by the site's icon CSS on top. Never a color of its own.
+- **`aria-hidden="true"`** on every icon; an icon-only link or button carries the `aria-label`.
+- **The site's file names stay**, so the includes and `nav.yaml` did not change:
 
-Icons are inlined as plain text — no HTTP request. Paste the raw `<svg>` markup directly into
-the template (as with `brajeshwar-logo.svg`). Because it uses `stroke="currentColor"`, each
-icon inherits the surrounding text color — so it follows theme, palette, and accent for
-free, and costs zero extra requests and a few hundred bytes each. No icon font, no sprite
-sheet, no `<img>`.
+  | file | Phosphor | | file | Phosphor |
+  |---|---|---|---|---|
+  | `search` | `magnifying-glass` | | `openai` | `open-ai-logo` |
+  | `rss` | `rss` | | `markdown` | `markdown-logo` |
+  | `twitter` | `x-logo` | | `pdf` | `file-pdf` |
+  | `github` | `github-logo` | | `shuffle` | `shuffle` |
+  | `mastodon` | `mastodon-logo` | | `audio` | `waveform` |
+  | `instagram` | `instagram-logo` | | `video` | `play-circle` |
+  | `memos` | `chat-text` | | `external` | `arrow-up-right` |
 
-The pattern in use (Jekyll) is one file per icon in `_includes/icons/` (e.g.
-`_includes/icons/rss.svg`). Pull in a fixed one with `{% include icons/rss.svg %}`, or a
-data-driven one with a variable: `{% assign f = "icons/" | append: item.icon | append: ".svg" %}{% include {{ f }} %}`
-(the footer does this over `_data/nav.yaml` `social`). Add `aria-hidden="true"` for decorative
-icons, or `title`/`aria-label` on the link when the icon is the only label.
-
-Do not switch to an icon webfont or a remote sprite — both add a request and break the
-"inline, currentColor, zero-fetch" rule above (see [`design.md`](design.md) → *Performance budget*).
-
-### Brand / social icons — Simple Icons
-Lucide has no brand icons (they were removed). For social/brand glyphs use
-[Simple Icons](https://simpleicons.org) (CC0 — public domain). Fetch the path, set
-`fill="currentColor"`, 24×24 viewBox, and save into `_includes/icons/`. The footer social row
-uses Simple Icons for rss, twitter (the "x" glyph), github, mastodon, instagram; oinam
-and memos have no brand icon, so they're small hand-authored filled glyphs (an "O" ring and a
-notes bubble) kept in the same filled style for a consistent row.
-
-### One filled family (header + footer)
-All chrome icons are filled, `currentColor`, 20px, and live in `_includes/icons/`, so the
-header and footer read as one set:
-- Brand/social (footer): Simple Icons — `rss`, `twitter` (the "x" glyph), `github`,
-  `mastodon`, `instagram`.
-- Hand-authored filled (no brand equivalent): `oinam` (an "O" ring), `memos` (a notes
-  bubble), `search` (a filled magnifier — the earlier stroke one read too thin), `theme` (a
-  filled contrast circle — replaced a busy circle-with-dots).
-- Shared: the header and footer RSS are the same file (`icons/rss.svg`).
-
-The header search/theme were previously thin stroke (Lucide-style) outlines; they're now filled
-to match the footer at Brajeshwar's request. If a *new* UI glyph is ever needed and no brand
-version exists, prefer a filled treatment consistent with this set (Lucide/Tabler/Heroicons/
-Phosphor are fine sources to trace a filled shape from — all MIT).
+  Back to Top's arrow is `arrow-up`, inline in `assets/scripts/back-to-top.js`.
+- **One exception: `claude`.** Phosphor has no Claude mark, and the rule is not to draw one, so
+  the old glyph stays until Oinam UI draws one (it would live in its `icons/oinam/`).
+- **Not icons:** the drawings on /own/ (`_includes/own/`) are illustrations of the things
+  themselves, and the logo is the logo.
 
 ---
 

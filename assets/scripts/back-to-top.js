@@ -52,12 +52,13 @@
   link.setAttribute('aria-label', 'Back to top');
   link.title = 'Back to top';
   /* Inline SVG rather than an arrow glyph: a character renders at wildly
-     different weights across the font stacks the reader can choose here. */
+     different weights across the font stacks the reader can choose here.
+     Phosphor's arrow-up, regular, like every icon on the site. */
   link.innerHTML =
     '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" ' +
-    'viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' +
-    '<path d="M12 4.5a1 1 0 0 1 .7.3l6 6a1 1 0 1 1-1.4 1.4L13 7.9V19a1 1 0 1 1-2 0V7.9' +
-    'l-4.3 4.3a1 1 0 0 1-1.4-1.4l6-6a1 1 0 0 1 .7-.3Z"/></svg>';
+    'viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">' +
+    '<path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31' +
+    'L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg>';
 
   row.appendChild(link);
   /* Inside <main> on a post, since .post-nav lives there. `position: sticky`
