@@ -48,8 +48,8 @@ In early 2003, I resigned from a very lucrative job and started freelancing full
 2005 · Founder
 
 <figure class="timeline-figure">
-  <img src="/static/2006/oinam-software-team.webp"
-  alt="Oinam Software Team" width="600" height="450" loading="lazy" decoding="async">
+  <a href="https://albums.oinam.com/album/oinam-software-2003-2006/"><img src="/static/2006/oinam-software-team.webp"
+  alt="Oinam Software Team" width="600" height="450" loading="lazy" decoding="async"></a>
   <figcaption>Oinam Software Team acquired by Mixercast.</figcaption>
 </figure>
 
