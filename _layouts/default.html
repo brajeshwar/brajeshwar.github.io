@@ -143,9 +143,13 @@
 {%- endcomment -%}
 <script defer src="{{ '/assets/scripts/keys.js' | relative_url }}" data-help="{{ '/assets/scripts/keys-help.js' | relative_url }}" data-home="{{ '/' | relative_url }}" data-random="{{ '/random/' | relative_url }}"></script>
 {%- comment -%}
-  NO ANALYTICS SCRIPT, AND NOTHING TO ADD HERE. Measurement is Cloudflare's,
-  taken server-side at the edge from requests this site already makes — so it
-  costs the reader nothing, cannot be blocked, and needs no markup. Settled
+  NO ANALYTICS SCRIPT IN THIS FILE, AND NOTHING TO ADD HERE. Measurement is
+  Cloudflare's, in two parts, neither in this repository. Its edge analytics
+  count requests at the edge, with no markup. And Cloudflare's Web Analytics
+  is switched on for the brajeshwar.com domain, so Cloudflare itself inserts
+  ONE beacon (static.cloudflareinsights.com) into every page on the way out,
+  for real browsers only: a plain curl never sees it, a browser always does
+  (checked 2026-11-28, one beacon per page, this domain's own token). Settled
   2026-07-31: "Remove oinam.net analytics. We will stick to Cloudflare."
 
   History, because this has moved twice and the reasoning is easy to lose:
@@ -156,15 +160,15 @@
     <script defer src="https://analytics.oinam.net/script.js"
             data-website-id="7cc63f26-aabf-4814-88c9-9c3e29f1c783"></script>
 
-  [WARNING] DO NOT "improve" this by adding Cloudflare WEB Analytics. That is a
-  different product from the edge analytics we now rely on, and it is the
-  wrong trade twice over. Its beacon loads from static.cloudflareinsights.com
-  — a separate hostname, so it costs the same DNS lookup and TLS handshake
-  Umami did, buying nothing. And it is on standard tracker blocklists:
+  [WARNING] DO NOT add Cloudflare's Web Analytics snippet here as well: Cloudflare
+  already inserts it, and a second copy would count every visit twice. And
+  know its limits. Its beacon loads from static.cloudflareinsights.com
+  — a separate hostname, so it costs the reader a DNS lookup and a TLS
+  handshake, as Umami did. And it is on standard tracker blocklists:
   measured 2026-07-31, that host does not resolve on Brajeshwar's own DNS
-  while cloudflare.com does, so it would record nothing for exactly the
-  readers most likely to visit. Edge analytics has no such failure mode
-  because there is no client request to block.
+  while cloudflare.com does, so it records nothing for exactly the readers
+  most likely to visit. Edge analytics has no such failure mode because there
+  is no client request to block; for counting, trust it over Web Analytics.
 
   If richer per-visit data is ever wanted, the option that does not add an
   origin is to PROXY a self-hosted beacon through this domain — Cloudflare
