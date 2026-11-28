@@ -237,8 +237,13 @@ iframe {
 
    Scoped to `main`. A bare `iframe { width: 100cqi }` would resolve against
    the VIEWPORT anywhere outside a container, which is the full-bleed this
-   avoids everywhere else. */
-main :where(iframe, video) {
+   avoids everywhere else.
+
+   A video floated with `.left` or `.right` stays out of it and keeps its
+   width attribute (2026-11-28). Stretched to the band, the one in
+   /2025/slow-is-smooth-smooth-is-fast/ floated 1024px wide inside the 665px
+   measure, ran off the left edge, and stood taller than the screen. */
+main :where(iframe, video):not(.left, .right) {
   margin-inline: 0;
   width: 100cqi;
   max-width: 100cqi;
@@ -811,6 +816,16 @@ img.right,
 video.right {
   float: right;
   margin: 0 0 var(--space-s) var(--space-s);
+}
+
+/* On a phone a floated 300px video leaves the text a column one word wide,
+   so it stops floating and stands in the flow, at its own width. */
+@media (max-width: bp.$small) {
+  video.left,
+  video.right {
+    float: none;
+    margin: 0 0 var(--space-s);
+  }
 }
 
 figure {
