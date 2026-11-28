@@ -416,12 +416,54 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     transition: background-color 500ms ease-in-out;
   }
 
-  /* Quotes and captions still run the band, and take the page's own color so
-     the line passes behind them the way it passes behind a picture. Same fade
-     as <body>, or they would change color a beat ahead of the page. */
+  /* Everything that is read stays in the column: a quote, which broke out to
+     the band where there were no sidenotes (post.scss), and a caption, which
+     ran as wide as its picture. Only pictures, videos and galleries go past
+     the line. */
   #{$lined} main :is(blockquote, figcaption) {
-    background-color: var(--bg-color-lower);
-    transition: background-color 500ms ease-in-out;
+    max-width: var(--measure);
+  }
+
+  /* PREV and NEXT keep to the column too, under the article they belong to. */
+  #{$lined} .post-nav {
+    max-width: var(--measure);
+  }
+
+  /* "Open in" leaves the date's row for the gutter: flush to the left of it,
+     just past the line, and centered on the title's first line. The title is
+     the article's first child, so its first line's middle is half its line
+     height down; the bar is one icon button tall. The page layout writes the
+     title inside .page-head instead, so there the row is the anchor. */
+  #{$lined} :is(article.post, article.page .page-head) {
+    position: relative;
+  }
+
+  /* A page's title carries the browser's own top margin for an h1, 0.67em,
+     inside .page-head, which would set the bar that much too high. The row
+     takes the margin instead, so the title is its first line, as on a post. */
+  #{$lined} article.page .page-head {
+    margin-top: calc(0.67 * var(--step-3));
+  }
+
+  #{$lined} article.page .page-head .page-title {
+    margin-top: 0;
+  }
+
+  #{$lined} :is(article.post, article.page .page-head) .page-actions {
+    position: absolute;
+    top: calc((var(--step-3) * var(--scale-small) - var(--icon-button-size)) / 2);
+    left: calc(var(--column-line) + var(--sidenote-gap) / 2);
+    width: max-content; /* past its containing block's edge, it would shrink to nothing */
+    margin: 0;
+  }
+
+  /* With four buttons (a page with a PDF) the bar is wider than the gutter
+     until the band reaches its full 1024px. Short of that the words "Open in"
+     go; each button's own label still says it. */
+  @container main (width < 1024px) {
+    #{$lined} .page-actions__label {
+      display: none;
+    }
   }
 
   /* The header becomes two columns that meet on the line: the logo and the
