@@ -427,6 +427,16 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     max-width: var(--measure);
   }
 
+  /* That frees the band's right end on the bar's row, so Back to Top settles
+     there, its middle on the bar's middle, rather than a row above it. The
+     bar is its links' padding plus one line of its text (post.scss); pulling
+     the arrow's row down by half of each lines the two up. */
+  #{$lined} main > .back-to-top-row:has(+ .post-nav) {
+    margin-bottom: calc(
+      -1 * (var(--icon-button-size) + 2 * var(--space-2xs) + var(--step--1) * var(--scale)) / 2
+    );
+  }
+
   /* "Open in" leaves the date's row for the gutter: flush to the left of it,
      just past the line, and centered on the title's first line. The title is
      the article's first child, so its first line's middle is half its line
