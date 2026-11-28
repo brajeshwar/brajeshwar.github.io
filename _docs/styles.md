@@ -184,7 +184,7 @@ hover state, which out-reads an ordinary border.
 
 [WARNING] **Only those two may use `--rule-strong`.** The point is that they outrank every other
 border by exactly one tier; a third user starts eroding that. Note `chrome.scss` still uses
-plain `--rule` for the search-result separator and the search field, which is correct.
+plain `--rule` for the search-result separator, which is correct.
 
 [WARNING] **Measuring an `oklch()` color with alpha needs a canvas.** `getComputedStyle().color` now
 returns `oklch(…)` rather than `rgb(…)` in Chrome, so the usual trick of parsing the computed

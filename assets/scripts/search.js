@@ -199,9 +199,6 @@
     var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
     trigger.title = 'Search (' + (isMac ? '\u2318K' : 'Ctrl K') + ' or /)';
 
-    var hint = root.querySelector('.site-search__hint');
-    if (hint && !isMac) hint.textContent = 'Ctrl K';
-
     trigger.addEventListener('click', function (e) {
       e.preventDefault();
       open();

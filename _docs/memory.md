@@ -16,8 +16,8 @@ stopped updating.
   (`--column-line`) runs just past it, from the top of the window to the footer's rule, on every
   page but Archives, Film, Books, Own, and Devices. Everything read keeps left of it; sidenotes,
   the home sidebar, and wide pictures go past it.
-- The header: the logo and nav before the line, and past it one tool, search, drawn as a field
-  with ⌘K. RSS and Twitter are in the footer.
+- The header: the logo and nav before the line, and past it one tool, the search icon, which
+  opens the ⌘K palette and loads Pagefind only then. RSS and Twitter are in the footer.
 - Light and dark is a pull cord hanging on the line (`theme-cord.js` moves it,
   `theme-toggle.js` owns the theme): a press or a pull flips it, and a whisper says what changed.
   It steps round three: the system's opposite, the system's own mode pinned, and following

@@ -31,11 +31,11 @@ even that loads on first open (Option 1). Measured for this site (~1,480 pages, 
 
 ## How it works — in-place ⌘K command palette
 The markup (`_includes/header.html`) is a `<site-search>` holding an `a.site-search__trigger`,
-a real link to `/search/` that is the JS-off fallback. Since 2026-11-28 it is drawn as a
-search field, a pill with the glyph, the word "Search", and a `kbd.site-search__hint` (⌘K, or
-Ctrl K off a Mac, set by JS; hidden with scripting off). It is the header's only tool, and on
-a header 600px or narrower it folds to the glyph in a circle. It is a link and not an input,
-so nothing loads until it is opened. Beside it are a `.site-search__backdrop` and a
+a real link to `/search/` that is the JS-off fallback, drawn as the search glyph alone: the
+header's only tool. Its title names the shortcuts (⌘K, or Ctrl K off a Mac, and `/`), set by
+JS. A field-shaped pill was tried on 2026-11-28 and dropped the same day: the trigger only
+opens the palette, so a field promised an input it was not. Nothing loads until it is opened.
+Beside it are a `.site-search__backdrop` and a
 `.site-search__panel > #header-search`, both `hidden`. Inside the panel sit three mount
 points, `#header-search-input`, `#header-search-summary`, and `#header-search-results`, one
 per Modular UI component.

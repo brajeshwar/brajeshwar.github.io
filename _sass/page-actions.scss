@@ -94,8 +94,8 @@
 
 /* Each button is an `.icon-button`: a 32px circle round a --icon-glyph-size
    glyph, the same whether it is a link or a button, so its resets for border,
-   background, cursor, and underline are all here. The bar is its only user;
-   the header's icons wore it until search became a field. */
+   background, cursor, and underline are all here. The header's search wears
+   it too, in the icons' color (chrome.scss). */
 .icon-button {
   display: inline-flex;
   align-items: center;

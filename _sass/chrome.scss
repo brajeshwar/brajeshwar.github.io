@@ -278,9 +278,9 @@ site-tools svg {
     grid-area: 1 / 1;
   }
 
-  /* The last word and the search field each sit half the sidenote gap from
-     the line, the same air the prose and the notes have. The link's own
-     padding comes off that. */
+  /* The last word and the search glyph each sit half the sidenote gap from
+     the line, the same air the prose and the notes have. The link's padding
+     and the air round the glyph come off that. */
   site-nav {
     justify-self: end;
     margin-right: calc(var(--sidenote-gap) / 2 - var(--space-2xs));
@@ -289,7 +289,9 @@ site-tools svg {
   site-tools {
     grid-area: 1 / 2;
     justify-self: start;
-    padding-left: calc(var(--sidenote-gap) / 2);
+    padding-left: calc(
+      var(--sidenote-gap) / 2 - (var(--icon-button-size) - var(--icon-glyph-size)) / 2
+    );
   }
 
   /* The line through the header, on every page: from above the top of the
@@ -549,74 +551,6 @@ site-tools::before {
 site-search {
   display: inline-flex;
   align-items: center;
-}
-
-/* The trigger, drawn as a search field: a pill holding the glyph, the word,
-   and the shortcut, in the icons' quiet color and the rule's hairline. It is
-   a link, not an input, so nothing loads until it is opened. */
-.site-search__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  height: var(--icon-button-size);
-  padding: 0 var(--space-3xs) 0 var(--space-xs);
-
-  border: var(--border-size) var(--border-style) var(--rule);
-  border-radius: 999px;
-  background: var(--bg-color-lower);
-  color: var(--icon-color);
-  font-size: var(--step--1);
-  text-decoration: none;
-  transition:
-    color var(--transition-duration) ease,
-    border-color var(--transition-duration) ease;
-}
-
-.site-search__trigger:hover,
-.site-search__trigger:focus-visible {
-  border-color: var(--text-color-lower);
-  color: var(--icon-color-hover);
-  text-decoration: none;
-}
-
-.site-search__word {
-  padding-right: var(--space-l);
-  color: var(--text-color-lower);
-}
-
-.site-search__hint {
-  padding: 0 var(--space-3xs);
-  border: var(--border-size) var(--border-style) var(--rule);
-  border-radius: 999px;
-  color: var(--text-color-lower);
-  font-family: inherit;
-  font-size: var(--step--2);
-  line-height: 1.6;
-}
-
-/* The shortcut works only while scripts run, so it is shown only then. */
-@media (scripting: none) {
-  .site-search__hint {
-    display: none;
-  }
-
-  .site-search__word {
-    padding-right: var(--space-xs);
-  }
-}
-
-/* A narrow header has room for the glyph only: the pill folds to a circle. */
-@media (max-width: 600px) {
-  .site-search__trigger {
-    justify-content: center;
-    width: var(--icon-button-size);
-    padding: 0;
-  }
-
-  .site-search__word,
-  .site-search__hint {
-    display: none;
-  }
 }
 
 /* The palette: centered over the page, and Pagefind's results themed with

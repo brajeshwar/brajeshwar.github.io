@@ -30,18 +30,13 @@
 
     <site-tools>
       {%- comment -%}
-        Search, drawn as a field: the glyph, the word, and the shortcut. It is
-        a link to /search/, which is the whole of it with scripting off.
-        search.js turns a click into the in-place palette, and loads Pagefind
-        only when it opens. The shortcut shows only while scripts run, since
-        that is when it works, and search.js names Ctrl K off a Mac. On a
-        narrow header it folds to the glyph alone. See _docs/search.md.
+        Search: a link to /search/, which is the whole of it with scripting
+        off. search.js turns a click, ⌘K, or / into the in-place palette, and
+        loads Pagefind only when it first opens. See _docs/search.md.
       {%- endcomment -%}
       <site-search>
-        <a class="site-search__trigger" href="/search/" aria-label="Search" title="Search (⌘K)" aria-expanded="false" aria-controls="site-search-panel">
+        <a class="icon-button site-search__trigger" href="/search/" aria-label="Search" title="Search (⌘K)" aria-expanded="false" aria-controls="site-search-panel">
           {%- include icons/search.svg -%}
-          <span class="site-search__word" aria-hidden="true">Search</span>
-          <kbd class="site-search__hint" aria-hidden="true">⌘K</kbd>
         </a>
         <div class="site-search__backdrop" hidden></div>
         <div class="site-search__panel" id="site-search-panel" role="dialog" aria-label="Search" hidden>
