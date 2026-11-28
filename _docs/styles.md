@@ -127,8 +127,8 @@ scale, the light semantic tokens, and one dark mixin applied twice: to `[data-th
 and inside the dark media query to `:root:not([data-theme='light'])`.
 
 - **The toggle** is a pull cord, `<theme-toggle class="site-cord">` (2026-11-28, after the
-  one on oinam.com): a line from the top of the window to a knob between the nav words and
-  the icons, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
+  one on oinam.com): a line from the top of the page, where a 3px dot half above the edge
+  shows as a small half circle it hangs from, to a knob between the nav words and search, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
   `assets/scripts/theme-toggle.js` owns the theme; `assets/scripts/theme-cord.js` makes the
   cord move (press, pull, and a whisper saying what happened), and asks for the next step
   with a `cord:flip` event. There are three: from following the system, a press goes to the

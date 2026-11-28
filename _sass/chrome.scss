@@ -14,7 +14,8 @@ header {
   width: var(--body-width);
   max-width: var(--body-width-max);
   margin: 0 auto var(--space-l);
-  padding: var(--space-s) 0;
+  --header-pad-top: var(--space-s);
+  padding: var(--header-pad-top) 0;
 
   /* The rule sits on the header box, which is the band, so it stops at the
      content's edges. The same --rule and 1px as the column line and the
@@ -32,8 +33,11 @@ header {
 }
 
 /* Menu cluster: nav links + tool icons. */
+/* As tall as the header's row, so the cord in it starts at the row's top,
+   a known --header-pad-top below the top of the page. */
 site-menu {
   display: flex;
+  align-self: stretch;
   align-items: center;
   gap: var(--space-2xs);
 }
@@ -200,7 +204,8 @@ site-tools svg {
 
     flex-wrap: nowrap;
     gap: var(--space-3xs);
-    padding: var(--space-2xs) 0;
+    --header-pad-top: var(--space-2xs);
+    padding: var(--header-pad-top) 0;
     margin-bottom: var(--space-m);
   }
 
@@ -335,15 +340,19 @@ site-tools svg {
   }
 }
 
-/* The cord itself, up past the top of the window, so it always starts at the
-   edge however far the page is scrolled. */
-.site-cord::before {
+/* Where the cord hangs from: a dot at the top of the page, half of it above
+   the edge, so what shows is a small half circle. It stays put while the
+   knob is pulled; theme-cord.js moves only the button. */
+.site-cord::after {
   content: '';
   position: absolute;
-  top: -100vh;
-  bottom: calc(50% - var(--cord-baseline) + var(--cord-knob));
-  left: 0;
-  width: 1px;
+  top: calc(-1 * var(--header-pad-top));
+  left: -1px;
+  width: 3px;
+  height: 3px;
+  translate: 0 -50%;
+
+  border-radius: 50%;
   background: var(--text-color-lower);
 }
 
@@ -364,9 +373,8 @@ site-tools svg {
     margin: 0;
   }
 
-  .site-cord::before {
-    top: 0;
-    bottom: 0;
+  .site-cord::after {
+    top: 100vh;
   }
 }
 
@@ -390,6 +398,20 @@ site-tools svg {
   font-size: inherit;
   cursor: grab;
   touch-action: none;
+}
+
+/* The cord itself: up from the knob, past the top of the page, so it moves
+   with the knob and never shows a gap. It takes no pointer, or a 1px line the
+   height of two windows would be part of the button. */
+.site-cord button::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 200vh;
+  background: var(--text-color-lower);
+  pointer-events: none;
 }
 
 @media (min-width: bp.$large) {
