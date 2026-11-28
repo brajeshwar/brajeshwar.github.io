@@ -29,7 +29,7 @@ Gzip is per file at `-9`. "Pages" is out of the 1,485 built pages that carry the
 | Script | Source | Shipped (min) | Gzipped | Loaded on |
 |---|---:|---:|---:|---|
 | `theme-toggle.js` | 2.6 KB | 1.1 KB | 0.5 KB | every page (Light/Dark; replaced the 4.3 KB `appearance.js` panel, 2026-11-15) |
-| `theme-cord.js` | 11.1 KB | 4.3 KB | 1.9 KB | every page (the pull cord's press, pull, swing and whisper, 2026-11-28; measured by `esbuild --minify` alone) |
+| `theme-cord.js` | 6.0 KB | 2.2 KB | 1.0 KB | every page (the pull cord's press, pull, and whisper, 2026-11-28; measured by `esbuild --minify` alone) |
 | `search.js` | 9.1 KB | 3.0 KB | 1.3 KB | every page (⌘K palette, `/`, **and the `/search/` page**) |
 | `keys.js` | 4.8 KB | 1.8 KB | 0.9 KB | every page (single-key shortcuts: `h` `r` `a` `d` `w` `s` `g g` `Shift+G` `t` `?`, 2026-11-15) |
 | `keys-help.js` | 3.3 KB | 1.6 KB | 0.8 KB | **on demand**, the first time `?` is pressed; its URL rides on `keys.js`'s `data-help` so the hash step rewrites it |
@@ -39,7 +39,7 @@ Gzip is per file at `-9`. "Pages" is out of the 1,485 built pages that carry the
 | `strip-nav.js` | 6.7 KB | 1.3 KB | 0.7 KB | **2 pages** with a Books/Album strip |
 | `random.js` | 2.2 KB | 0.3 KB | 0.3 KB | `/random/` only |
 
-**All seven** are 40.1 KB of source and **11.8 KB shipped, 4.3 KB gzipped** (15.2 and 5.2 before the toggle replaced the panel). Those totals are from 2026-11-15; `theme-cord.js` adds 4.3 KB shipped, 1.9 KB gzipped, to every page. Most of the source
+**All seven** are 40.1 KB of source and **11.8 KB shipped, 4.3 KB gzipped** (15.2 and 5.2 before the toggle replaced the panel). Those totals are from 2026-11-15; `theme-cord.js` adds 2.2 KB shipped, 1.0 KB gzipped, to every page. Most of the source
 is comment prose, which minifies to nothing. No page loads them all: the home page loads four
 (`theme-toggle`, `search`, `strip-nav`, `back-to-top`), a typical post three to five. Beyond those
 files, every page carries one inline script, the no-flash snippet in `default.html` (about

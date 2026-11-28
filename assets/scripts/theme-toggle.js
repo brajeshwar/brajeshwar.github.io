@@ -10,8 +10,7 @@
  * system goes next.
  *
  * The button is the knob of a pull cord. theme-cord.js makes it move, and
- * asks for a change with two events on <theme-toggle>: `cord:flip` for the
- * other mode, `cord:system` to follow the system again.
+ * asks for the other mode with a `cord:flip` event on <theme-toggle>.
  *
  * With JavaScript off the cord is hidden (chrome.scss) and the page simply
  * follows the system.
@@ -59,9 +58,6 @@
 
     button.addEventListener('click', flip);
     button.parentElement.addEventListener('cord:flip', flip);
-    button.parentElement.addEventListener('cord:system', function () {
-      choose(systemMode());
-    });
     system.addEventListener('change', show);
     show();
 

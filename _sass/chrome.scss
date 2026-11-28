@@ -950,37 +950,13 @@ footer {
   }
 }
 
-/* A swing bends the cord like a rubber band: theme-cord.js draws it as a
-   curve from the top of the window to the knob, and the straight cord
-   steps aside until it hangs still again. */
-.site-cord.is-bending::before {
-  display: none;
-}
-
-.site-cord__bend {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  overflow: visible;
-  pointer-events: none;
-  fill: none;
-  stroke: var(--text-color-lower);
-  stroke-width: 1px;
-}
-
-.site-cord:not(.is-bending) .site-cord__bend {
-  display: none;
-}
-
 /* The knob, inside a button wide enough to find with a finger, as wide as the
-   gap it hangs in. It hangs from its top, so as the cord bends it turns about
-   there. */
+   gap it hangs in. */
 .site-cord button {
   position: absolute;
   top: calc(50% + var(--cord-baseline) - var(--cord-knob));
   left: 50%;
   translate: -50% 0;
-  transform-origin: 50% 0;
 
   display: grid;
   justify-items: center;
@@ -1029,8 +1005,8 @@ footer {
     0 1px 2px color-mix(in oklab, var(--text-color) 23%, transparent);
 }
 
-/* The whisper: a few words saying what a pull or a swing just did, and once a
-   visit that the knob can be pulled. theme-cord.js makes it and fades it. It
+/* The whisper: a few words saying what a press or a pull just did.
+   theme-cord.js makes it and fades it. It
    never takes a click or moves the page. From 1024px it sits past the line,
    just above the header's rule; on a narrow header there is no room above
    the rule, so it hangs just under it, centered on the cord. */

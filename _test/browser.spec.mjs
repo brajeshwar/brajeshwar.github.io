@@ -76,6 +76,31 @@ test('theme: toggling back to the system forgets the choice', async ({ page }) =
   await expect.poll(() => isDark(page)).toBe(true);
 });
 
+test('theme: a pull down flips the mode, a drag sideways does not', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const html = page.locator('html');
+  const knob = await page.getByRole('button', { name: 'Dark mode' }).boundingBox();
+  const x = knob.x + knob.width / 2;
+  const y = knob.y + knob.height / 2;
+  const drag = async (dx, dy) => {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 5 });
+    await page.mouse.up();
+  };
+
+  await drag(0, 30);
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  // The click the browser sends after the pull must not flip it back.
+  await page.waitForTimeout(100);
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+
+  await drag(40, 0);
+  await page.waitForTimeout(100);
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('theme: settings from the old appearance panel are cleared', async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
