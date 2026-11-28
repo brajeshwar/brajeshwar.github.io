@@ -301,13 +301,13 @@ h1 {
    pulls them back to a normal colour rather than actually crushing
    them.
 
-   The size steps DOWN to --step-2. Uppercase at --step-3 set the
-   longer titles ("Genghis Khan and the Making of the Modern World")
-   over three lines, because caps run about 12% wider than the
-   lowercase the scale was tuned for. */
+   The size is --step-3, one step above h2, so a title outranks the
+   headings under it: about twice the body text. It sat at --step-2,
+   level with h2, while uppercase Geist set the longer titles over
+   three lines; the condensed heading face (2026-11-27) ended that. */
 .page-title {
   font-weight: var(--font-weight-light);
-  font-size: var(--step-2);
+  font-size: var(--step-3);
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
