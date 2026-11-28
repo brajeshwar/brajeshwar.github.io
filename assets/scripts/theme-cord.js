@@ -46,6 +46,9 @@
     return Math.max(0, header.getBoundingClientRect().bottom - knob.getBoundingClientRect().bottom);
   }
 
+  // The button is centered on the cord by its CSS `translate: -50% 0`, so a
+  // pull moves it with that same property, keeping the -50%, rather than
+  // stacking a `transform` on top of it.
   function play(frames, options) {
     if (motion) motion.cancel();
     motion = button.animate(frames, options);
@@ -106,13 +109,13 @@
     var dy = event.clientY - start;
     if (Math.max(Math.abs(dy), Math.abs(event.clientX - startX)) >= STRAY) strayed = true;
     drop = Math.max(0, Math.min(limit, dy));
-    button.style.transform = 'translateY(' + drop + 'px)';
+    button.style.translate = '-50% ' + drop + 'px';
   }
 
   function release() {
     if (start === null) return;
     start = null;
-    button.style.transform = '';
+    button.style.translate = '';
 
     // A hand that moved was a pull, or a drag that went nowhere. Either way
     // the click the browser sends next is not a press, so it is kept from
@@ -130,7 +133,7 @@
       cord.dispatchEvent(new CustomEvent('cord:flip'));
       whisper(said());
     }
-    play([{ transform: 'translateY(' + drop + 'px)' }, { transform: 'none' }], {
+    play([{ translate: '-50% ' + drop + 'px' }, { translate: '-50% 0' }], {
       duration: flips ? 700 : 250,
       easing: flips ? RISE : 'ease-out',
     });
@@ -151,9 +154,9 @@
     }, 0);
     play(
       [
-        { transform: 'none', easing: 'cubic-bezier(0.4, 0, 1, 1)' },
-        { transform: 'translateY(' + reach() + 'px)', offset: 0.22, easing: RISE },
-        { transform: 'none' },
+        { translate: '-50% 0', easing: 'cubic-bezier(0.4, 0, 1, 1)' },
+        { translate: '-50% ' + reach() + 'px', offset: 0.22, easing: RISE },
+        { translate: '-50% 0' },
       ],
       { duration: 900 }
     );
