@@ -103,7 +103,7 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
   --font-body: var(--font-sans);
-  /* Alumni Sans on trial; set this to var(--font-sans) to go back. */
+  /* Headings are Alumni Sans; the face is in fonts.scss. */
   --font-heading: 'Alumni Sans', var(--font-sans);
 
   /* Legacy aliases — keep existing components working. */

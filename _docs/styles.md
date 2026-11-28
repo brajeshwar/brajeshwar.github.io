@@ -44,12 +44,13 @@ nobody notices it load. How that holds, and how to regenerate the files, is in
 The header and footer pin `--font-family-sans-serif`, so they stay sans whatever
 the body face becomes.
 
-**Headings on trial: Alumni Sans (2026-11-27).** `h1` to `h6` take `--font-heading`, set in
-`config.scss` to Alumni Sans, the tall condensed face oinam.com uses for its headings. It loads
-the way Geist does (one ~34 KB file, the same clamp and subset, preloaded, `optional`), and a
-miss draws the headings in Geist. Setting `--font-heading` to `var(--font-sans)` undoes the
-trial; the face, the preload, and the build test's font count (3) go with it if it does not
-stay.
+**Headings: Alumni Sans (2026-11-28).** `h1` to `h6` take `--font-heading`, set in
+`config.scss` to Alumni Sans, the tall condensed face oinam.com uses for its headings, chosen
+after a day's trial beside Fraunces. It loads the way Geist does (one ~34 KB file, the same
+clamp and subset, preloaded, `optional`), and a miss draws the headings in Geist. Page and post
+titles went up to `--step-3` with it, one step above `h2`. A face is never parked in the CSS
+unused: the build test requires every face to be preloaded, so a standby would be a wasted
+download on every page.
 
 **Text size belongs to the browser.** The Kindle-style `[data-text-size]` buttons and the
 `--text-scale` multiplier are gone. The scale is in `rem`, and `body` is `1rem` rather than the
