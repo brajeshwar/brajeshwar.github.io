@@ -185,7 +185,17 @@
           posts do, so this is the normal state here. (It was the album's normal
           state too, once; every feed item now carries a permalink.)
         {%- endcomment -%}
-        {%- if item.url -%}
+        {%- comment -%}
+          A decorative shelf's link still needs a name: its picture is alt=""
+          and it has no caption, so without this it is announced as a bare
+          link (PageSpeed: "Links do not have a discernible name"). The album
+          feed's titles are "Album — IMG_1234.jpeg", so the name is the part
+          before the dash, as "Dubai Pictures" (2026-11-28).
+        {%- endcomment -%}
+        {%- if item.url and include.decorative -%}
+        {%- assign link_name = item.title | split: " — " | first | strip -%}
+        <a class="strip__link" href="{{ href }}" aria-label="{{ link_name }} Pictures">
+        {%- elsif item.url -%}
         <a class="strip__link" href="{{ href }}">
         {%- else -%}
         <span class="strip__link">
