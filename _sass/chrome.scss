@@ -880,11 +880,13 @@ footer {
 .site-cord {
   --cord-knob: 1em;
 
-  /* How far the menu words' baseline sits below the middle of their row, so
-     the knob's bottom can stand on it, level with the words. Measured in the
-     browser, at 1280px and 390px (2026-11-28); 'Geist Fallback' is shaped to
-     Geist's metrics, so it holds before the font arrives too. */
-  --cord-baseline: 0.315em;
+  /* How far below the middle of the menu's row the knob's bottom sits. The
+     words' baseline is 0.315em down, measured at 1280px and 390px
+     (2026-11-28); 'Geist Fallback' is shaped to Geist, so that holds before
+     the font arrives. The knob goes 0.2em lower still: a rounded end set
+     exactly on the baseline looks as if it floats above it, the way round
+     letters overshoot the line in type. */
+  --cord-baseline: calc(0.315em + 0.2em);
 
   position: relative;
   flex: none;
