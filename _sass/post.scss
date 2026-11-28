@@ -389,11 +389,6 @@ photo-cover__desc {
   /* Containing block for the absolutely-centered random button below. */
   position: relative;
 
-  /* The random circle's diameter, declared here rather than on the button so
-     the narrow-screen override at the foot of this file has one place to
-     change it. Sized to sit INSIDE the bar's 46px — see .post-nav__random. */
-  --post-nav-random-size: 38px;
-
   /* Its resting fill. --color-primary straight was too heavy (Brajeshwar,
      2026-07-27: "The Random's button is too dark") — in light mode that is
      gray-900, a near-black disc in a quiet gray bar, which shouts on a page
@@ -525,20 +520,11 @@ photo-cover__desc {
   align-items: center;
   justify-content: center;
 
-  /* 38px inside a 46px bar — 4px of breathing room top and bottom. It fits
-     WITHIN the bar again (2026-07-27): it was briefly 56px and standing proud,
-     which was an attempt to solve by size what was really a contrast problem.
-     Brajeshwar: "The button is still too blended. How about we invert the
-     whole background color … If we do that, we do not need to increase the
-     size above the PREV | NEXT container."
-
-     Right diagnosis. The circle was the bar's own color with a 1px ring, so
-     it had almost nothing to distinguish it and growing it only made a
-     bigger indistinct shape. Size is still doing one job — a comfortable hit
-     target, well past the 24px WCAG 2.5.8 minimum — but it is no longer
-     asked to carry visibility as well. */
-  width: var(--post-nav-random-size);
-  height: var(--post-nav-random-size);
+  /* As tall as the bar, so its ring meets the bar's top and bottom edges
+     and cuts it in two (2026-11-28). It never stands proud of the bar: that
+     was tried at 56px in 2026-07 and only made a bigger, vaguer shape. */
+  height: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
 
   /* INVERTED, and not with new colors. --color-primary / --color-primary-fg
@@ -549,10 +535,11 @@ photo-cover__desc {
      dark, and the accent when a reader has picked one — so there is no
      per-theme rule here and none is needed.
 
-     The ring came back with the lighter disc (2026-11-28): in the bar's own
-     color, so it reads as a gap between the disc and a hovered PREV or NEXT. */
+     The ring came back with the lighter disc (2026-11-28), in the page's own
+     color: with the disc as tall as the bar, it reaches the bar's edges and
+     parts PREV from NEXT like a gap in the bar. */
   background-color: var(--post-nav-random-bg);
-  border: 3px solid var(--bg-color-low);
+  border: 4px solid var(--bg-color-lower);
   box-sizing: border-box;
 
   text-decoration: none;
@@ -604,14 +591,9 @@ photo-cover__desc {
 }
 
 /* ---- Narrow screens ---------------------------------------------
-   The bar gets shorter, so the circle follows it down. 32px is still a
-   comfortable thumb target and well past the 24px WCAG 2.5.8 minimum; it is
-   the PREV/NEXT labels either side that are actually short of room at this
-   width, and every pixel the circle gives back goes to them. */
+   The bar gets shorter and the circle, as tall as the bar, follows it down;
+   it stays well past the 24px WCAG 2.5.8 minimum. The icon steps down too. */
 @media (max-width: bp.$small) {
-  .post-nav {
-    --post-nav-random-size: 32px;
-  }
   .post-nav__random svg {
     width: 16px;
     height: 16px;
