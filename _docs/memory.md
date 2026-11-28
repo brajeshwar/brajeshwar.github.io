@@ -8,7 +8,8 @@
 
 **2026-11-28: the header changed shape.** From 1024px a faint column line (`--column-line`,
 halfway between the reading column and the sidenotes) parts the nav words from the icons, and
-on posts runs from the top of the window to the footer's rule. The light and dark switch is a
+on every page but Archives, Film, Books, Own, and Devices runs from the top of the window to
+the footer's rule, with everything read kept left of it. The light and dark switch is a
 pull cord hanging on that line (`theme-cord.js`; `theme-toggle.js` still owns the theme).
 Twitter joined search and RSS. Headings are Alumni Sans, page and post titles one step up, at
 `--step-3`. See [`styles.md`](styles.md), "Light and dark" and "Families".

@@ -146,9 +146,13 @@ and inside the dark media query to `:root:not([data-theme='light'])`.
   under `@media (scripting: none)`. The cord moves with the Web Animations API, which the
   reduced-motion rule does not reach, as on oinam.com: it moves only when a hand moves it.
 - **The column line** (2026-11-28) stands halfway between the reading column and the
-  sidenotes, `--column-line`, from 1024px. On a post it runs from the top of the window to the
-  footer's rule; elsewhere only through the header, where it parts the nav words from the
-  icons. See "The column line" in `chrome.scss`.
+  sidenotes, `--column-line`, 40px from each (`--sidenote-gap` is 5rem), from 1024px. It runs
+  from the top of the window to the footer's rule on every page except Archives, Film, Books,
+  Own, and Devices, where it stays in the header (`$lined` in `chrome.scss` holds that list).
+  On a lined page everything read stays in the column: titles, quotes, captions, PREV and
+  NEXT, /about/'s timeline, the home page's lists. Pictures, videos, galleries, sidenotes, the
+  home sidebar and "Open in" (in the gutter, centered on the title's first line) go past it.
+  The header there is two columns meeting on the line, and taller, for the cord.
 - **No flash.** The inline snippet in `default.html` sets `data-theme` from storage before
   first paint, and for an explicit mode rewrites `<meta name="color-scheme">`; `base.scss`
   pins `color-scheme` to match. There is no `theme-color` meta, on purpose: written late, it
