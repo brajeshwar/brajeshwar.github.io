@@ -175,8 +175,8 @@
   --border-size-hairline: 0.75px;
   --border-size-small: 3px;
 
-  /* The logo. --logo-inset is the padding that keeps the glyph inside its circular
-     hover fill; it scales with the size at each breakpoint. */
+  /* The logo. --logo-inset is the padding around the glyph inside its box; it
+     scales with the size at each breakpoint. */
   --logo-size: 40px;
   --logo-inset: 2px;
 

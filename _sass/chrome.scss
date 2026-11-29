@@ -79,21 +79,29 @@ site-logo {
   );
 }
 
+/* The logo rests a tone lighter than the text and comes up to the full ink
+   on hover, as oinam.com's mark does, so it reads as the link home it is.
+   The SVG fills with currentColor, so color is the whole of it, and it
+   flips with the mode on its own. */
 site-logo a {
   margin: 0;
   display: inline-block;
-  border-radius: 100%;
 
   width: var(--logo-size);
   height: var(--logo-size);
 
-  /* Inset so the glyph sits inside the hover circle rather than touching its
-     edge. border-box keeps the OUTER size exactly --logo-size, so the header
-     row measurements don't move; only the drawn glyph shrinks. */
+  /* border-box keeps the outer size exactly --logo-size, so the header row
+     does not move; the inset only sets how large the glyph is drawn. */
   box-sizing: border-box;
   padding: var(--logo-inset);
 
-  transition: background-color 0.15s ease;
+  color: var(--text-color-lower);
+  transition: color var(--transition-duration) ease;
+}
+
+site-logo a:hover,
+site-logo a:focus-visible {
+  color: var(--text-color);
 }
 
 /* The glyph fills the link's inset box. The SVG itself says 40 by 40, so a
@@ -103,32 +111,6 @@ site-logo .logo__img {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-/* SVG: .logo__img and .logo__img--path */
-site-logo a .logo__img,
-site-logo a .logo__img--path,
-site-logo a:visited .logo__img,
-site-logo a:visited .logo__img--path {
-  fill: var(--bg-color-high);
-  transition: fill 0.15s ease;
-}
-
-/* Hover/focus: the glyph's own dark fills the circle and the glyph knocks out
-   of it. Both sides are semantic tokens that flip with mode, so dark mode
-   inverts for free — --bg-color-high bridges to --color-primary (near-black in
-   light, near-white in dark) and --bg-color-lower to --color-bg (the reverse).
-   No second rule, no [data-theme] branch. */
-site-logo a:hover,
-site-logo a:focus-visible {
-  background-color: var(--bg-color-high);
-}
-
-site-logo a:hover .logo__img,
-site-logo a:hover .logo__img--path,
-site-logo a:focus-visible .logo__img,
-site-logo a:focus-visible .logo__img--path {
-  fill: var(--bg-color-lower);
 }
 
 /* The nav: plain text links. */
