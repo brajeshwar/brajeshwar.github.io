@@ -92,13 +92,14 @@
   z-index: 1; /* paints over .archive-century */
 
   display: grid;
-  /* 2rem tracks, so the whole strip fits one row in the 1024px band: 26
-     tracks of 32px plus 25 gaps is about 957px of the band's 1002px of
-     content. A new year or a wider track wraps it to two; check the
-     scroll-margin values below if it does. Still clear of the WCAG 2.2
-     24x24 target minimum. */
-  grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
-  gap: var(--space-3xs);
+  /* 1.75rem tracks and a 2px gap, so the strip stays one row from 1024px
+     with years to spare: 30px a year fits 32 in the 971px of the strip at
+     1024, 33 in the band's 1012px. With 2rem tracks and a 5px gap it held
+     only 26, so a 2099 draft under --future already wrapped it (2026-11-29).
+     Still clear of the WCAG 2.2 24x24 target minimum; check the
+     scroll-margin values below if the row count ever changes. */
+  grid-template-columns: repeat(auto-fit, minmax(1.75rem, 1fr));
+  gap: 2px;
 
   /* Opaque: the list scrolls underneath when this is stuck. */
   background: var(--bg-color);
@@ -136,8 +137,8 @@
 }
 
 /* Sticky from tablet up; static on phones. The strip wraps as the band
-   narrows: about one row (42px) at 1024px, two (77px) down to 500px, then
-   three or four (113 to 149px). One or two rows are fine to hold on screen;
+   narrows: one row (42px) down to about 900px, two (74px) down to 500px,
+   then three or four. One or two rows are fine to hold on screen;
    three or four would hold a fifth of a phone permanently, worse than
    scrolling past. At 768px it is still two rows, so that is the cut. */
 @media (min-width: 768px) {
