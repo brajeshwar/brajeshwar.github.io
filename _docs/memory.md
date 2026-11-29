@@ -4,7 +4,7 @@ Where things stand, in a page. Read it first each session and keep it current: w
 here stops being true, change it here, and let the old version go to git or to
 [`archive.md`](archive.md), where the session records live.
 
-## Where we are (2026-11-28)
+## Where we are (2026-11-29)
 
 The site keeps evolving on `main`; every push deploys (guardrail 7: commit freely, push only when
 asked). Start a session with `gh run list`: a failed cron is the only sign that the site has
@@ -17,7 +17,9 @@ stopped updating.
   page but Archives, Film, Books, Own, and Devices. Everything read keeps left of it; sidenotes,
   the home sidebar, and wide pictures go past it.
 - The header: the logo and nav before the line, and past it one tool, the search icon, which
-  opens the ⌘K palette and loads Pagefind only then. RSS and Twitter are in the footer.
+  opens the ⌘K palette and loads Pagefind only then. RSS and Twitter are in the footer. The logo
+  rests a tone lighter than the text and deepens to the full ink on hover, as on oinam.com; the
+  menu marks hover and the current page (`aria-current`) with a 1px underline 0.45em below.
 - Light and dark is a pull cord hanging on the line (`theme-cord.js` moves it,
   `theme-toggle.js` owns the theme): a press or a pull flips it, and a whisper says what changed.
   It steps round three: the system's opposite, the system's own mode pinned, and following
