@@ -298,6 +298,16 @@ timeline, album and home rules it will never use — about 3.3 KB gzip, once a y
 
 Whole site: 50,210 bytes raw, 9,480 gzipped.
 
+**PageSpeed's "render-blocking requests" on `site.<hash>.css` is this trade, and it is
+accepted (2026-11-29).** Lighthouse always loads cold, over a throttled mobile link, so it
+counts the one fetch a reader makes once a year as if it happened on every page, and its
+"estimated savings" figure assumes the critical CSS gets inlined. Its two cures are the two
+choices this site turned down: inlining, which re-sends the bytes on every view, or a
+deferred stylesheet, which paints the page unstyled first (see the comment on the `<link>` in `default.html`). Performance
+scores 99 with the warning in place. Leave it alone unless the stylesheet grows large enough
+that the first visit really suffers; measure it with
+`gzip -c _site/assets/styles/site.css | wc -c`.
+
 ### Two things this makes load-bearing
 
 **1. Cache-busting is not optional.** At `max-age=31536000` the browser does not re-request
