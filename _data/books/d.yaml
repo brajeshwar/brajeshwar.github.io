@@ -1,7 +1,16 @@
+- title: The Da Vinci Code
+  author: Dan Brown
+  url: /2004/cracking-the-da-vinci-code/
+  img: the-da-vinci-code.webp
+
 - title: The Daily Stoic
   author: Ryan Holiday & Stephen Hanselman
   url: /2018/books/
   img: the-daily-stoic.webp
+
+- title: Deception Point
+  author: Dan Brown
+  img: deception-point.webp
 
 - title: Deep Work
   author: Cal Newport
@@ -13,6 +22,11 @@
   url: /2023/books/
   img: the-diary-of-a-young-girl.webp
 
+- title: Digital Fortress
+  author: Dan Brown
+  url: /2004/128-10-93-85-10-128-98-112-6-6-25-126-39-1-68-78/
+  img: digital-fortress.webp
+
 - title: Discipline Is Destiny
   author: Ryan Holiday
   url: /2022/books/
@@ -22,6 +36,11 @@
   author: Joseph Nguyen
   url: /2026/books/
   img: dont-believe-everything-you-think.webp
+
+- title: The Doomsday Conspiracy
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: the-doomsday-conspiracy.webp
 
 - title: Draw to Win
   author: Dan Roam

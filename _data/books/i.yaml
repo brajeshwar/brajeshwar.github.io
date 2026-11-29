@@ -3,6 +3,11 @@
   url: /2020/books/
   img: i-am-malala.webp
 
+- title: If Tomorrow Comes
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: if-tomorrow-comes.webp
+
 - title: Ikigai
   author: Héctor García & Francesc Miralles
   url: /2019/books/
@@ -16,6 +21,10 @@
 - title: Impact Mapping
   author: Gojko Adzic
   url: /2023/books/
+
+- title: Inferno
+  author: Dan Brown
+  img: inferno.webp
 
 - title: The Infinite Game
   author: Simon Sinek

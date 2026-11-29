@@ -40,6 +40,11 @@
   author: Joshua Becker
   url: /2018/books/
 
+- title: The Sky Is Falling
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: the-sky-is-falling.webp
+
 - title: Smartcuts
   author: Shane Snow
   url: /2018/books/
@@ -49,6 +54,11 @@
   author: Cal Newport
   url: /2018/books/
   img: so-good-they-cant-ignore-you.webp
+
+- title: The Stars Shine Down
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: the-stars-shine-down.webp
 
 - title: Start With Why
   author: Simon Sinek
@@ -65,6 +75,11 @@
   url: /2021/the-story-of-my-experiments-with-truth/
   img: mahatma-gandhi.webp
   alt: Mahatma Gandhi
+
+- title: A Stranger in the Mirror
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: a-stranger-in-the-mirror.webp
 
 - title: The Subtle Art of Not Giving a F*ck
   author: Mark Manson

@@ -13,10 +13,20 @@
   url: /2025/books/
   img: meditations.webp
 
+- title: Memories of Midnight
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: memories-of-midnight.webp
+
 - title: Merchants of Doubt
   author: Naomi Oreskes & Erik M. Conway
   url: /2021/books/
   img: merchants-of-doubt.webp
+
+- title: Morning, Noon, and Night
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: morning-noon-and-night.webp
 
 - title: Multipliers
   author: Liz Wiseman & Greg McKeown

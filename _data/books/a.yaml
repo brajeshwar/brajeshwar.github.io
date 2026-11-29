@@ -12,6 +12,10 @@
   url: /2020/books/
   img: the-almanack-of-naval-ravikant.webp
 
+- title: Angels & Demons
+  author: Dan Brown
+  img: angels-and-demons.webp
+
 - title: Anthropause
   author: Stan Cox
   url: /2026/books/
@@ -25,6 +29,11 @@
   author: Jonathan Haidt
   url: /2024/books/
   img: the-anxious-generation.webp
+
+- title: Are You Afraid of the Dark?
+  author: Sidney Sheldon
+  url: /2004/are-you-afraid-of-the-dark/
+  img: are-you-afraid-of-the-dark.webp
 
 - title: The Art of War
   author: Sun Tzu
