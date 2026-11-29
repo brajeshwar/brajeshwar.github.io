@@ -122,9 +122,11 @@ site-nav {
 }
 
 /* Nav labels are in the body text color. Hover, focus, and the current page
-   bring up a 3px underline well below the words, as oinam.com's menu does;
-   the line is there all along in transparent, so it fades in rather than
-   appearing. The current page keeps it, so the menu says where you are. */
+   bring up a 1px underline well below the words, as oinam.com's menu does.
+   The colors are quiet enough that a thin line is all it takes; a 3px one
+   was tried and shouted. The line is there all along in transparent, so it
+   fades in rather than appearing, and the current page keeps it, so the
+   menu says where you are. */
 site-nav a,
 site-nav a:visited {
   padding: var(--space-3xs) var(--space-2xs);
@@ -132,7 +134,7 @@ site-nav a:visited {
   color: var(--text-color);
   text-decoration-line: underline;
   text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.45em;
   transition:
     color var(--transition-duration) ease,
