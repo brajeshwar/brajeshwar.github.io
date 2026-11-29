@@ -340,25 +340,31 @@ site-tools svg {
   background: var(--text-color-lower);
 }
 
-/* Where the cord hangs from: a 3px dot at the top of the page, half of it
-   above the edge, so what shows is a small half circle. It is drawn by
-   site-tools, the cord's neighbor, which never moves, so it stays put while
-   the cord is pulled. site-tools starts at the row's top, and its left edge
-   is the cord's width and margin plus the menu's gap past the cord; from
-   1024px, the column line itself. */
+/* Where the cord hangs from: a 1px line along the top of the page, as long
+   as the knob is tall, darkest where the cord meets it and fading out to
+   either side. It is drawn by site-tools, the cord's neighbor, which never
+   moves, so it stays put while the cord is pulled. site-tools starts at the
+   row's top, and its left edge is the cord's width and margin plus the
+   menu's gap past the cord; from 1024px, the column line itself. The font
+   size is the cord's, so 1em is the knob's height. */
 site-tools::before {
-  --cord-dot: 3px;
+  --cord-base: 1em;
 
   content: '';
   position: absolute;
   top: calc(-1 * var(--header-pad-top));
-  left: calc(-1 * (var(--menu-gap) + var(--space-2xs) + 1px) + (1px - var(--cord-dot)) / 2);
-  width: var(--cord-dot);
-  height: var(--cord-dot);
-  translate: 0 -50%;
+  left: calc(-1 * (var(--menu-gap) + var(--space-2xs) + 1px) + (1px - var(--cord-base)) / 2);
+  width: var(--cord-base);
+  height: 1px;
 
-  border-radius: 50%;
-  background: var(--text-color-lower);
+  font-size: var(--step--1);
+  background: linear-gradient(to right, transparent, var(--text-color-lower), transparent);
+}
+
+@media (max-width: 600px) {
+  site-tools::before {
+    font-size: var(--step--2);
+  }
 }
 
 @media (min-width: bp.$large) {
@@ -388,7 +394,7 @@ site-tools::before {
   }
 
   site-tools::before {
-    left: calc((1px - var(--cord-dot)) / 2);
+    left: calc((1px - var(--cord-base)) / 2);
   }
 }
 
