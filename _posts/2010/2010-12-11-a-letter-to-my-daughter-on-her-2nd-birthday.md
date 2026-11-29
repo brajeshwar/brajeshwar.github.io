@@ -6,7 +6,8 @@ Now that she’s two years old, understanding separation and the very fact that 
 
 Those words used to be something she likes saying, knowing that I’d return home and watch TV together, play around, sing & dance all night, swing in the garden whenever she wants. The last gleeful “Bye Bye” for her was when I left her early this November. She felt it was routine until she realized I was not returning for quite a while.
 
-```
+---
+
 Dear Laaija,
 
 Happy Birthday to you!
@@ -25,4 +26,3 @@ I can give you an excuse for being away from you today, but I won’t. However, 
 
 I love you.
 Papa
-```
