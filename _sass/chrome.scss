@@ -341,14 +341,19 @@ site-tools svg {
 }
 
 /* Where the cord hangs from: a 1px line along the top of the page, as long
-   as the knob is tall, darkest where the cord meets it and fading out to
-   either side. It is drawn by site-tools, the cord's neighbor, which never
-   moves, so it stays put while the cord is pulled. site-tools starts at the
-   row's top, and its left edge is the cord's width and margin plus the
-   menu's gap past the cord; from 1024px, the column line itself. The font
-   size is the cord's, so 1em is the knob's height. */
+   as the cord that hangs from it, darkest where the cord meets it and fading
+   out to either side. It is drawn by site-tools, the cord's neighbor, which
+   never moves, so it stays put while the cord is pulled. site-tools starts
+   at the row's top, and its left edge is the cord's width and margin plus
+   the menu's gap past the cord; from 1024px, the column line itself.
+
+   The cord runs from the top of the page to the knob's top: the header's top
+   padding, half the row, down to the baseline, and back up the knob. The
+   logo stands in for the row; on a phone the nav words are a little taller,
+   so the line comes out a pixel or so short, which its faded ends hide. The
+   font size is the cord's, so the em values are the knob's. */
 site-tools::before {
-  --cord-base: 1em;
+  --cord-base: calc(var(--header-pad-top) + var(--logo-size) / 2 + 0.315em + 0.2em + 2px - 1em);
 
   content: '';
   position: absolute;

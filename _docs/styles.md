@@ -128,7 +128,7 @@ and inside the dark media query to `:root:not([data-theme='light'])`.
 
 - **The toggle** is a pull cord, `<theme-toggle class="site-cord">` (2026-11-28, after the
   one on oinam.com): a line from the top of the page, where it hangs from a 1px line
-  along the edge, as long as the knob is tall and fading out to both sides, to a knob between the nav words and search, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
+  along the edge, as long as the cord and fading out to both sides, to a knob between the nav words and search, on the column line from 1024px. Its button keeps `aria-pressed` while dark.
   `assets/scripts/theme-toggle.js` owns the theme; `assets/scripts/theme-cord.js` makes the
   cord move (press, pull, and a whisper saying what happened), and asks for the next step
   with a `cord:flip` event. There are three: from following the system, a press goes to the
