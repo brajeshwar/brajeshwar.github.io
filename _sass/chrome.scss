@@ -121,33 +121,29 @@ site-nav {
   font-size: var(--step--1);
 }
 
-/* Nav labels are in the body text color. Hover is one step darker, but the
-   underline is what carries it; do not darken hover further to "restore
-   contrast". */
+/* Nav labels are in the body text color. Hover, focus, and the current page
+   bring up a 3px underline well below the words, as oinam.com's menu does;
+   the line is there all along in transparent, so it fades in rather than
+   appearing. The current page keeps it, so the menu says where you are. */
 site-nav a,
 site-nav a:visited {
   padding: var(--space-3xs) var(--space-2xs);
   border-radius: var(--border-radius-small);
   color: var(--text-color);
-  text-decoration: none;
-  transition: color var(--transition-duration) ease;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+  transition:
+    color var(--transition-duration) ease,
+    text-decoration-color var(--transition-duration) ease;
 }
 
-/* Hover/focus underlines — the affordance design.md asks of every link, and
-   the header was the exception. Kept off .active on purpose: the current page
-   should read as "you are here" (darker), not as something to click. */
 site-nav a:hover,
-site-nav a:focus-visible {
+site-nav a:focus-visible,
+site-nav a[aria-current='page'] {
   color: var(--text-color-higher);
-  text-decoration: underline;
-  /* A hairline, like every hover underline on the site. */
-  text-decoration-thickness: var(--border-size-hairline);
-}
-
-site-nav a:active,
-site-nav a.active {
-  color: var(--text-color-higher);
-  text-decoration: none;
+  text-decoration-color: var(--color-accent);
 }
 
 /* The header's one tool, search, past the cord. RSS and Twitter are in the

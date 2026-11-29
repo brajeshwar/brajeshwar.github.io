@@ -8,11 +8,11 @@
   <site-menu>
     <site-nav>
       {% for item in site.data.nav.main -%}
-        {%- assign css_class = nil -%}
+        {%- assign here = nil -%}
         {%- if page.url contains item.url -%}
-          {%- assign css_class = 'class="active"' -%}
+          {%- assign here = 'aria-current="page" ' -%}
         {%- endif -%}
-        <a {{ css_class }} href="{{ item.url }}">{{ item.title }}</a>
+        <a {{ here }}href="{{ item.url }}">{{ item.title }}</a>
       {% endfor -%}
     </site-nav>
 
