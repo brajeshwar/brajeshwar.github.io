@@ -111,20 +111,22 @@
   border-top: 0;
   border-radius: 0 0 var(--border-radius) var(--border-radius);
 
-  /* The padding keeps a link's hover background inside the tray instead of
-     bleeding onto its border; the hover fills the whole track, so this is
-     the only margin the highlight has. */
-  padding: var(--space-3xs);
+  /* No padding: a year's hover fills its cell edge to edge, up to the rule
+     above and the tray's border below, and the first and last reach the
+     sides. Clipped so those two take the tray's rounded corners. */
+  padding: 0;
+  overflow: clip;
 }
 
+/* The tray's padding moved into the links, so the strip is as tall as it
+   was and the scroll-margin values below still hold. */
 .archive-years a {
-  padding: var(--space-3xs) var(--space-3xs);
+  padding: calc(2 * var(--space-3xs)) var(--space-3xs);
   font-family: var(--font-family-monospace);
   font-size: var(--step--2);
   font-variant-numeric: tabular-nums; /* 26/25/24 line up in their tracks */
   text-align: center;
   text-decoration: none;
-  border-radius: var(--border-radius-small);
 
   /* Subdued at rest; the strip is a wayfinding aid. --text-color-low, not
      --text-color-lower: these are small controls and want AA's 4.5:1 with
@@ -137,7 +139,7 @@
 }
 
 /* Sticky from tablet up; static on phones. The strip wraps as the band
-   narrows: one row (42px) down to about 900px, two (74px) down to 500px,
+   narrows: one row (42px) down to about 900px, two (84px) down to 500px,
    then three or four. One or two rows are fine to hold on screen;
    three or four would hold a fifth of a phone permanently, worse than
    scrolling past. At 768px it is still two rows, so that is the cut. */
@@ -149,18 +151,21 @@
   }
 }
 
-/* Hover and focus: darker text and a background. The background mixes the
-   foreground into transparency, because no --bg-* token differs from the
-   strip's own background in both modes; --color-surface collapses onto it in
-   dark. A mix of the text color works in every mode by construction.
+/* Hover and focus: darker text on the tray's own border color, so the
+   cell reads as part of the tray's frame. The focus ring is drawn inside
+   the cell, since the tray clips anything outside it.
 
    [WARNING] --bg-color-high is not a raised background. It bridges to
    --color-primary, the foreground, and paints a near-black chip under dark
-   text. The safe background steps are --bg-color-lowest, -lower, and -low. */
+   text. */
 .archive-years a:hover,
 .archive-years a:focus-visible {
   color: var(--text-color-higher);
-  background-color: color-mix(in oklch, var(--text-color) 12%, transparent);
+  background-color: var(--border-color);
+}
+
+.archive-years a:focus-visible {
+  outline-offset: -2px;
 }
 
 page-archives {
@@ -207,12 +212,12 @@ page-archives table caption {
   scroll-margin-top: 4.5rem;
 }
 
-/* Sticky and two rows here (77px). Must come after the caption rule above:
+/* Sticky and two rows here (84px). Must come after the caption rule above:
    equal specificity, so source order decides. */
 @media (min-width: 768px) {
   page-archives table caption {
     scroll-margin-top: 5.5rem;
-  } /* 88px > 77px */
+  } /* 88px > 84px */
 }
 
 /* One row from 1024px (42px), so the two-row clearance would be wasted. */
