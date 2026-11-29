@@ -299,11 +299,6 @@ home-aside > * + * {
   border-bottom: var(--border-size) var(--border-style) var(--border-color);
 }
 
-.aside__title--sub {
-  font-size: var(--step-0);
-  border-bottom: 0 none;
-}
-
 .aside__years {
   list-style: none;
   margin: 0;
