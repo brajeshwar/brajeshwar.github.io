@@ -12,7 +12,7 @@ That story came straight back to me while I was reading a recent Hacker News thr
 
 ## The meeting is the work, apparently
 
-There is a certain kind of colleague, and you have already pictured one, for whom the meeting is the job. Send them a clear, two-paragraph note that explains the problem, the proposed fix, and what you need from them, and the reply arrives within minutes: “Let’s discuss this.” Not a question. Not an objection. Not a yes. A calendar invite, for Friday, thirty minutes, with six people on it, two of whom have never heard of the project.
+There is a certain kind of colleague, and you have already pictured one, for whom the meeting is the job. Send them a clear, two-paragraph note that explains the problem, the proposed fix, and what you need from them, and the reply arrives within minutes: “Let’s discuss this.” No answer, no objection, just a calendar invite for Friday, thirty minutes, six people on it, two of whom have never heard of the project.
 
 One commenter on that thread put it plainly: some people “refuse to do anything unless there is a meeting.” Another described turning a yes-or-no question into a “quick call,” which is how five minutes become thirty, and then, if the organizer is feeling generous at the end, a speech about “giving you some time back,” as if it had been theirs to give.
 
@@ -20,9 +20,9 @@ And then there are the attendees who are not there to decide anything. They are 
 
 The thread also taught me a name I had not heard before, Wadge’s Law:[^wadge_law] before every formal meeting there is a smaller, more exclusive, less formal meeting where the important decisions are made. Sometimes there is a pre-pre-meeting. It is meetings all the way down, and the one on your calendar is the one where everybody performs the decision that was already made.
 
-## The uncomfortable part: it works
+## The trouble is, it works
 
-Here is where it stops being funny. The NBER paper, which surveyed more than nine thousand workers, found that meetings take about 12% of working hours and around 14% of a firm’s wage bill.[^nber_meetings] It also found that people who spend more time in meetings see faster wage growth. You can read that as meetings being where knowledge moves from senior people to junior ones, which is what the authors suggest and which is sometimes true. You can also read it the way a few of the commenters did: meetings are the most powerful channel for being noticed, and being noticed is, unfortunately, half of a career.
+The NBER paper is less funny. It surveyed more than nine thousand workers and found that meetings take about 12% of working hours and around 14% of a firm’s wage bill.[^nber_meetings] It also found that people who spend more time in meetings see faster wage growth. You can read that as meetings being where knowledge moves from senior people to junior ones, which is what the authors suggest and which is sometimes true. You can also read it the way a few of the commenters did: meetings are the most powerful channel for being noticed, and being noticed is, unfortunately, half of a career.
 
 That is the Styrofoam cup again. When the system rewards being visible over being useful, people will route around the work to be visible.
 
@@ -32,21 +32,21 @@ That meeting could have been an email. That email could have been a chat message
 
 Each step down that ladder is cheaper for everyone else. A meeting takes an hour from six people at the same time. An email takes two minutes from each of them, whenever they get to it. A chat takes ten seconds. The work, the actual thing, takes however long it takes, and it is the only one of these that ships.
 
-To be fair to the meeting, there are good ones. A decision that is truly stuck, a hard conversation that should never be typed, a new team member who needs to hear the history from the people who lived it, or a crisis where everyone needs the same picture at the same moment. Those deserve a room. They are also rare, and the good ones have an agenda, a written document going in, and a decision coming out. If none of those three exist, what you have is not a meeting; it is a gathering.
+To be fair to the meeting, there are good ones. A decision that is truly stuck, a hard conversation that should never be typed, a new team member who needs to hear the history from the people who lived it, or a crisis where everyone needs the same picture at the same moment. Those deserve a room. They are also rare, and the good ones have an agenda, a written document going in, and a decision coming out. Without those, I would rather not go.
 
 ## Manage yourself first
 
-The cure is not a policy. Every “No Meeting Wednesday” I have seen survives about six weeks before it becomes “No Meeting Wednesday (except for the important ones),” which is all of them.
+A policy will not fix it. Every “No Meeting Wednesday” I have seen survives about six weeks before it becomes “No Meeting Wednesday (except for the important ones),” which is all of them.
 
-The cure is people who can manage themselves. Who read the note. Who reply with an answer instead of an invitation. Who write down what they are doing, so nobody needs a status meeting to find out. Who make the small decisions they are allowed to make, and own them when they are wrong. A lot of meetings exist only because someone, somewhere, is not sure they are allowed to decide, so they gather everyone who might have an opinion and wait for the room to decide for them.
+What fixes it is people who can manage themselves. They read the note and reply with an answer instead of an invitation. They write down what they are doing, so nobody needs a status meeting to find out. They make the small decisions they are allowed to make, and own them when they are wrong. A lot of meetings exist only because someone, somewhere, is not sure they are allowed to decide, so they gather everyone who might have an opinion and wait for the room to decide for them.
 
-That is the quiet beauty of async work. Nobody has to be in the same place, or awake at the same hour, for the work to move. You write the problem down, someone across the world picks it up after breakfast, and by the time you are back at your desk there is an answer, a question, or simply the work, done. The thinking happens when each person thinks best, not when the calendar says so. And what is written down stays written down; the next person does not need a meeting to catch up, only a link.
+This is why I like async work. Nobody has to be in the same place, or awake at the same hour, for the work to move. You write the problem down, someone across the world picks it up after breakfast, and by the time you are back at your desk there is an answer, a question, or simply the work, done. The thinking happens when each person thinks best, not when the calendar says so. And what is written down stays written down; the next person does not need a meeting to catch up, only a link.
 
-But async has one condition, and it is not the tool. It works only when people can manage themselves. When they read what was written, reply when they said they would, and finish what they picked up without someone checking in. Take that away and async does not fail quietly. It fails straight back into a meeting, called to find out why nothing happened.
+But async has one condition, and it has nothing to do with the tool. It works only when people can manage themselves. When they read what was written, reply when they said they would, and finish what they picked up without someone checking in. Take that away and async falls apart, and you are back in a meeting, called to find out why nothing happened.
 
-And then, manage others the same way. Being a team player is not attending everything. It is being the person others can count on without having to schedule you. It is unblocking a colleague with a two-line reply before lunch, so they do not need to book your Thursday. A good team rarely meets because it rarely needs to; everyone already knows what everyone else is doing, because they wrote it down.
+And then, manage others the same way. To me, a team player is the one I can count on without booking their time, the one who unblocks a colleague with a two-line reply before lunch, so the colleague never has to book a slot on their Thursday. A good team rarely meets because it rarely needs to; everyone already knows what everyone else is doing, because they wrote it down.
 
-The doctors in that paper did not stick passwords on monitors because they were careless. They did it because they had patients to treat, and the system had forgotten that. Most of our work is not life or death. But it is still work, and somebody still has to do it.
+The doctors in that paper did not stick passwords on monitors because they were careless. They did it because they had patients to treat, and the system had forgotten that.
 
 “So, do you want the meeting, or do you want the work done?”
 
