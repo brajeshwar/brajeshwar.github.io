@@ -51,7 +51,7 @@ The doctors in that paper did not stick passwords on monitors because they were 
 “So, do you want the meeting, or do you want the work done?”
 
 
-[^paper_password_patient]: [Ross Koppel](https://en.wikipedia.org/wiki/Ross_Koppel), Sean Smith, Jim Blythe, and Vijay Kothari, published in *Studies in Health Technology and Informatics*, volume 208, 2015. The original lives on [Dartmouth’s site](https://www.cs.dartmouth.edu/~sws/pubs/ksbk15-draft.pdf), and the [Internet Archive](https://en.wikipedia.org/wiki/Internet_Archive) keeps a copy for the days it does not answer.
+[^paper_password_patient]: [Ross Koppel](https://en.wikipedia.org/wiki/Ross_Koppel), Sean Smith, Jim Blythe, and Vijay Kothari, published in *Studies in Health Technology and Informatics*, volume 208, 2015. The original lives on [Dartmouth’s site](https://www.cs.dartmouth.edu/~sws/pubs/ksbk15-draft.pdf), and the Internet Archive keeps [a copy](https://web.archive.org/web/20151203034758/https://www.cs.dartmouth.edu/~sws/pubs/ksbk15-draft.pdf) for the days it does not answer.
 
 [^wadge_law]: Named by [Bill Wadge](https://billwadge.com/2015/10/28/wadges-laws/), a computer scientist at the University of Victoria and co-creator of the [Lucid](https://en.wikipedia.org/wiki/Lucid_(programming_language)) programming language, on his blog in 2015, among a handful of “Wadge’s Laws” that he admits are called that only by him. His version goes on past the pre-pre-meeting, all the way down to “some guy deciding everything in the shower.”
 
