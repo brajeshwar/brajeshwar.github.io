@@ -6,7 +6,7 @@ The workarounds are glorious. Passwords on sticky notes stuck to the very device
 
 The authors are careful to say these are not villains. “These are not terrorists or black hat hackers, but rather clinicians trying to use the computer system for conventional healthcare activities.” The rules were in the way of the work, and the work won, because “the medical mission trumps the security mission.”
 
-That story came straight back to me while I was reading a recent Hacker News thread, [“Why do we have so many meetings?”](https://news.ycombinator.com/item?id=50167732), on an NBER paper simply titled [Meetings](https://www.nber.org/papers/w35706). Most of us do not work in hospitals, and nobody dies when the meeting runs long. But the shape is the same: a ritual that was supposed to serve the work has quietly started to replace it.
+That story came straight back to me while I was reading a recent Hacker News thread, [“Why do we have so many meetings?”](https://news.ycombinator.com/item?id=50167732), on a National Bureau of Economic Research (NBER) paper simply titled [Meetings](https://www.nber.org/papers/w35706). Most of us do not work in hospitals, and nobody dies when the meeting runs long. But the shape is the same: a ritual that was supposed to serve the work has quietly started to replace it.
 
 > “Do you want a meeting, or do you want the work done?”
 
@@ -16,7 +16,7 @@ There is a certain kind of colleague, and you have already pictured one, for who
 
 One commenter on that thread put it plainly: some people “refuse to do anything unless there is a meeting.” Another described turning a yes-or-no question into a “quick call,” which is how five minutes become thirty, and then, if the organizer is feeling generous at the end, a speech about “giving you some time back,” as if it had been theirs to give.
 
-And then there are the attendees who are not there to decide anything. They are there to be seen to be there. A full calendar is the corporate equivalent of a peacock’s tail: expensive, impractical, and entirely for display. If you want to see real anger in an office, leave someone out of a meeting.
+And then there are the attendees who are not there to decide anything. They are there to be seen to be there. A full calendar is the corporate equivalent of a peacock’s tail: expensive and entirely for display. If you want to see real anger in an office, leave someone out of a meeting.
 
 The thread also taught me a name I had not heard before, Wadge’s Law:[^wadge_law] before every formal meeting there is a smaller, more exclusive, less formal meeting where the important decisions are made. Sometimes there is a pre-pre-meeting. It is meetings all the way down, and the one on your calendar is the one where everybody performs the decision that was already made.
 
@@ -28,25 +28,25 @@ That is the Styrofoam cup again. When the system rewards being visible over bein
 
 > That meeting could have been an email
 
-That meeting could have been an email. That email could have been a chat message. That chat message could have been a line in the document everyone already has open. And quite often, that document did not need anyone’s permission at all; it needed someone to just make the change and say so.
+That meeting could have been an email. That email could have been a chat message, or a line in the document everyone already has open. And quite often, that document did not need anyone’s permission at all; it needed someone to make the change and say so.
 
 Each step down that ladder is cheaper for everyone else. A meeting takes an hour from six people at the same time. An email takes two minutes from each of them, whenever they get to it. A chat takes ten seconds. The work, the actual thing, takes however long it takes, and it is the only one of these that ships.
 
-To be fair to the meeting, there are good ones. A decision that is truly stuck, a hard conversation that should never be typed, a new team member who needs to hear the history from the people who lived it, or a crisis where everyone needs the same picture at the same moment. Those deserve a room. They are also rare, and the good ones have an agenda, a written document going in, and a decision coming out. Without those, I would rather not go.
+To be fair to the meeting, there are good ones. A decision that is truly stuck, a hard conversation that should never be typed, a new team member who needs to hear the history from the people who lived it, or a crisis where everyone needs the same picture at the same moment. Those deserve a room. They are also rare, and the good ones have a written document going in and a decision coming out. Without those, I would rather not go.
 
 ## Manage yourself first
 
 A policy will not fix it. Every “No Meeting Wednesday” I have seen survives about six weeks before it becomes “No Meeting Wednesday (except for the important ones),” which is all of them.
 
-What fixes it is people who can manage themselves. They read the note and reply with an answer instead of an invitation. They write down what they are doing, so nobody needs a status meeting to find out. They make the small decisions they are allowed to make, and own them when they are wrong. A lot of meetings exist only because someone, somewhere, is not sure they are allowed to decide, so they gather everyone who might have an opinion and wait for the room to decide for them.
+What fixes it is people who can manage themselves. They reply to the note with an answer, not an invitation, and write down what they are doing so nobody needs a status meeting to find out. When a small decision is theirs to make, they make it, and own it if it turns out wrong. A lot of meetings exist only because someone, somewhere, is not sure they are allowed to decide, so they gather everyone who might have an opinion and wait for the room to decide for them.
 
 This is why I like async work. Nobody has to be in the same place, or awake at the same hour, for the work to move. You write the problem down, someone across the world picks it up after breakfast, and by the time you are back at your desk there is an answer, a question, or simply the work, done. The thinking happens when each person thinks best, not when the calendar says so. And what is written down stays written down; the next person does not need a meeting to catch up, only a link.
 
-But async has one condition, and it has nothing to do with the tool. It works only when people can manage themselves. When they read what was written, reply when they said they would, and finish what they picked up without someone checking in. Take that away and async falls apart, and you are back in a meeting, called to find out why nothing happened.
+But async needs those same people, the ones who read what was written and finish what they picked up without someone checking in. No tool gives you that. Take that away and async falls apart, and you are back in a meeting, called to find out why nothing happened.
 
 And then, manage others the same way. To me, a team player is the one I can count on without booking their time, the one who unblocks a colleague with a two-line reply before lunch, so the colleague never has to book a slot on their Thursday. A good team rarely meets because it rarely needs to; everyone already knows what everyone else is doing, because they wrote it down.
 
-The doctors in that paper did not stick passwords on monitors because they were careless. They did it because they had patients to treat, and the system had forgotten that.
+The doctors in that paper stuck passwords on their monitors because they had patients to treat, and the system had forgotten that.
 
 “So, do you want the meeting, or do you want the work done?”
 
