@@ -28,8 +28,8 @@ stopped updating.
 - Icons are Phosphor, regular (`_includes/icons/`).
 
 **How to work on it.** `make test` builds into `_test/site/` and runs Playwright, with JavaScript
-on and off; `make lint` runs ESLint, Stylelint, and Prettier. CI runs both before deploying, so a
-red check keeps the last good build live. See [`testing.md`](testing.md).
+on and off; `make lint` runs ESLint, Stylelint, and Prettier. CI runs the tests before deploying, so a
+red test keeps the last good build live; lint runs locally only, before a commit. See [`testing.md`](testing.md).
 
 [WARNING] `_site/` is not a production build while he previews with
 `jekyll serve --future`: it holds the 2099 drafts. That is why the tests build their own copy.

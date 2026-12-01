@@ -183,11 +183,11 @@ jobs:
         env:
           SITE: _site
 
-      # ESLint, Stylelint and `prettier --check` over the code (never content,
-      # never the Liquid layouts). Check only — CI never rewrites a file. Run
-      # `make format` locally to fix what this reports.
-      - name: Lint
-        run: npm run lint
+      # No lint here (2026-12-01). The deploy runs only what protects the live
+      # site: the build and the tests above. Lint judges code style, which
+      # cannot break a page, and failing on it would hold back a post over a
+      # formatting slip. `make lint` runs before each commit; see
+      # _docs/testing.md.
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -88,13 +88,18 @@ treats a missing `data-theme` as auto.
 
 Added 2026-11-15: *"Can we lint our code and format (prettifier) them?"*
 
-    make lint      # check: ESLint, Stylelint, prettier --check. CI runs this, after the tests
+    make lint      # check: ESLint, Stylelint, prettier --check. Run it before committing
     make format    # rewrite in the house style, then run make lint
 
 **Scope is the code and nothing else:** `_sass/`, `assets/scripts/`, `misc/**/*.js`,
 `scripts/` and `_test/`, plus the config files. Never `_posts`, `_pages`, `_drafts` or `_data` (guardrail 1), and
 never `_layouts` or `_includes`, because Prettier does not understand Liquid and would mangle it.
 The paths live in `package.json`'s `lint` and `format` scripts.
+
+**Lint runs locally, not in CI** (2026-12-01). The deploy runs only what protects the live site,
+the build and the tests; lint judges style, which cannot break a page, and a red lint would
+hold back a post over a formatting slip. So `make lint` is part of checking a commit, before it
+is pushed.
 
 | tool | config | what it holds the code to |
 |---|---|---|
@@ -105,7 +110,7 @@ The paths live in `package.json`'s `lint` and `format` scripts.
 - [WARNING] **Prettier removed the hand-aligned columns** in the Sass (the `:` in `config.scss`'s
   ratio list, the `--step-*` values). It has no option to keep them. The reformat is its own
   commit. If the columns matter more than the tool, revert that one commit and drop the
-  `prettier --check` from `npm run lint`, or CI will fail on the unformatted code.
+  `prettier --check` from `npm run lint`, or `make lint` will fail on the unformatted code.
 - **The reformat changed no rendered value.** The built stylesheet differed in six lines across
   three rules, all of them spelling: hex went lowercase (`#FFFCF0` → `#fffcf0`) and trailing
   zeros dropped (`0.10` → `0.1`). The tests passed before and after.
