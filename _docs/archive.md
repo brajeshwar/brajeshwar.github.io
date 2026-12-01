@@ -349,7 +349,7 @@ it was false, for most of a day, and nobody noticed — which is how `Phone` cam
 unpushed under an entry saying its commits "went out together". A closed session is a claim like
 any other. Trust the command.
 
-**The ninth session, worked from the vault queue:**
+**The ninth session, worked from the queue:**
 
 | commit | |
 |---|---|
@@ -357,7 +357,7 @@ any other. Trust the command.
 | `308d781a` | **130 lines of dead timeline CSS gone** — the whole list-shape vocabulary orphaned when `/about/` and `/cv/` became Markdown |
 | `3cfa1c2a` | **`.md` twins for HTML pages now convert the BUILT page**, not the Liquid source |
 | `a5e7f299` | the `/cv/` vs `/about/` audit re-checked — one live disagreement, not four |
-| `586a2e60` | the `/odo` queue moved out of this repo and into the vault |
+| `586a2e60` | the `/odo` queue moved out of this repo |
 | *(the 11th)* | **`_docs/timeline.md` rewritten** — it documented a class vocabulary that had not existed for two days; plus corrections to `CLAUDE.md`, `styles.md` and this file |
 
 **Where to pick up** — nothing is half-finished and the tree is clean. What is *waiting* rather
@@ -374,10 +374,9 @@ than pending:
 the twelve HTML pages, and *"`/cv/`, `/devices/`, `/own/` — don't work on it yet"*, which he
 deleted from the todo outright rather than keeping parked.
 
-[WARNING] **The queue left this repo the same day.** It is `~/_/Oinam/1-Projects/devCommands/brajeshwar.com.md`
-in his vault, worked with a now-**global** `/odo`, and the done-log is
-`~/_/Oinam/1-Projects/devLogs/brajeshwar.com.md`. Neither is visible to `git status` or `_site`,
-so if work seems to appear from nowhere between sessions, that is where it came from.
+[WARNING] **The queue left this repo the same day.** It and its log live outside the repository,
+worked with a now-**global** `/odo`. Neither is visible to `git status` or `_site`, so if work
+seems to appear from nowhere between sessions, that is where it came from.
 
 ### The documentation pass (2026-08-11) — what it found
 
@@ -430,10 +429,9 @@ session were differential, not pass/fail: splitting the built stylesheet rule-by
 every `.page-now` declaration was byte-identical, and checksumming all 1,481 `.md` twins to prove
 exactly 13 changed. Reach for a before/after diff, not an exit code.
 
-[WARNING] **The queue left this repo on 2026-08-10.** It is `~/_/Oinam/1-Projects/devCommands/brajeshwar.com.md`
-in his vault, worked with a now-**global** `/odo`, and the done-log is
-`~/_/Oinam/1-Projects/devLogs/brajeshwar.com.md`. Neither is visible to `git status` or `_site`,
-so if work seems to appear from nowhere between sessions, that is where it came from.
+[WARNING] **The queue left this repo on 2026-08-10.** It and its log live outside the repository,
+worked with a now-**global** `/odo`. Neither is visible to `git status` or `_site`, so if work
+seems to appear from nowhere between sessions, that is where it came from.
 
 ### The short version of a very long day
 
@@ -540,15 +538,11 @@ because kramdown derives them from the heading TEXT rather than its level.
 - `/own/` is **still unlinked from nav**.
 - The 10x Is Easier Than 2x post is **scheduled for 2026-08-13** and 404s until then.
 
-### The work queue: the vault + a global `/odo`
+### The work queue: outside the repo, with a global `/odo`
 
-A hand-written queue, worked **top-down** by `/odo`. As of **2026-08-10** both files live in his
-Obsidian vault, one pair per project, and the command is global at `~/.claude/commands/odo.md`:
-
-| | |
-|---|---|
-| Queue | `~/_/Oinam/1-Projects/devCommands/brajeshwar.com.md` |
-| Log | `~/_/Oinam/1-Projects/devLogs/brajeshwar.com.md` — `# brajeshwar.com`, then `## YYYY-MM-DD` newest-first, then `- [x] [HH:MM] <his text>` |
+A hand-written queue, worked **top-down** by `/odo`. As of **2026-08-10** the queue and its log
+live outside this repository, one pair per project, and the command is global rather than a
+project command.
 
 Everything in the queue file is work — no sections, no headings. When items are finished the file
 is cleared **except** lines beginning `WIP`, which survive verbatim; if nothing survives it is left
