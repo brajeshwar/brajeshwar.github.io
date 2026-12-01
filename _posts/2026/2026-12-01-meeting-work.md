@@ -6,29 +6,29 @@ The workarounds are glorious. Passwords on sticky notes stuck to the very device
 
 The authors are careful to say these are not villains. “These are not terrorists or black hat hackers, but rather clinicians trying to use the computer system for conventional healthcare activities.” The rules were in the way of the work, and the work won, because “the medical mission trumps the security mission.”
 
-That story was an instant reminder while reading a recent Hacker News thread, [“Why do we have so many meetings?”](https://news.ycombinator.com/item?id=50167732), on an NBER paper simply titled [Meetings](https://www.nber.org/papers/w35706). Because most of us do not work in hospitals, and nobody dies when the meeting runs long. But the shape is the same; a ritual that was supposed to serve the work has quietly started to replace it.
+That story came straight back to me while I was reading a recent Hacker News thread, [“Why do we have so many meetings?”](https://news.ycombinator.com/item?id=50167732), on an NBER paper simply titled [Meetings](https://www.nber.org/papers/w35706). Most of us do not work in hospitals, and nobody dies when the meeting runs long. But the shape is the same: a ritual that was supposed to serve the work has quietly started to replace it.
 
-> “Do you Want a Meeting, or do you Want the Work Done?”
+> “Do you want a meeting, or do you want the work done?”
 
 ## The meeting is the work, apparently
 
 There is a certain kind of colleague, and you have already pictured one, for whom the meeting is the job. Send them a clear, two-paragraph note that explains the problem, the proposed fix, and what you need from them, and the reply arrives within minutes: “Let’s discuss this.” Not a question. Not an objection. Not a yes. A calendar invite, for Friday, thirty minutes, with six people on it, two of whom have never heard of the project.
 
-One commenter on that thread put it plain and simple: some people “refuse to do anything unless there is a meeting.” Another described turning a yes-or-no question into a “quick call,” which is how five minute becomes thirty minutes, and then, if the organizer is feeling generous at the end, a speech about “giving you some time back,” as if it had been theirs to give.
+One commenter on that thread put it plainly: some people “refuse to do anything unless there is a meeting.” Another described turning a yes-or-no question into a “quick call,” which is how five minutes become thirty, and then, if the organizer is feeling generous at the end, a speech about “giving you some time back,” as if it had been theirs to give.
 
-And then there are the attendees who are not there to decide anything. They are there to be seen to be there. A full calendar is the corporate equivalent of a peacock’s tail: expensive, impractical, and entirely for display. If you want to see real anger in an office, it is about a meeting someone was not invited to.
+And then there are the attendees who are not there to decide anything. They are there to be seen to be there. A full calendar is the corporate equivalent of a peacock’s tail: expensive, impractical, and entirely for display. If you want to see real anger in an office, leave someone out of a meeting.
 
-The thread also reminded me of Wadge’s Law,[^wadge_law] which I had not heard named before: before every formal meeting there is a smaller, more exclusive, less formal meeting where the important decisions are made. Sometimes there is a pre-pre-meeting. It is meetings all the way down, and the one on your calendar is the one where everybody performs the decision that was already made.
+The thread also taught me a name I had not heard before, Wadge’s Law:[^wadge_law] before every formal meeting there is a smaller, more exclusive, less formal meeting where the important decisions are made. Sometimes there is a pre-pre-meeting. It is meetings all the way down, and the one on your calendar is the one where everybody performs the decision that was already made.
 
 ## The uncomfortable part: it works
 
-Here is where it stops being funny. The NBER paper, surveying over nine thousand workers, found that meetings take about 12% of working hours and around 14% of a firm’s wage bill.[^nber_meetings] It also found that people who spend more time in meetings see faster wage growth. You can read that as meetings being where knowledge moves from senior people to junior ones, which is what the authors suggest and which is sometimes true. You can also read it the way a few of the commenters did: meetings are the most powerful channel for being noticed, and being noticed is, unfortunately, half of a career.
+Here is where it stops being funny. The NBER paper, which surveyed more than nine thousand workers, found that meetings take about 12% of working hours and around 14% of a firm’s wage bill.[^nber_meetings] It also found that people who spend more time in meetings see faster wage growth. You can read that as meetings being where knowledge moves from senior people to junior ones, which is what the authors suggest and which is sometimes true. You can also read it the way a few of the commenters did: meetings are the most powerful channel for being noticed, and being noticed is, unfortunately, half of a career.
 
 That is the Styrofoam cup again. When the system rewards being visible over being useful, people will route around the work to be visible.
 
 > That meeting could have been an email
 
-That meeting could have been an email. That email could have been a chat message. That chat message could have been a line in the document everyone already has open. And quite often, that document did not need anyone’s permission at all, it needed someone to just make the change and say so.
+That meeting could have been an email. That email could have been a chat message. That chat message could have been a line in the document everyone already has open. And quite often, that document did not need anyone’s permission at all; it needed someone to just make the change and say so.
 
 Each step down that ladder is cheaper for everyone else. A meeting takes an hour from six people at the same time. An email takes two minutes from each of them, whenever they get to it. A chat takes ten seconds. The work, the actual thing, takes however long it takes, and it is the only one of these that ships.
 
@@ -40,7 +40,7 @@ The cure is not a policy. Every “No Meeting Wednesday” I have seen survives 
 
 The cure is people who can manage themselves. Who read the note. Who reply with an answer instead of an invitation. Who write down what they are doing, so nobody needs a status meeting to find out. Who make the small decisions they are allowed to make, and own them when they are wrong. A lot of meetings exist only because someone, somewhere, is not sure they are allowed to decide, so they gather everyone who might have an opinion and wait for the room to decide for them.
 
-That is the quiet beauty of async work. Nobody has to be in the same place, or awake at the same hour, for the work to move. You write the problem down, someone across the world picks it up after their breakfast, and by the time you are back at your desk there is an answer, a question, or simply the work, done. The thinking happens when each person thinks best, not when the calendar says so. And what is written down stays written down; the next person does not need a meeting to catch up, only a link.
+That is the quiet beauty of async work. Nobody has to be in the same place, or awake at the same hour, for the work to move. You write the problem down, someone across the world picks it up after breakfast, and by the time you are back at your desk there is an answer, a question, or simply the work, done. The thinking happens when each person thinks best, not when the calendar says so. And what is written down stays written down; the next person does not need a meeting to catch up, only a link.
 
 But async has one condition, and it is not the tool. It works only when people can manage themselves. When they read what was written, reply when they said they would, and finish what they picked up without someone checking in. Take that away and async does not fail quietly. It fails straight back into a meeting, called to find out why nothing happened.
 
