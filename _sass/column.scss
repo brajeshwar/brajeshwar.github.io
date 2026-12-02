@@ -151,5 +151,24 @@ $lined: 'body:not(:has(> main:is(.album, .page-books), page-archives))';
     #{$lined} .page-actions__label {
       display: none;
     }
+
+    /* Without the words, the first thing in the bar is a button, and it is
+       the glyph, not the circle round it, that should meet the mark the
+       search glyph sits on. */
+    #{$lined} :is(article.post, article.page .page-head) .page-actions {
+      margin-left: calc(-1 * (var(--icon-button-size) - var(--icon-glyph-size)) / 2);
+    }
+  }
+
+  /* Sidenotes start on the same mark as the search glyph and "Open in", half
+     the gap past the line, rather than hanging from the band's right edge,
+     where a note narrower than the gutter left its spare room on the line's
+     side. The width rule in base.scss still ends a note at the band. The
+     article is flush with the band's left edge, so --column-line measures
+     from it as well as from <main>. */
+  #{$lined} .sidenote {
+    left: calc(var(--column-line) + var(--sidenote-gap) / 2);
+    right: auto;
+    margin-left: 0;
   }
 }
