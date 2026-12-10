@@ -17,6 +17,13 @@ const PAGES = [
   '/404.html',
 ];
 
+// Off-site requests are cut, so a slow host can't fail the build. The home
+// page's album photos come from another server; once, it stalled the page's
+// load event past the 30s timeout. Nothing tested here needs an outside host.
+test.beforeEach(async ({ context }) => {
+  await context.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (route) => route.abort());
+});
+
 // ---- The theme: no flash, whatever the OS says (2026-11-15) -------------
 
 // [OS scheme, saved mode, expected color-scheme on <html>, expected dark page]

@@ -122,6 +122,12 @@
     return list;
   }
 
+  /* The exact height, fractions and all. offsetHeight rounds, and a note
+     that ends a fraction of a pixel past the band still overlaps it. */
+  function heightOf(el) {
+    return el.getBoundingClientRect().height;
+  }
+
   function place(item) {
     clear(item);
     if (!gutterFits(item.el)) return; // fold back to footnotes
@@ -150,7 +156,7 @@
 
       var refTop = ref.getBoundingClientRect().top - articleTop;
       var top = Math.max(refTop, lastBottom + gap);
-      var height = aside.offsetHeight;
+      var height = heightOf(aside);
       obstacles.forEach(function (ob) {
         // dodge wide media in the gutter
         if (top < ob.bottom && top + height > ob.top) top = ob.bottom + gap;
@@ -175,7 +181,7 @@
     for (var i = item.notes.length - 1; i >= 0; i--) {
       var note = item.notes[i];
       var top = parseFloat(note.style.top);
-      var height = note.offsetHeight;
+      var height = heightOf(note);
       if (top + height <= floor) break; // this note and those above it fit
       top = floor - height;
       for (var j = obstacles.length - 1; j >= 0; j--) {

@@ -77,7 +77,9 @@ treats a missing `data-theme` as auto.
   and it normally comes with a `_redirect/` stub.
 - **Keep it offline and deterministic.** It gates the daily deploy, so nothing in it may
   fetch the network (no external link checking) or depend on timing beyond polling for a
-  transition to end.
+  transition to end. The browser tests enforce the first half: a `beforeEach` in
+  `browser.spec.mjs` aborts every request that leaves the local server, since the home
+  page's album photos from another host once stalled its load past the timeout.
 - **When a test fails, ask first whether the test or the site is wrong.** Two of the first
   four failures were test bugs: a `//` matched inside `https://`, and a color read in the
   middle of the body's 500 ms fade.
