@@ -17,6 +17,12 @@
   url: /2021/books/
   img: deep-work.webp
 
+- title: The Design of Everyday Things
+  author: Don Norman
+  url: /2013/the-design-of-everyday-things/
+  img: the-design-of-everyday-things.webp
+  alt: A clean set of everyday objects
+
 - title: The Diary of a Young Girl
   author: Anne Frank
   url: /2023/books/

@@ -8,8 +8,9 @@
 #
 # Being in this file IS the flag; there is no `highlight` key.
 #
-# [WARNING] A BOOK LIVES HERE OR IN _data/books/, NEVER BOTH. The two grids on /books/
-# read different files, so a duplicate renders twice and nothing catches it.
+# [WARNING] A favorite is a copy: every book here is also in its letter file in
+# _data/books/, so it shows in both grids on /books/. That is deliberate
+# (2026-12-10). Add or remove it in both places.
 #
 # FIELDS: title (required), author, url, img, alt.
 #
@@ -52,3 +53,24 @@
   author: Dale Carnegie
   url: /2016/how-to-win-friends-and-influence-people/
   img: how-to-win-friends-and-influence-people.webp
+
+- title: The Almanack of Naval Ravikant
+  author: Eric Jorgenson
+  url: /2020/books/
+  img: the-almanack-of-naval-ravikant.webp
+
+- title: The Checklist Manifesto
+  author: Atul Gawande
+  url: /2024/the-checklist-manifesto/
+  img: the-checklist-manifesto.webp
+
+- title: Ego Is the Enemy
+  author: Ryan Holiday
+  url: /2018/books/
+  img: ego-is-the-enemy.webp
+
+- title: The Story of My Experiments with Truth
+  author: Mohandas Karamchand Gandhi
+  url: /2021/the-story-of-my-experiments-with-truth/
+  img: mahatma-gandhi.webp
+  alt: Mahatma Gandhi
