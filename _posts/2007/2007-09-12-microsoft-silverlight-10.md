@@ -1,6 +1,8 @@
 # Microsoft Silverlight 1.0
 
-<a href="https://www.microsoft.com/silverlight/" title="Silverlight"><img src="/static/2007/09/silverlight.png" alt="Silverlight" style="border: 0 none;" /></a>"Light up the web" or "Experience what you're missing" are the slogans of this relatively new product from [Microsoft](https://www.microsoft.com/ "Microsoft").
+![Silverlight](/static/2007/silverlight.png)
+
+"Light up the web" or "Experience what you're missing" are the slogans of this relatively new product from [Microsoft](https://www.microsoft.com/ "Microsoft").
 
 Few days back, Microsoft released their flagship interactive media browser plugin - [Silverlight](https://www.microsoft.com/silverlight/). Microsoft Silverlight, previously called Windows Presentation Foundation Everywhere (WPF/E) is a direct competitor to Adobe's [FlashPlayer](https://www.adobe.com/go/flashplayer/). Pretty much like Flash, Silverlight is a complement and runtime for Internet Web browsers whereby users can view videos, vector graphics, text, 2D animations and render Rich Internet Applications (RIA). According to Microsoft it's a cross-browser, cross-platform plug-in capable of delivering the next generation media experiences.
 
