@@ -50,7 +50,10 @@ reference. Overlap is avoided by stacking, with each note's `top` at
 and `aside.right` poke past the column's right edge into the margin where sidenotes live, so
 `collectObstacles()` records the vertical range of any such element that actually crosses
 into the gutter, and a note whose slot intersects one is pushed below it instead of
-rendering on top. The script recomputes after `window.load` (images) and
+rendering on top. The stack must also end inside the band: when long notes near the end of
+a short post would run over the footer, `fitAbove()` pulls them up from the bottom, so a
+note may sit above its reference, and if the stack is taller than the band the notes stay
+at the foot (`/2025/ai-2027/` is the case, and has a test). The script recomputes after `window.load` (images) and
 `document.fonts.ready` (fonts), and on resize (debounced 150ms), which is also what folds
 notes back to footnotes when the window narrows and restores them when it widens.
 

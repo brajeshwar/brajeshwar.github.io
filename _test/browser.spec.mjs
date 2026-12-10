@@ -151,6 +151,17 @@ test('footnotes become sidenotes on a wide screen', async ({ page }) => {
   await expect(page.locator('.sidenote').first()).toBeVisible();
 });
 
+// Two long notes near the end of a short post once ran over the footer.
+test('sidenotes end above the footer on a short post', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/2025/ai-2027/');
+  const last = page.locator('.sidenote').last();
+  await expect(last).toBeVisible();
+  const note = await last.boundingBox();
+  const main = await page.locator('main').boundingBox();
+  expect(note.y + note.height).toBeLessThanOrEqual(main.y + main.height);
+});
+
 // ---- Keyboard shortcuts (2026-11-15) -------------------------------------
 
 test('keys: ? opens the list, fetched only then, and Escape closes it', async ({ page }) => {

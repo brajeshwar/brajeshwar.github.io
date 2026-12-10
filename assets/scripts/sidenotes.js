@@ -160,6 +160,33 @@
       item.notes.push(aside);
       item.byId[id] = aside;
     });
+
+    if (!fitAbove(item, articleRect, obstacles, gap)) clear(item);
+  }
+
+  /* Long notes near the end of a short article run past the band and over
+     the footer. Pull the stack up from the bottom, each note no lower than
+     the one after it allows, so the last ends where the band does. A note may
+     then sit above its reference; hovering still pairs them. If the stack is
+     taller than the room, the notes go back to the foot of the article. */
+  function fitAbove(item, articleRect, obstacles, gap) {
+    var band = (item.el.parentElement || document.body).getBoundingClientRect();
+    var floor = band.bottom - articleRect.top;
+    for (var i = item.notes.length - 1; i >= 0; i--) {
+      var note = item.notes[i];
+      var top = parseFloat(note.style.top);
+      var height = note.offsetHeight;
+      if (top + height <= floor) break; // this note and those above it fit
+      top = floor - height;
+      for (var j = obstacles.length - 1; j >= 0; j--) {
+        var ob = obstacles[j]; // climb over wide media rather than sit on it
+        if (top < ob.bottom && top + height > ob.top) top = ob.top - gap - height;
+      }
+      if (top < 0) return false;
+      note.style.top = top + 'px';
+      floor = top - gap;
+    }
+    return true;
   }
 
   /* ---- Reference and note light up together ----
