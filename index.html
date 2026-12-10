@@ -20,16 +20,23 @@ title: Brajeshwar Oinam
     </home-aside>
   </home-container>
 
-  {%- assign home_books_count  = 7 -%}
-  {%- assign home_album_count = 13 -%}
+  {%- comment -%}
+    Both strips have the same shape: up to twelve items, then a door to the
+    rest as the thirteenth tile. The books are every favorite, in the file's
+    order, until there are more than twelve.
+  {%- endcomment -%}
+  {%- assign home_strip_count = 13 -%}
 
-  {%- assign books_tail = site.data.books-favorites | slice: 0, home_books_count -%}
+  {%- assign books_item_count = home_strip_count | minus: 1 -%}
+  {%- assign books_tail = site.data.books-favorites | slice: 0, books_item_count -%}
   {% include home-strip.html
-     items    = books_tail
-     title    = "Books"
-     href     = "/books/"
-     kind     = "books"
-     captions = true %}
+     items      = books_tail
+     title      = "Books"
+     href       = "/books/"
+     kind       = "books"
+     captions   = true
+     more_href  = "/books/"
+     more_label = "All Books" %}
 
   {%- comment -%}
     [WARNING] NO `reverse`, SINCE 2026-09-01 — and its absence is the whole ordering
@@ -62,7 +69,7 @@ title: Brajeshwar Oinam
     shelf above passes no flag and still uses its titles, which are real.
 
 
-    [WARNING] ONE FEWER PHOTO THAN TILES (2026-09-01). `home_album_count` is the number
+    [WARNING] ONE FEWER PHOTO THAN TILES (2026-09-01). `home_strip_count` is the number
     of TILES in the row, and the last of them is the "All Albums" button, not a
     picture — "Replace the 13th item with a big button". So the slice takes
     twelve and home-strip.html supplies the thirteenth. (The button read "View
@@ -71,7 +78,7 @@ title: Brajeshwar Oinam
     above and both halves follow; hard-code a 12 here and they stop agreeing the
     first time it is tuned.
   {%- endcomment -%}
-  {%- assign album_photo_count = home_album_count | minus: 1 -%}
+  {%- assign album_photo_count = home_strip_count | minus: 1 -%}
   {%- assign album_tail = site.data.albums | slice: 0, album_photo_count -%}
   {% include home-strip.html
      items      = album_tail
