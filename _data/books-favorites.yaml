@@ -1,45 +1,20 @@
 # Favorite books: the first grid on /books/. The home page shows the first
 # few, in this order; index.html sets how many.
 #
+# Kept in alphabetical order by title, ignoring a leading "The" or "A", as
+# the letter files are.
+#
 # Each favorite is a copy. The book also stays in its letter file in
 # _data/books/ and shows in both grids, so add or remove it in both places.
 #
 # Fields: title (required), author, url, img, alt. Alt falls back to the title.
 # How the shelf is filed is in _pages/styleguide.md.
 
-- title: The Design of Everyday Things
-  author: Don Norman
-  url: /2013/the-design-of-everyday-things/
-  img: the-design-of-everyday-things.webp
-  alt: A clean set of everyday objects
-
-- title: Genghis Khan and the Making of the Modern World
-  author: Jack Weatherford
-  url: /2019/genghis-khan-and-the-making-of-the-modern-world/
-  img: genghis-khan.webp
-  alt: Genghis Khan on a Horse
-
-- title: The Lord of the Rings
-  author: J.R.R. Tolkien
-  url: /2022/the-lord-of-the-rings/
-  img: the-lord-of-the-rings.webp
-  alt: The One Ring to Rule Them All
-
 - title: 1984
   author: George Orwell
   url: /2024/1984/
   img: 1984.webp
   alt: The Manuscript of the book 1984
-
-- title: Leonardo da Vinci
-  author: Walter Isaacson
-  url: /2024/leonardo-da-vinci/
-  img: leonardo-da-vinci.webp
-
-- title: How to Win Friends and Influence People
-  author: Dale Carnegie
-  url: /2016/how-to-win-friends-and-influence-people/
-  img: how-to-win-friends-and-influence-people.webp
 
 - title: The Almanack of Naval Ravikant
   author: Eric Jorgenson
@@ -51,10 +26,38 @@
   url: /2024/the-checklist-manifesto/
   img: the-checklist-manifesto.webp
 
+- title: The Design of Everyday Things
+  author: Don Norman
+  url: /2013/the-design-of-everyday-things/
+  img: the-design-of-everyday-things.webp
+  alt: A clean set of everyday objects
+
 - title: Ego Is the Enemy
   author: Ryan Holiday
   url: /2018/books/
   img: ego-is-the-enemy.webp
+
+- title: Genghis Khan and the Making of the Modern World
+  author: Jack Weatherford
+  url: /2019/genghis-khan-and-the-making-of-the-modern-world/
+  img: genghis-khan.webp
+  alt: Genghis Khan on a Horse
+
+- title: How to Win Friends and Influence People
+  author: Dale Carnegie
+  url: /2016/how-to-win-friends-and-influence-people/
+  img: how-to-win-friends-and-influence-people.webp
+
+- title: Leonardo da Vinci
+  author: Walter Isaacson
+  url: /2024/leonardo-da-vinci/
+  img: leonardo-da-vinci.webp
+
+- title: The Lord of the Rings
+  author: J.R.R. Tolkien
+  url: /2022/the-lord-of-the-rings/
+  img: the-lord-of-the-rings.webp
+  alt: The One Ring to Rule Them All
 
 - title: The Story of My Experiments with Truth
   author: Mohandas Karamchand Gandhi
