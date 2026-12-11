@@ -16,7 +16,7 @@ The writing moved most of all. I wrote 226 articles in 2011 and two in 2015. The
 
 [Plain text](/2022/plain-text/) lasted. Every article on this site is now a Markdown file I can open in any editor, decades from now. Most of them have no metadata at all; the title is the first line. I will be able to read them long after Jekyll is gone, and so will whatever replaces it.
 
-The URLs lasted because I made them last. An address I handed out in 2009 still works, and I intend to keep it that way. When a page goes away, a small redirect[^redirect] stays behind in its place. A broken link breaks someone else’s page along with yours, and they did nothing wrong.
+The URLs lasted because I made them last. An address I handed out in 2009 still works, and I intend to keep it that way. When a page goes away, a small redirect stays behind in its place. A broken link breaks someone else’s page along with yours, and they did nothing wrong.
 
 [Owning the domain](/2025/can-i-walk-out/) made that possible. Every platform I have written on has changed its terms, its design, or its owner, or simply shut down. This address has only ever changed hands from my left pocket to my right.
 
@@ -27,5 +27,3 @@ The tools I used to build this site are mostly gone: Flash, Movable Type, the ho
 [^Flash]: [Flash](https://en.wikipedia.org/wiki/Adobe_Flash) was Macromedia’s plugin for animation and interactive pages, and for a while it was how the web did anything that moved. Adobe bought Macromedia in 2005 and ended Flash Player on December 31, 2020. Browsers stopped running it a couple of weeks later.
 
 [^Markdown]: [Markdown](https://daringfireball.net/projects/markdown/) is plain text with a few marks for headings, links, and emphasis. John Gruber made it in 2004, with help from Aaron Swartz, so that a file reads fine as it is and still turns into a web page.
-
-[^redirect]: Here, a redirect is a tiny page that sends the old address on to the new one. `/resume/` and `/photos/` are two of them.
