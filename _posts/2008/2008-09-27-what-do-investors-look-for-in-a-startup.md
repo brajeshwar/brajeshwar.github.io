@@ -1,6 +1,8 @@
 # What do investors look for in a startup?
 
-<iframe width="800" height="450" src="https://www.youtube.com/embed/_BwatxQwgNs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<video width="100%" height="auto" preload="metadata" poster="/static/video/naval-ravikant-interview-startup2startup-2008-08-30.webp" controls>
+  <source src="/static/video/naval-ravikant-interview-startup2startup-2008-08-30.mp4" type="video/mp4">
+</video>
 
 A great [video Interview](https://venturehacks.com/articles/investment-criteria) with Venture Hacker Naval Ravikant answering the age-old question:
 
