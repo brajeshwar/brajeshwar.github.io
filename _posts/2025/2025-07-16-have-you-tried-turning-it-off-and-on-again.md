@@ -1,7 +1,7 @@
 # Have You Tried Turning It Off And On Again?
 
-<video width="100%" height="auto" controls preload="metadata" poster="/static/2025/it-crowd-turn-off-on-poster.webp">
-  <source src="/static/2025/it-crowd-turn-off-on.mp4" type="video/mp4">
+<video width="100%" height="auto" controls preload="metadata" poster="/static/video/it-crowd-turn-off-on-poster.webp">
+  <source src="/static/video/it-crowd-turn-off-on.mp4" type="video/mp4">
 </video>
 
 One of the items in my weekly [Digital Chores](/2025/digital-chores/) is to “Restart Devices.”

@@ -6,9 +6,9 @@ That’s “Jump the Shark.”
 
 [//]: https://www.youtube.com/watch?v=6zWf0g1ErKo
 
-<video width="100%" height="auto" preload="metadata" poster="/static/2025/jump-the-shark.webp" controls>
-  <source src="/static/2025/jump-the-shark.mp4" type="video/mp4">
-  <source src="/static/2025/jump-the-shark.webm" type="video/webm">
+<video width="100%" height="auto" preload="metadata" poster="/static/video/jump-the-shark.webp" controls>
+  <source src="/static/video/jump-the-shark.mp4" type="video/mp4">
+  <source src="/static/video/jump-the-shark.webm" type="video/webm">
 	[Video Format - Non-Supported Browser]
 </video>
 

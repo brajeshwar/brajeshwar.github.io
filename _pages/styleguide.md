@@ -277,6 +277,12 @@ Ornamental. The writing has to work without them.
 
 They take the full band, keep a 16:9 box, and get the same rounded corners as images.
 
+The files live in `/static/video/`, with each video's poster beside it, not in the year
+folders. Images are many and belong to the post's year; video, audio, and PDFs are few, so
+each kind gets one folder: `/static/video/`, `/static/audio/`, `/static/pdf/`. Those three are
+singular because they name a format; `/static/books/`, `/static/films/`, and
+`/static/devices/` are plural because they hold a collection.
+
 ```html
 <video width="100%" height="auto" poster="" controls muted loop preload="metadata">
   <source src="movie.mp4" type="video/mp4">
