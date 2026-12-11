@@ -46,6 +46,13 @@
    No unicode-range. Every heading has ASCII, so a range could never
    save the download; it could only hide characters if it were
    written wrong, which happened here once to every apostrophe.
+
+   Parked, not loaded: Playfair Display, roman and italic, in
+   assets/fonts/playfair-display/, kept from the December 2026 font
+   trial in case it returns. No @font-face names it and no page
+   preloads it, so no reader downloads it. Upstream is
+   github.com/clauseggers/Playfair-Display, SIL OFL; the full wght
+   400-900 range is kept, subset to Latin.
    ============================================================ */
 
 @font-face {
