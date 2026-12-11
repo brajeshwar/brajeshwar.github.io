@@ -1,8 +1,8 @@
 # The Almanack of Naval Ravikant
 
-I first wrote about [The Almanack of Naval Ravikant](https://www.navalmanack.com) in my [books of 2020](/2020/books/), in one line. That line was accurate and said nothing. The book is on my favorites shelf now, so it deserves better.
+I first wrote about [The Almanack of Naval Ravikant](https://www.navalmanack.com) in my [books of 2020](/2020/books/), in one line. That line was accurate and said nothing. The book is a good read, and re-reads, and it deserves better.
 
-I have followed Naval Ravikant[^Naval] longer than that. In 2008, I linked to [an interview](/2008/what-do-investors-look-for-in-a-startup/) where he explained what investors look for in a startup. The Almanack came twelve years later, and Naval did not write it. He talked, tweeted, and answered questions for about a decade, and Eric Jorgenson[^Jorgenson] arranged the pieces into two parts, one on wealth and one on happiness. You can feel the seams. Some pages read like a thread with the tweets glued together. I don’t mind. It reads like a good notebook, and you can open it anywhere.
+I have followed Naval Ravikant[^Naval] longer than that. In 2008, I linked to [an interview](/2008/what-do-investors-look-for-in-a-startup/) where he explained what investors look for in a startup. The Almanack came twelve years later, and Naval did not write it. He talked, tweeted, and answered questions for about a decade, and Eric Jorgenson[^Jorgenson] arranged the pieces into two parts, one on wealth and one on happiness. Some pages read like a thread with the tweets glued together. It reads like a good notebook, and you can open it anywhere.
 
 The book came out in 2020, two years before ChatGPT[^ChatGPT]. Reading it again in 2026, the wealth half reads differently. Some of it has aged, and some of it reads as if it were written for this year.
 
