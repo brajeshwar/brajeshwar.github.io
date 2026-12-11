@@ -8,7 +8,7 @@ Before you roll your eyes and mumble, “Yeah, yeah, another macho aphorism,” 
 
 Ever seen a Formula One pit crew? They change four tires, refuel, wipe the windshield, and maybe tuck in the driver’s seatbelt, all in under three seconds.
 
-<video class="right" width="300" height="auto" autoplay playsinline muted controls loop>
+<video class="right" width="300" height="auto" poster="/static/video/f1-pit-stop-2024.webp" autoplay playsinline muted controls loop>
   <source src="/static/video/f1-pit-stop-2024.mp4" type="video/mp4">
 </video>
 
