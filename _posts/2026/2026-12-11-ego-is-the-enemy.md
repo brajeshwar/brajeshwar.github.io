@@ -1,8 +1,8 @@
 # Ego Is the Enemy
 
-[Ego Is the Enemy](https://egoistheenemy.com) by [Ryan Holiday](https://ryanholiday.net) is one of the best books that I re-read often enough. Most of us blame the world for what holds us back. Holiday says the thing in the way is usually our own ego, the voice that wants the credit and wants to be seen as more than we are.
+[Ego Is the Enemy](https://egoistheenemy.com) by [Ryan Holiday](https://ryanholiday.net) is one of the best books that I re-read often enough. Most of us blame the world for what holds us back. The thing in the way is usually our own ego, the voice that wants the credit and wants to be seen as more than we are.
 
-The book has three parts, by where you are in life: aspiring to something, succeeding, and failing. The ego shows up in all of them.
+The book has three parts, by where you are in life, (i) aspiring to something, (ii) succeeding, and (iii) failing. The ego shows up in all of them.
 
 ## When you are starting
 

@@ -10,9 +10,9 @@ The software moved first. Blogspot, then Movable Type in 2002, then WordPress by
 
 The hosts moved too: a few local shared servers, then Media Temple, Medium Cube, Pagely, and WPEngine, and now GitHub Pages behind Cloudflare. Each move felt like a big decision at the time. None of them matters now.
 
-The writing moved most of all. I wrote 226 articles in 2011 and two in 2015. Then the count crept back up, and last year I wrote 150+. [TODO: what changed in 2024 and 2025 that brought you back.]
+The writing moved most of all. I wrote 226 articles in 2011 and two in 2015. Then the count crept back up, and last year I wrote 150+ articles.
 
-## What lasted
+## Things lasts
 
 Plain text lasted. Every article on this site is now a Markdown file I can open in any editor, on any computer, in any decade. Most of them have no metadata at all; the title is the first line. I will be able to read them long after Jekyll is gone, and so will whatever replaces it.
 
@@ -21,7 +21,5 @@ So did the URLs, because I made them last. An address I handed out in 2009 still
 Owning the domain is what made that possible. Every platform I have written on has changed its terms, its design, or its owner, or simply shut down. This address has only ever changed hands from my left pocket to my right.
 
 ## What I would tell 2001
-
-[TODO: two or three things you would tell yourself in 2001, in your words. A suggestion to start from: write more of the small posts, and stop redesigning.]
 
 The tools I used to build this site are mostly gone: Flash, Movable Type, the hosts, and the plugins. The articles are still here, at the same addresses. If you are starting a site today, own the domain and never break a link. The rest you can change every few years, and you will.
