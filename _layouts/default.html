@@ -45,16 +45,18 @@
 {%- endif -%}
 
 {%- comment -%}
-  The headings' font, Alumni Sans, asked for before the stylesheet so the
-  download starts now rather than once the CSS has been parsed. Without this,
-  font-display: optional would miss its window on most first visits. It is
-  the site's only webfont; why it cannot flicker is in _sass/fonts.scss.
+  The two upright fonts, DM Serif Display for headings and DM Sans for
+  reading, asked for before the stylesheet so the downloads start now rather
+  than once the CSS has been parsed. Without this, font-display: optional
+  would miss its window on most first visits. The italic is left to load when
+  a page uses it; why, and why nothing flickers, is in _sass/fonts.scss.
 
   [WARNING] `crossorigin` is required even on our own origin: fonts are
   fetched in CORS mode, and a preload without it is a second download. The
   hrefs are rewritten to hashed names by scripts/hash-assets.mjs.
 {%- endcomment -%}
-<link rel="preload" href="{{ '/assets/fonts/alumni-sans/AlumniSans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/dm-serif-display/DMSerifDisplay.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/dm-sans/DMSans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 {%- comment -%}
   One stylesheet for the whole site. /assets/* is cached for a year, so it is

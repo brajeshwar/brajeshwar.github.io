@@ -196,16 +196,22 @@ test('keys: ? opens the list, fetched only then, and Escape closes it', async ({
 test('keys: d and a walk the articles, and h goes home', async ({ page }) => {
   await page.goto(POST_WITH_NOTES);
   const next = await page.locator('.post-nav__next').getAttribute('href');
+  // Each key waits for the page before it: the URL changes as soon as a
+  // navigation commits, before keys.js has run on the new page, and a key
+  // pressed then is lost.
   await page.keyboard.press('d');
   await expect(page).toHaveURL(new RegExp(next + '$'));
+  await page.waitForLoadState('domcontentloaded');
 
   const prev = await page.locator('.post-nav__prev').getAttribute('href');
   await page.keyboard.press('a');
   await expect(page).toHaveURL(new RegExp(prev + '$'));
+  await page.waitForLoadState('domcontentloaded');
 
+  // Not /\/$/: every page here ends in a slash, so that matched the article
+  // it was leaving.
   await page.keyboard.press('h');
-  await expect(page).toHaveURL(/\/$/);
-  expect(new URL(page.url()).pathname).toBe('/');
+  await expect.poll(() => new URL(page.url()).pathname).toBe('/');
 });
 
 test('keys: Shift+G goes to the end, g g to the top, and t turns the mode', async ({ page }) => {

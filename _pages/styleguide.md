@@ -397,8 +397,8 @@ the second to the system's own mode, kept even if the system changes, and the th
 following the system. The choice is applied before first paint, so nothing flashes. Text size
 belongs to the browser.
 
-**Fonts.** Text is in the reader's system face; nothing to download. Headings are
-[Alumni Sans](https://github.com/googlefonts/alumni), the only webfont. Color is **opt-in**: the
+**Fonts.** Reading text is [DM Sans](https://github.com/googlefonts/dm-fonts) and headings are
+DM Serif Display; the header, the footer, and code are in the reader's system faces. Color is **opt-in**: the
 resting theme is monotone gray, and links are underlined rather than colored.
 
 ---

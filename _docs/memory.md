@@ -24,7 +24,8 @@ stopped updating.
   `theme-toggle.js` owns the theme): a press or a pull flips it, and a whisper says what changed.
   It steps round three: the system's opposite, the system's own mode pinned, and following
   the system, the default.
-- Text is in the system's own faces. Headings are Alumni Sans, the only webfont.
+- Reading text is DM Sans and headings DM Serif Display (2026-12-11); header, footer, and code
+  are in the system's own faces. Alumni Sans and Playfair Display are parked files, not loaded.
 - Icons are Phosphor, regular (`_includes/icons/`).
 
 **How to work on it.** `make test` builds into `_test/site/` and runs Playwright, with JavaScript

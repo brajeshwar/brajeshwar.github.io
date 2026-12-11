@@ -20,28 +20,37 @@ philosophy they serve — see [`design.md`](design.md).
 How type works on the site. Lives in `_sass/config.scss` (scales, families),
 `themes.css` (variable fonts), and `base.css` (headings, rhythm).
 
-## Families: the system's own, and one face for headings (2026-11-28)
+## Families: DM Serif Display and DM Sans (2026-12-11)
 
-Body text, the header, the footer, and code are all in the reader's system faces: `--font-sans`,
-`--font-serif`, and `--font-mono` in `config.scss` are plain system stacks. Geist, the body face
-from 2026-11-15, was removed on 2026-11-28 (*"keep and use only Alumni Sans for the headings.
-Remove Geist."*), taking two downloads of about 37 and 39 KB off every first visit.
+Headings are **DM Serif Display** and reading text is **DM Sans**, chosen on 2026-12-11 after a
+trial of five heading and body pairs. The header, the footer, and code stay in the reader's
+system faces: `--font-sans`, `--font-serif`, and `--font-mono` in `config.scss` are plain
+system stacks, and the two webfonts fall back to them (`--font-body` to the sans,
+`--font-heading` to the serif). Captions, sidenotes, and dates belong to the content, so they
+take `--font-body` too. Both families came out of one commission, drawn by Colophon
+Foundry for DeepMind in 2019: DM Sans from Poppins, DM Serif from Adobe's Source Serif.
 
-**Headings: Alumni Sans.** `h1` to `h6` take `--font-heading`, Alumni Sans, the tall condensed
-face oinam.com uses for its headings, chosen after a day's trial beside Fraunces. It is the
-site's only webfont:
+Before them: Geist for the body from 2026-11-15, removed on 2026-11-28; Alumni Sans, the tall
+condensed face oinam.com uses, for headings from 2026-11-28 to 2026-12-11. Alumni Sans and
+Playfair Display stay on file in `assets/fonts/`, parked, and are not loaded.
 
-- **One file, ~34 KB**, variable, clamped to wght 300-700 and subset to Latin. Cached a year
-  under a hashed name, so a reader pays once.
-- **Preloaded in `default.html`**, with `crossorigin`, and **`font-display: optional`**: it
-  paints first or not at all on that page, so there is no flicker. A miss draws the headings in
-  the system sans.
-- `hash-assets.mjs` rewrites the preload URL along with the CSS's, and a build test fails if a
-  page's preloads and the stylesheet's fonts ever disagree.
+- **Three files, cut down.** DM Sans is pinned to its text optical size and clamped to wght
+  300-700, which halves it; DM Serif Display is one weight with no italic; all three are subset
+  to Latin plus the transliteration letters the posts use. About 54 KB on a first visit, plus
+  32 KB for the italic. Cached a year under hashed names, so a reader pays once.
+- **The two upright files are preloaded in `default.html`**, with `crossorigin`, and every face
+  is **`font-display: optional`**: it paints first or not at all on that page, so there is no
+  flicker. A miss draws the page in the system faces.
+- **The italic is not preloaded.** It loads when a page first uses it, so on a first visit an
+  italic may show in the system face. Preloading it would put the largest file on every page,
+  emphasis or not.
+- `hash-assets.mjs` rewrites the preload URLs along with the CSS's, and a build test fails if a
+  page's preloads and the stylesheet's upright fonts ever disagree.
 
-How to regenerate the file is in `_sass/fonts.scss`. Page and post titles are `--step-3`, one
-step above `h2`. A face is never parked in the CSS unused: the build test requires every face to
-be preloaded, so a standby would be a wasted download on every page.
+How to regenerate the files is in `_sass/fonts.scss`. Page and post titles are `--step-3`, one
+step above `h2`. A face is never declared in the CSS unused: the build test requires every
+upright face to be preloaded, so a standby would be a wasted download on every page. A parked
+face is a file only.
 
 **Text size belongs to the browser.** The Kindle-style `[data-text-size]` buttons and the
 `--text-scale` multiplier are gone. The scale is in `rem`, and `body` is `1rem` rather than the

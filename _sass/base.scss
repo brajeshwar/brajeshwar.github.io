@@ -591,7 +591,7 @@ figcaption {
   margin: 0;
   padding: var(--space-2xs) 0;
 
-  font-family: var(--font-family-sans-serif);
+  font-family: var(--font-body);
   font-size: var(--step--1);
   color: var(--text-muted); /* restrained, per SPEC §4.3 */
   border-bottom: var(--border-size) var(--border-style) var(--rule);
@@ -783,7 +783,7 @@ body:has(.gallery) {
   background: none;
   border-radius: 0;
 
-  font-family: var(--font-family-sans-serif);
+  font-family: var(--font-body);
   font-size: var(--step--1); /* one step up the scale — larger, easier margin read */
   font-weight: var(--font-weight);
   line-height: var(--scale-small);
@@ -869,7 +869,7 @@ sup[id^='fnref'].is-open a {
   background: var(--bg-color-low);
   border-radius: var(--border-radius);
 
-  font-family: var(--font-family-sans-serif);
+  font-family: var(--font-body);
   font-size: var(--step--1);
   font-weight: var(--font-weight);
   line-height: var(--scale-small);

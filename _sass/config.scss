@@ -79,8 +79,9 @@
 /* CONFIG */
 
 :root {
-  /* Font stacks: the system's own, all three. The one webfont is the
-     headings' (fonts.scss). */
+  /* Font stacks: the system's own, all three. The webfonts, DM Sans
+     for reading and DM Serif Display for headings, are in fonts.scss
+     and fall back to these. */
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
@@ -88,9 +89,8 @@
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-  --font-body: var(--font-sans);
-  /* Headings are Alumni Sans; the face is in fonts.scss. */
-  --font-heading: 'Alumni Sans', var(--font-sans);
+  --font-body: 'DM Sans', var(--font-sans);
+  --font-heading: 'DM Serif Display', var(--font-serif);
 
   /* Older names that components still use. */
   --font-family-sans-serif: var(--font-sans);
