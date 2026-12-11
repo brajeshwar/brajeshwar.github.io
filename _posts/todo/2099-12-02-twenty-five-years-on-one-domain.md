@@ -4,13 +4,13 @@ I registered `brajeshwar.com` on June 11, 2001, on a dare. A programmer I met at
 
 That was twenty-five years ago this year. The domain is the one thing that has not changed.
 
-## Everything else moved
+## Keep Moving
 
 The software moved first. Blogspot, then Movable Type in 2002, then WordPress by 2003 or 2004, back when it was still in beta. I stayed on WordPress for about eighteen years. In 2021, for the site’s twentieth birthday, I left it for plain Markdown files and Jekyll, and deleted more than 250 articles on the way out.
 
 The hosts moved too: a few local shared servers, then Media Temple, Medium Cube, Pagely, and WPEngine, and now GitHub Pages behind Cloudflare. Each move felt like a big decision at the time. None of them matters now.
 
-The writing moved most of all. I wrote 226 articles in 2011 and two in 2015. Then the count crept back up, and last year I wrote 156. [TODO: what changed in 2024 and 2025 that brought you back.]
+The writing moved most of all. I wrote 226 articles in 2011 and two in 2015. Then the count crept back up, and last year I wrote 150+. [TODO: what changed in 2024 and 2025 that brought you back.]
 
 ## What lasted
 
