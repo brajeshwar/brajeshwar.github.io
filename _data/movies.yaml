@@ -50,6 +50,10 @@
   year: 1999
   img: american-beauty.webp
   url: https://en.wikipedia.org/wiki/American_Beauty_(1999_film)
+- title: "American History X"
+  year: 1998
+  img: american-history-x.webp
+  url: https://en.wikipedia.org/wiki/American_History_X
 - title: "Apocalypse Now"
   year: 1979
   img: apocalypse-now.webp
@@ -170,6 +174,10 @@
   year: 1988
   img: die-hard.webp
   url: https://en.wikipedia.org/wiki/Die_Hard
+- title: "Django"
+  year: 1966
+  img: django.webp
+  url: https://en.wikipedia.org/wiki/Django_(1966_film)
 - title: "Django Unchained"
   year: 2012
   img: django-unchained.webp
@@ -314,6 +322,10 @@
   year: 2013
   img: her.webp
   url: /2023/her/
+- title: "Hidden Figures"
+  year: 2016
+  img: hidden-figures.webp
+  url: https://en.wikipedia.org/wiki/Hidden_Figures
 - title: "How to Train Your Dragon"
   year: 2010
   img: how-to-train-your-dragon.webp
@@ -766,6 +778,10 @@
   year: 1999
   img: the-green-mile.webp
   url: https://en.wikipedia.org/wiki/The_Green_Mile_(film)
+- title: "The Hateful Eight"
+  year: 2015
+  img: the-hateful-eight.webp
+  url: https://en.wikipedia.org/wiki/The_Hateful_Eight
 - title: "The Imitation Game"
   year: 2014
   img: the-imitation-game.webp

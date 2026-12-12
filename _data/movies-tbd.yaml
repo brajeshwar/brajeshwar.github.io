@@ -14,10 +14,6 @@
   year: 1984
   img: amadeus.webp
   url: https://en.wikipedia.org/wiki/Amadeus_(film)
-- title: "American History X"
-  year: 1998
-  img: american-history-x.webp
-  url: https://en.wikipedia.org/wiki/American_History_X
 - title: "Before Sunrise"
   year: 1995
   img: before-sunrise.webp
@@ -70,10 +66,6 @@
   year: 1988
   img: grave-of-the-fireflies.webp
   url: https://en.wikipedia.org/wiki/Grave_of_the_Fireflies
-- title: "Hidden Figures"
-  year: 2016
-  img: hidden-figures.webp
-  url: https://en.wikipedia.org/wiki/Hidden_Figures
 - title: "Howl's Moving Castle"
   year: 2004
   img: howls-moving-castle.webp
@@ -158,10 +150,6 @@
   year: 1920
   img: the-cabinet-of-dr-caligari.webp
   url: https://en.wikipedia.org/wiki/The_Cabinet_of_Dr._Caligari
-- title: "The Hateful Eight"
-  year: 2015
-  img: the-hateful-eight.webp
-  url: https://en.wikipedia.org/wiki/The_Hateful_Eight
 - title: "The Help"
   year: 2011
   img: the-help.webp
