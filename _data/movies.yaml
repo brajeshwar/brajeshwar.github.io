@@ -2,26 +2,102 @@
   year: 1957
   img: 12-angry-men.webp
   url: https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)
+- title: "12 Years a Slave"
+  year: 2013
+  img: 12-years-a-slave.webp
+  url: https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)
+- title: "1917"
+  year: 2019
+  img: 1917.webp
+  url: https://en.wikipedia.org/wiki/1917_(2019_film)
 - title: "2001: A Space Odyssey"
   year: 1968
   img: 2001-a-space-odyssey.webp
   url: "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey"
+- title: "A Beautiful Mind"
+  year: 2001
+  img: a-beautiful-mind.webp
+  url: https://en.wikipedia.org/wiki/A_Beautiful_Mind
+- title: "A Clockwork Orange"
+  year: 1971
+  img: a-clockwork-orange.webp
+  url: https://en.wikipedia.org/wiki/A_Clockwork_Orange_(film)
 - title: "A Trip to the Moon"
   year: 1902
   img: a-trip-to-the-moon.webp
   url: https://en.wikipedia.org/wiki/A_Trip_to_the_Moon
+- title: "About Time"
+  year: 2013
+  img: about-time.webp
+  url: https://en.wikipedia.org/wiki/About_Time_(2013_film)
+- title: "Alien"
+  year: 1979
+  img: alien.webp
+  url: https://en.wikipedia.org/wiki/Alien_(film)
+- title: "Aliens"
+  year: 1986
+  img: aliens.webp
+  url: https://en.wikipedia.org/wiki/Aliens_(film)
+- title: "All Quiet on the Western Front"
+  year: 2022
+  img: all-quiet-on-the-western-front.webp
+  url: https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front_(2022_film)
+- title: "Amélie"
+  year: 2001
+  img: amelie.webp
+  url: https://en.wikipedia.org/wiki/Am%C3%A9lie
+- title: "American Beauty"
+  year: 1999
+  img: american-beauty.webp
+  url: https://en.wikipedia.org/wiki/American_Beauty_(1999_film)
+- title: "Apocalypse Now"
+  year: 1979
+  img: apocalypse-now.webp
+  url: https://en.wikipedia.org/wiki/Apocalypse_Now
 - title: "Avatar"
   year: 2009
   img: avatar.webp
   url: https://en.wikipedia.org/wiki/Avatar_(2009_film)
+- title: "Avengers: Endgame"
+  year: 2019
+  img: avengers-endgame.webp
+  url: "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+- title: "Avengers: Infinity War"
+  year: 2018
+  img: avengers-infinity-war.webp
+  url: "https://en.wikipedia.org/wiki/Avengers:_Infinity_War"
 - title: "Back to the Future"
   year: 1985
   img: back-to-the-future.webp
   url: https://en.wikipedia.org/wiki/Back_to_the_Future
+- title: "Back to the Future Part II"
+  year: 1989
+  img: back-to-the-future-part-ii.webp
+  url: https://en.wikipedia.org/wiki/Back_to_the_Future_Part_II
+- title: "Batman Begins"
+  year: 2005
+  img: batman-begins.webp
+  url: https://en.wikipedia.org/wiki/Batman_Begins
+- title: "Beauty and the Beast"
+  year: 1991
+  img: beauty-and-the-beast.webp
+  url: https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)
 - title: "Bicycle Thieves"
   year: 1948
   img: bicycle-thieves.webp
   url: https://en.wikipedia.org/wiki/Bicycle_Thieves
+- title: "Big Fish"
+  year: 2003
+  img: big-fish.webp
+  url: https://en.wikipedia.org/wiki/Big_Fish
+- title: "Big Hero 6"
+  year: 2014
+  img: big-hero-6.webp
+  url: https://en.wikipedia.org/wiki/Big_Hero_6_(film)
+- title: "Black Swan"
+  year: 2010
+  img: black-swan.webp
+  url: https://en.wikipedia.org/wiki/Black_Swan_(film)
 - title: "Blade Runner"
   year: 1982
   img: blade-runner.webp
@@ -30,10 +106,42 @@
   year: 2017
   img: blade-runner-2049.webp
   url: https://en.wikipedia.org/wiki/Blade_Runner_2049
+- title: "Bohemian Rhapsody"
+  year: 2018
+  img: bohemian-rhapsody.webp
+  url: https://en.wikipedia.org/wiki/Bohemian_Rhapsody_(film)
+- title: "Braveheart"
+  year: 1995
+  img: braveheart.webp
+  url: https://en.wikipedia.org/wiki/Braveheart
 - title: "Bridge to Terabithia"
   year: 2007
   img: bridge-to-terabithia.webp
   url: https://en.wikipedia.org/wiki/Bridge_to_Terabithia_(2007_film)
+- title: "Brokeback Mountain"
+  year: 2005
+  img: brokeback-mountain.webp
+  url: https://en.wikipedia.org/wiki/Brokeback_Mountain
+- title: "Captain Fantastic"
+  year: 2016
+  img: captain-fantastic.webp
+  url: https://en.wikipedia.org/wiki/Captain_Fantastic_(film)
+- title: "Casablanca"
+  year: 1943
+  img: casablanca.webp
+  url: https://en.wikipedia.org/wiki/Casablanca_(film)
+- title: "Catch Me If You Can"
+  year: 2002
+  img: catch-me-if-you-can.webp
+  url: https://en.wikipedia.org/wiki/Catch_Me_If_You_Can
+- title: "City of God"
+  year: 2002
+  img: city-of-god.webp
+  url: https://en.wikipedia.org/wiki/City_of_God_(2002_film)
+- title: "Coco"
+  year: 2017
+  img: coco.webp
+  url: https://en.wikipedia.org/wiki/Coco_(2017_film)
 - title: "Colossus: The Forbin Project"
   year: 1970
   img: colossus-the-forbin-project.webp
@@ -46,6 +154,10 @@
   year: 1997
   img: contact.webp
   url: https://en.wikipedia.org/wiki/Contact_(1997_American_film)
+- title: "Coraline"
+  year: 2009
+  img: coraline.webp
+  url: https://en.wikipedia.org/wiki/Coraline_(film)
 - title: "Cube"
   year: 1997
   img: cube.webp
@@ -54,18 +166,54 @@
   year: 1981
   img: das-boot.webp
   url: https://en.wikipedia.org/wiki/Das_Boot
+- title: "Die Hard"
+  year: 1988
+  img: die-hard.webp
+  url: https://en.wikipedia.org/wiki/Die_Hard
+- title: "Django Unchained"
+  year: 2012
+  img: django-unchained.webp
+  url: https://en.wikipedia.org/wiki/Django_Unchained
 - title: "Donnie Darko"
   year: 2001
   img: donnie-darko.webp
   url: https://en.wikipedia.org/wiki/Donnie_Darko
+- title: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb"
+  year: 1964
+  img: dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb.webp
+  url: https://en.wikipedia.org/wiki/Dr._Strangelove
+- title: "Dune"
+  year: 2021
+  img: dune.webp
+  url: https://en.wikipedia.org/wiki/Dune_(2021_film)
+- title: "Dune: Part Two"
+  year: 2024
+  img: dune-part-two.webp
+  url: "https://en.wikipedia.org/wiki/Dune:_Part_Two"
 - title: "Dunkirk"
   year: 2017
   img: dunkirk.webp
   url: https://en.wikipedia.org/wiki/Dunkirk_(2017_film)
+- title: "Edward Scissorhands"
+  year: 1990
+  img: edward-scissorhands.webp
+  url: https://en.wikipedia.org/wiki/Edward_Scissorhands
 - title: "Eternal Sunshine of the Spotless Mind"
   year: 2004
   img: eternal-sunshine-of-the-spotless-mind.webp
   url: https://en.wikipedia.org/wiki/Eternal_Sunshine_of_the_Spotless_Mind
+- title: "Everything Everywhere All at Once"
+  year: 2022
+  img: everything-everywhere-all-at-once.webp
+  url: https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once
+- title: "F1"
+  year: 2025
+  img: f1.webp
+  url: https://en.wikipedia.org/wiki/F1_(film)
+- title: "Fantastic Mr. Fox"
+  year: 2009
+  img: fantastic-mr-fox.webp
+  url: https://en.wikipedia.org/wiki/Fantastic_Mr._Fox_(film)
 - title: "Fargo"
   year: 1996
   img: fargo.webp
@@ -74,26 +222,78 @@
   year: 1999
   img: fight-club.webp
   url: https://en.wikipedia.org/wiki/Fight_Club
+- title: "Finding Nemo"
+  year: 2003
+  img: finding-nemo.webp
+  url: https://en.wikipedia.org/wiki/Finding_Nemo
 - title: "For a Few Dollars More"
   year: 1965
   img: for-a-few-dollars-more.webp
   url: https://en.wikipedia.org/wiki/For_a_Few_Dollars_More
+- title: "Ford v Ferrari"
+  year: 2019
+  img: ford-v-ferrari.webp
+  url: https://en.wikipedia.org/wiki/Ford_v_Ferrari
 - title: "Forrest Gump"
   year: 1994
   img: forrest-gump.webp
   url: https://en.wikipedia.org/wiki/Forrest_Gump
+- title: "Full Metal Jacket"
+  year: 1987
+  img: full-metal-jacket.webp
+  url: https://en.wikipedia.org/wiki/Full_Metal_Jacket
 - title: "Ghost in the Shell (攻殻機動隊)"
   year: 1995
   img: ghost-in-the-shell.webp
   url: https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)
+- title: "Gifted"
+  year: 2017
+  img: gifted.webp
+  url: https://en.wikipedia.org/wiki/Gifted_(2017_film)
 - title: "Gladiator"
   year: 2000
   img: gladiator.webp
   url: https://en.wikipedia.org/wiki/Gladiator_(2000_film)
+- title: "Gone Girl"
+  year: 2014
+  img: gone-girl.webp
+  url: https://en.wikipedia.org/wiki/Gone_Girl_(film)
+- title: "Good Will Hunting"
+  year: 1997
+  img: good-will-hunting.webp
+  url: https://en.wikipedia.org/wiki/Good_Will_Hunting
+- title: "GoodFellas"
+  year: 1990
+  img: goodfellas.webp
+  url: https://en.wikipedia.org/wiki/Goodfellas
+- title: "Gran Torino"
+  year: 2008
+  img: gran-torino.webp
+  url: https://en.wikipedia.org/wiki/Gran_Torino
+- title: "Green Book"
+  year: 2018
+  img: green-book.webp
+  url: https://en.wikipedia.org/wiki/Green_Book_(film)
 - title: "Groundhog Day"
   year: 1993
   img: groundhog-day.webp
   url: https://en.wikipedia.org/wiki/Groundhog_Day_(film)
+- title: "Guardians of the Galaxy"
+  year: 2014
+  img: guardians-of-the-galaxy.webp
+  url: https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)
+- title: "Guardians of the Galaxy Vol. 3"
+  year: 2023
+  img: guardians-of-the-galaxy-vol-3.webp
+  url: https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3
+- title: "Hachi: A Dog's Tale"
+  year: 2009
+  img: hachi-a-dogs-tale.webp
+  url: "https://en.wikipedia.org/wiki/Hachi:_A_Dog's_Tale"
+- title: "Hacksaw Ridge"
+  year: 2016
+  img: hacksaw-ridge.webp
+  url: https://en.wikipedia.org/wiki/Hacksaw_Ridge
 - title: "Harakiri (切腹)"
   year: 1962
   img: harakiri.webp
@@ -106,10 +306,22 @@
   year: 2001-2011
   img: harry-potter.webp
   url: https://en.wikipedia.org/wiki/Harry_Potter_(film_series)
+- title: "Heat"
+  year: 1995
+  img: heat.webp
+  url: https://en.wikipedia.org/wiki/Heat_(1995_film)
 - title: "Her"
   year: 2013
   img: her.webp
   url: /2023/her/
+- title: "How to Train Your Dragon"
+  year: 2010
+  img: how-to-train-your-dragon.webp
+  url: https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)
+- title: "How to Train Your Dragon: The Hidden World"
+  year: 2019
+  img: how-to-train-your-dragon-the-hidden-world.webp
+  url: "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon:_The_Hidden_World"
 - title: "Identity"
   year: 2003
   img: identity.webp
@@ -122,26 +334,106 @@
   year: 2010
   img: inception.webp
   url: https://en.wikipedia.org/wiki/Inception
+- title: "Indiana Jones and the Last Crusade"
+  year: 1989
+  img: indiana-jones-and-the-last-crusade.webp
+  url: https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade
+- title: "Inglourious Basterds"
+  year: 2009
+  img: inglourious-basterds.webp
+  url: https://en.wikipedia.org/wiki/Inglourious_Basterds
+- title: "Inside Out"
+  year: 2015
+  img: inside-out.webp
+  url: https://en.wikipedia.org/wiki/Inside_Out
 - title: "Interstellar"
   year: 2014
   img: interstellar.webp
   url: https://en.wikipedia.org/wiki/Interstellar_(film)
+- title: "Into the Wild"
+  year: 2007
+  img: into-the-wild.webp
+  url: https://en.wikipedia.org/wiki/Into_the_Wild_(film)
 - title: "Iron Man"
   year: 2008
   img: iron-man.webp
   url: https://en.wikipedia.org/wiki/Iron_Man_(2008_film)
+- title: "Isle of Dogs"
+  year: 2018
+  img: isle-of-dogs.webp
+  url: https://en.wikipedia.org/wiki/Isle_of_Dogs_(film)
+- title: "It's a Wonderful Life"
+  year: 1946
+  img: its-a-wonderful-life.webp
+  url: https://en.wikipedia.org/wiki/It's_a_Wonderful_Life
+- title: "Jaws"
+  year: 1975
+  img: jaws.webp
+  url: https://en.wikipedia.org/wiki/Jaws_(film)
 - title: "John Wick"
   year: 2014-2023
   img: john-wick.webp
   url: https://en.wikipedia.org/wiki/John_Wick
+- title: "Jojo Rabbit"
+  year: 2019
+  img: jojo-rabbit.webp
+  url: https://en.wikipedia.org/wiki/Jojo_Rabbit
+- title: "Joker"
+  year: 2019
+  img: joker.webp
+  url: https://en.wikipedia.org/wiki/Joker_(2019_film)
+- title: "Jurassic Park"
+  year: 1993
+  img: jurassic-park.webp
+  url: https://en.wikipedia.org/wiki/Jurassic_Park
 - title: "Kill Bill"
   year: 2003-2004
   img: kill-bill.webp
   url: "https://en.wikipedia.org/wiki/Kill_Bill%3A_Volume_1"
+- title: "Knives Out"
+  year: 2019
+  img: knives-out.webp
+  url: https://en.wikipedia.org/wiki/Knives_Out
+- title: "L.A. Confidential"
+  year: 1997
+  img: la-confidential.webp
+  url: https://en.wikipedia.org/wiki/L.A._Confidential_(film)
+- title: "La La Land"
+  year: 2016
+  img: la-la-land.webp
+  url: https://en.wikipedia.org/wiki/La_La_Land
 - title: "Léon: The Professional"
   year: 1994
   img: leon-the-professional.webp
   url: "https://en.wikipedia.org/wiki/Léon:_The_Professional"
+- title: "Life Is Beautiful"
+  year: 1997
+  img: life-is-beautiful.webp
+  url: https://en.wikipedia.org/wiki/Life_Is_Beautiful
+- title: "Lion"
+  year: 2016
+  img: lion.webp
+  url: https://en.wikipedia.org/wiki/Lion_(2016_film)
+- title: "Little Miss Sunshine"
+  year: 2006
+  img: little-miss-sunshine.webp
+  url: https://en.wikipedia.org/wiki/Little_Miss_Sunshine
+- title: "Lock, Stock and Two Smoking Barrels"
+  year: 1998
+  img: lock-stock-and-two-smoking-barrels.webp
+  url: https://en.wikipedia.org/wiki/Lock,_Stock_and_Two_Smoking_Barrels
+- title: "Logan"
+  year: 2017
+  img: logan.webp
+  url: https://en.wikipedia.org/wiki/Logan_(film)
+- title: "Luca"
+  year: 2021
+  img: luca.webp
+  url: https://en.wikipedia.org/wiki/Luca_(2021_film)
+- title: "Me Before You"
+  year: 2016
+  img: me-before-you.webp
+  url: https://en.wikipedia.org/wiki/Me_Before_You
 - title: "Memento"
   year: 2000
   img: memento.webp
@@ -150,10 +442,18 @@
   year: 1927
   img: metropolis.webp
   url: https://en.wikipedia.org/wiki/Metropolis_(1927_film)
+- title: "Million Dollar Baby"
+  year: 2004
+  img: million-dollar-baby.webp
+  url: https://en.wikipedia.org/wiki/Million_Dollar_Baby
 - title: "Mission: Impossible"
   year: 1996-2025
   img: mission-impossible.webp
   url: https://en.wikipedia.org/wiki/Mission:_Impossible_(film_series)
+- title: "Monsters, Inc."
+  year: 2001
+  img: monsters-inc.webp
+  url: https://en.wikipedia.org/wiki/Monsters,_Inc.
 - title: "Monty Python and the Holy Grail"
   year: 1975
   img: monty-python-and-the-holy-grail.webp
@@ -162,10 +462,38 @@
   year: 1979
   img: monty-pythons-life-of-brian.webp
   url: "https://en.wikipedia.org/wiki/Monty_Python%27s_Life_of_Brian"
+- title: "Mr. Nobody"
+  year: 2009
+  img: mr-nobody.webp
+  url: https://en.wikipedia.org/wiki/Mr._Nobody_(film)
+- title: "Mulan"
+  year: 1998
+  img: mulan.webp
+  url: https://en.wikipedia.org/wiki/Mulan_(1998_film)
+- title: "Mulholland Drive"
+  year: 2001
+  img: mulholland-drive.webp
+  url: https://en.wikipedia.org/wiki/Mulholland_Drive_(film)
+- title: "My Neighbor Totoro"
+  year: 1988
+  img: my-neighbor-totoro.webp
+  url: https://en.wikipedia.org/wiki/My_Neighbor_Totoro
+- title: "Mystic River"
+  year: 2003
+  img: mystic-river.webp
+  url: https://en.wikipedia.org/wiki/Mystic_River_(film)
+- title: "Nightcrawler"
+  year: 2014
+  img: nightcrawler.webp
+  url: https://en.wikipedia.org/wiki/Nightcrawler_(film)
 - title: "No Country for Old Men"
   year: 2007
   img: no-country-for-old-men.webp
   url: https://en.wikipedia.org/wiki/No_Country_for_Old_Men
+- title: "Nobody"
+  year: 2021
+  img: nobody.webp
+  url: https://en.wikipedia.org/wiki/Nobody_(2021_film)
 - title: "North by Northwest"
   year: 1959
   img: north-by-northwest.webp
@@ -178,6 +506,18 @@
   year: 2013
   img: oblivion.webp
   url: https://en.wikipedia.org/wiki/Oblivion_(2013_film)
+- title: "Obsession"
+  year: 2026
+  img: obsession.webp
+  url: https://en.wikipedia.org/wiki/Obsession_(2025_film)
+- title: "Oldboy"
+  year: 2003
+  img: oldboy.webp
+  url: https://en.wikipedia.org/wiki/Oldboy_(2003_film)
+- title: "Once Upon a Time in America"
+  year: 1984
+  img: once-upon-a-time-in-america.webp
+  url: https://en.wikipedia.org/wiki/Once_Upon_a_Time_in_America
 - title: "Once Upon a Time in the West"
   year: 1968
   img: once-upon-a-time-in-the-west.webp
@@ -186,18 +526,58 @@
   year: 1975
   img: one-flew-over-the-cuckoos-nest.webp
   url: "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_(film)"
-- title: "Predestination"
-  year: 2015
-  img: predestination.webp
-  url: https://en.wikipedia.org/wiki/Predestination_(film)
+- title: "Oppenheimer"
+  year: 2023
+  img: oppenheimer.webp
+  url: https://en.wikipedia.org/wiki/Oppenheimer_(film)
+- title: "Pan's Labyrinth"
+  year: 2006
+  img: pans-labyrinth.webp
+  url: https://en.wikipedia.org/wiki/Pan's_Labyrinth
+- title: "Parasite"
+  year: 2019
+  img: parasite.webp
+  url: https://en.wikipedia.org/wiki/Parasite_(2019_film)
 - title: "Pi"
   year: 1998
   img: pi.webp
   url: https://en.wikipedia.org/wiki/Pi_(film)
+- title: "Pirates of the Caribbean: The Curse of the Black Pearl"
+  year: 2003
+  img: pirates-of-the-caribbean-the-curse-of-the-black-pearl.webp
+  url: "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl"
+- title: "Predestination"
+  year: 2015
+  img: predestination.webp
+  url: https://en.wikipedia.org/wiki/Predestination_(film)
+- title: "Pride & Prejudice"
+  year: 2005
+  img: pride-and-prejudice.webp
+  url: https://en.wikipedia.org/wiki/Pride_%26_Prejudice_(2005_film)
+- title: "Project Hail Mary"
+  year: 2026
+  img: project-hail-mary.webp
+  url: https://en.wikipedia.org/wiki/Project_Hail_Mary_(film)
+- title: "Psycho"
+  year: 1960
+  img: psycho.webp
+  url: https://en.wikipedia.org/wiki/Psycho_(1960_film)
 - title: "Pulp Fiction"
   year: 1994
   img: pulp-fiction.webp
   url: https://en.wikipedia.org/wiki/Pulp_Fiction
+- title: "Puss in Boots: The Last Wish"
+  year: 2022
+  img: puss-in-boots-the-last-wish.webp
+  url: "https://en.wikipedia.org/wiki/Puss_in_Boots:_The_Last_Wish"
+- title: "Raiders of the Lost Ark"
+  year: 1981
+  img: raiders-of-the-lost-ark.webp
+  url: https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark
+- title: "Rain Man"
+  year: 1988
+  img: rain-man.webp
+  url: https://en.wikipedia.org/wiki/Rain_Man
 - title: "Rambo"
   year: 1982-2019
   img: rambo.webp
@@ -206,18 +586,42 @@
   year: 1950
   img: rashomon.webp
   url: https://en.wikipedia.org/wiki/Rashomon
+- title: "Ratatouille"
+  year: 2007
+  img: ratatouille.webp
+  url: https://en.wikipedia.org/wiki/Ratatouille_(film)
+- title: "Raya and the Last Dragon"
+  year: 2021
+  img: raya-and-the-last-dragon.webp
+  url: https://en.wikipedia.org/wiki/Raya_and_the_Last_Dragon
 - title: "Rear Window"
   year: 1954
   img: rear-window.webp
   url: https://en.wikipedia.org/wiki/Rear_Window
+- title: "Requiem for a Dream"
+  year: 2000
+  img: requiem-for-a-dream.webp
+  url: https://en.wikipedia.org/wiki/Requiem_for_a_Dream
 - title: "Reservoir Dogs"
   year: 1992
   img: reservoir-dogs.webp
   url: https://en.wikipedia.org/wiki/Reservoir_Dogs
-- title: "The Rocketeer"
-  year: 1991
-  img: the-rocketeer.webp
-  url: https://en.wikipedia.org/wiki/The_Rocketeer_(film)
+- title: "Return of the Jedi"
+  year: 1983
+  img: return-of-the-jedi.webp
+  url: https://en.wikipedia.org/wiki/Return_of_the_Jedi
+- title: "Rocky"
+  year: 1976
+  img: rocky.webp
+  url: https://en.wikipedia.org/wiki/Rocky
+- title: "Room"
+  year: 2015
+  img: room.webp
+  url: https://en.wikipedia.org/wiki/Room_(2015_film)
+- title: "Saving Private Ryan"
+  year: 1998
+  img: saving-private-ryan.webp
+  url: https://en.wikipedia.org/wiki/Saving_Private_Ryan
 - title: "Scarface"
   year: 1983
   img: scarface.webp
@@ -226,22 +630,70 @@
   year: 1993
   img: schindlers-list.webp
   url: "https://en.wikipedia.org/wiki/Schindler%27s_List"
+- title: "Se7en"
+  year: 1995
+  img: se7en.webp
+  url: https://en.wikipedia.org/wiki/Seven_(1995_film)
 - title: "Seven Samurai (七人の侍)"
   year: 1954
   img: seven-samurai.webp
   url: https://en.wikipedia.org/wiki/Seven_Samurai
-- title: "Spirited Away (千と千尋の神隠し)"
+- title: "Shrek"
   year: 2001
-  img: spirited-away.webp
-  url: https://en.wikipedia.org/wiki/Spirited_Away
-- title: "Sunset Boulevard"
-  year: 1950
-  img: sunset-boulevard.webp
-  url: https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)
+  img: shrek.webp
+  url: https://en.wikipedia.org/wiki/Shrek
 - title: "Shutter Island"
   year: 2010
   img: shutter-island.webp
   url: https://en.wikipedia.org/wiki/Shutter_Island_(film)
+- title: "Slumdog Millionaire"
+  year: 2008
+  img: slumdog-millionaire.webp
+  url: https://en.wikipedia.org/wiki/Slumdog_Millionaire
+- title: "Snatch"
+  year: 2000
+  img: snatch.webp
+  url: https://en.wikipedia.org/wiki/Snatch_(film)
+- title: "Spider-Man: Across the Spider-Verse"
+  year: 2023
+  img: spider-man-across-the-spider-verse.webp
+  url: "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse"
+- title: "Spider-Man: Brand New Day"
+  year: 2026
+  img: spider-man-brand-new-day.webp
+  url: "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day"
+- title: "Spider-Man: Into the Spider-Verse"
+  year: 2018
+  img: spider-man-into-the-spider-verse.webp
+  url: "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse"
+- title: "Spider-Man: No Way Home"
+  year: 2021
+  img: spider-man-no-way-home.webp
+  url: "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home"
+- title: "Spirit: Stallion of the Cimarron"
+  year: 2002
+  img: spirit-stallion-of-the-cimarron.webp
+  url: "https://en.wikipedia.org/wiki/Spirit:_Stallion_of_the_Cimarron"
+- title: "Spirited Away (千と千尋の神隠し)"
+  year: 2001
+  img: spirited-away.webp
+  url: https://en.wikipedia.org/wiki/Spirited_Away
+- title: "Spotlight"
+  year: 2015
+  img: spotlight.webp
+  url: https://en.wikipedia.org/wiki/Spotlight_(film)
+- title: "Stand by Me"
+  year: 1986
+  img: stand-by-me.webp
+  url: https://en.wikipedia.org/wiki/Stand_by_Me_(film)
+- title: "Star Wars"
+  year: 1977
+  img: star-wars.webp
+  url: https://en.wikipedia.org/wiki/Star_Wars_(film)
+- title: "Sunset Boulevard"
+  year: 1950
+  img: sunset-boulevard.webp
+  url: https://en.wikipedia.org/wiki/Sunset_Boulevard_(film)
 - title: "Taxi Driver"
   year: 1976
   img: taxi-driver.webp
@@ -250,22 +702,162 @@
   year: 2020
   img: tenet.webp
   url: https://en.wikipedia.org/wiki/Tenet_(film)
+- title: "Terminator 2: Judgment Day"
+  year: 1991
+  img: terminator-2-judgment-day.webp
+  url: "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day"
+- title: "The Avengers"
+  year: 2012
+  img: the-avengers.webp
+  url: https://en.wikipedia.org/wiki/The_Avengers_(2012_film)
+- title: "The Big Lebowski"
+  year: 1998
+  img: the-big-lebowski.webp
+  url: https://en.wikipedia.org/wiki/The_Big_Lebowski
+- title: "The Boy in the Striped Pyjamas"
+  year: 2008
+  img: the-boy-in-the-striped-pyjamas.webp
+  url: https://en.wikipedia.org/wiki/The_Boy_in_the_Striped_Pyjamas_(film)
 - title: "The Bridge on the River Kwai"
   year: 1957
   img: the-bridge-on-the-river-kwai.webp
   url: https://en.wikipedia.org/wiki/The_Bridge_on_the_River_Kwai
+- title: "The Dark Knight"
+  year: 2008
+  img: the-dark-knight.webp
+  url: https://en.wikipedia.org/wiki/The_Dark_Knight
+- title: "The Dark Knight Rises"
+  year: 2012
+  img: the-dark-knight-rises.webp
+  url: https://en.wikipedia.org/wiki/The_Dark_Knight_Rises
+- title: "The Departed"
+  year: 2006
+  img: the-departed.webp
+  url: https://en.wikipedia.org/wiki/The_Departed
+- title: "The Empire Strikes Back"
+  year: 1980
+  img: the-empire-strikes-back.webp
+  url: https://en.wikipedia.org/wiki/The_Empire_Strikes_Back
+- title: "The Exorcist"
+  year: 1973
+  img: the-exorcist.webp
+  url: https://en.wikipedia.org/wiki/The_Exorcist
+- title: "The Godfather"
+  year: 1972
+  img: the-godfather.webp
+  url: https://en.wikipedia.org/wiki/The_Godfather
+- title: "The Godfather Part II"
+  year: 1974
+  img: the-godfather-part-ii.webp
+  url: https://en.wikipedia.org/wiki/The_Godfather_Part_II
 - title: "The Good, the Bad and the Ugly"
   year: 1966
   img: the-good-the-bad-and-the-ugly.webp
   url: "https://en.wikipedia.org/wiki/The_Good,_the_Bad_and_the_Ugly"
+- title: "The Grand Budapest Hotel"
+  year: 2014
+  img: the-grand-budapest-hotel.webp
+  url: https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel
+- title: "The Greatest Showman"
+  year: 2017
+  img: the-greatest-showman.webp
+  url: https://en.wikipedia.org/wiki/The_Greatest_Showman
+- title: "The Green Mile"
+  year: 1999
+  img: the-green-mile.webp
+  url: https://en.wikipedia.org/wiki/The_Green_Mile_(film)
+- title: "The Imitation Game"
+  year: 2014
+  img: the-imitation-game.webp
+  url: https://en.wikipedia.org/wiki/The_Imitation_Game
+- title: "The Incredibles"
+  year: 2004
+  img: the-incredibles.webp
+  url: https://en.wikipedia.org/wiki/The_Incredibles
+- title: "The King's Speech"
+  year: 2010
+  img: the-kings-speech.webp
+  url: https://en.wikipedia.org/wiki/The_King's_Speech
 - title: "The Last of the Mohicans"
   year: 1992
   img: the-last-of-the-mohicans.webp
   url: https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans_(1992_film)
+- title: "The Lion King"
+  year: 1994
+  img: the-lion-king.webp
+  url: https://en.wikipedia.org/wiki/The_Lion_King
+- title: "The Lord of the Rings"
+  year: 2001-2003
+  img: the-lord-of-the-rings.webp
+  url: https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)
+- title: "The Martian"
+  year: 2015
+  img: the-martian.webp
+  url: https://en.wikipedia.org/wiki/The_Martian_(film)
 - title: "The Matrix"
   year: 1999-2003
   img: the-matrix.webp
   url: /2025/the-matrix/
+- title: "The Nightmare Before Christmas"
+  year: 1993
+  img: the-nightmare-before-christmas.webp
+  url: https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas
+- title: "The Notebook"
+  year: 2004
+  img: the-notebook.webp
+  url: https://en.wikipedia.org/wiki/The_Notebook
+- title: "The Odyssey"
+  year: 2026
+  img: the-odyssey.webp
+  url: https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)
+- title: "The Pianist"
+  year: 2002
+  img: the-pianist.webp
+  url: https://en.wikipedia.org/wiki/The_Pianist_(2002_film)
+- title: "The Prestige"
+  year: 2006
+  img: the-prestige.webp
+  url: https://en.wikipedia.org/wiki/The_Prestige_(film)
+- title: "The Princess Bride"
+  year: 1987
+  img: the-princess-bride.webp
+  url: https://en.wikipedia.org/wiki/The_Princess_Bride
+- title: "The Pursuit of Happyness"
+  year: 2006
+  img: the-pursuit-of-happyness.webp
+  url: https://en.wikipedia.org/wiki/The_Pursuit_of_Happyness
+- title: "The Rocketeer"
+  year: 1991
+  img: the-rocketeer.webp
+  url: https://en.wikipedia.org/wiki/The_Rocketeer_(film)
+- title: "The Shawshank Redemption"
+  year: 1994
+  img: the-shawshank-redemption.webp
+  url: https://en.wikipedia.org/wiki/The_Shawshank_Redemption
+- title: "The Shining"
+  year: 1980
+  img: the-shining.webp
+  url: https://en.wikipedia.org/wiki/The_Shining_(film)
+- title: "The Silence of the Lambs"
+  year: 1991
+  img: the-silence-of-the-lambs.webp
+  url: https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)
+- title: "The Sixth Sense"
+  year: 1999
+  img: the-sixth-sense.webp
+  url: https://en.wikipedia.org/wiki/The_Sixth_Sense
+- title: "The Terminator"
+  year: 1984
+  img: the-terminator.webp
+  url: https://en.wikipedia.org/wiki/The_Terminator
+- title: "The Theory of Everything"
+  year: 2014
+  img: the-theory-of-everything.webp
+  url: https://en.wikipedia.org/wiki/The_Theory_of_Everything_(2014_film)
+- title: "The Thing"
+  year: 1982
+  img: the-thing.webp
+  url: https://en.wikipedia.org/wiki/The_Thing_(1982_film)
 - title: "The Truman Show"
   year: 1998
   img: the-truman-show.webp
@@ -274,18 +866,30 @@
   year: 1995
   img: the-usual-suspects.webp
   url: https://en.wikipedia.org/wiki/The_Usual_Suspects
+- title: "The Whale"
+  year: 2022
+  img: the-whale.webp
+  url: https://en.wikipedia.org/wiki/The_Whale_(2022_film)
 - title: "The Wild Bunch"
   year: 1969
   img: the-wild-bunch.webp
   url: https://en.wikipedia.org/wiki/The_Wild_Bunch
-- title: "The Lord of the Rings"
-  year: 2001-2003
-  img: the-lord-of-the-rings.webp
-  url: https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)
-- title: "The Prestige"
-  year: 2006
-  img: the-prestige.webp
-  url: https://en.wikipedia.org/wiki/The_Prestige_(film)
+- title: "The Wild Robot"
+  year: 2024
+  img: the-wild-robot.webp
+  url: https://en.wikipedia.org/wiki/The_Wild_Robot
+- title: "The Wolf of Wall Street"
+  year: 2013
+  img: the-wolf-of-wall-street.webp
+  url: https://en.wikipedia.org/wiki/The_Wolf_of_Wall_Street_(2013_film)
+- title: "There Will Be Blood"
+  year: 2007
+  img: there-will-be-blood.webp
+  url: https://en.wikipedia.org/wiki/There_Will_Be_Blood
+- title: "Three Billboards Outside Ebbing, Missouri"
+  year: 2017
+  img: three-billboards-outside-ebbing-missouri.webp
+  url: https://en.wikipedia.org/wiki/Three_Billboards_Outside_Ebbing,_Missouri
 - title: "Titanic"
   year: 1997
   img: titanic.webp
@@ -302,23 +906,75 @@
   year: 2022
   img: top-gun-maverick.webp
   url: https://en.wikipedia.org/wiki/Top_Gun%3A_Maverick
+- title: "Toy Story"
+  year: 1995
+  img: toy-story.webp
+  url: https://en.wikipedia.org/wiki/Toy_Story
+- title: "Toy Story 3"
+  year: 2010
+  img: toy-story-3.webp
+  url: https://en.wikipedia.org/wiki/Toy_Story_3
+- title: "Train to Busan"
+  year: 2016
+  img: train-to-busan.webp
+  url: https://en.wikipedia.org/wiki/Train_to_Busan
+- title: "Trainspotting"
+  year: 1996
+  img: trainspotting.webp
+  url: https://en.wikipedia.org/wiki/Trainspotting_(film)
 - title: "Triangle"
   year: 2009
   img: triangle.webp
   url: https://en.wikipedia.org/wiki/Triangle_(2009_British_film)
+- title: "Unforgiven"
+  year: 1992
+  img: unforgiven.webp
+  url: https://en.wikipedia.org/wiki/Unforgiven
+- title: "Up"
+  year: 2009
+  img: up.webp
+  url: https://en.wikipedia.org/wiki/Up_(2009_film)
 - title: "V for Vendetta"
   year: 2005
   img: v-for-vendetta.webp
   url: https://en.wikipedia.org/wiki/V_for_Vendetta
+- title: "Vertigo"
+  year: 1958
+  img: vertigo.webp
+  url: https://en.wikipedia.org/wiki/Vertigo_(film)
+- title: "WALL·E"
+  year: 2008
+  img: wall-e.webp
+  url: https://en.wikipedia.org/wiki/WALL-E
+- title: "Warrior"
+  year: 2011
+  img: warrior.webp
+  url: https://en.wikipedia.org/wiki/Warrior_(2011_film)
 - title: "West Side Story"
   year: 1961
   img: west-side-story.webp
   url: https://en.wikipedia.org/wiki/West_Side_Story_(1961_film)
+- title: "Whiplash"
+  year: 2014
+  img: whiplash.webp
+  url: https://en.wikipedia.org/wiki/Whiplash_(2014_film)
 - title: "Windtalkers"
   year: 2002
   img: windtalkers.webp
   url: https://en.wikipedia.org/wiki/Windtalkers
+- title: "Wonder"
+  year: 2017
+  img: wonder.webp
+  url: https://en.wikipedia.org/wiki/Wonder_(film)
 - title: "Yojimbo (用心棒)"
   year: 1961
   img: yojimbo.webp
   url: https://en.wikipedia.org/wiki/Yojimbo
+- title: "Zack Snyder's Justice League"
+  year: 2021
+  img: zack-snyders-justice-league.webp
+  url: https://en.wikipedia.org/wiki/Zack_Snyder's_Justice_League
+- title: "Zootopia"
+  year: 2016
+  img: zootopia.webp
+  url: https://en.wikipedia.org/wiki/Zootopia

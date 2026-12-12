@@ -6,30 +6,142 @@
   year: 1997
   img: abre-los-ojos.webp
   url: https://en.wikipedia.org/wiki/Open_Your_Eyes_(1997_film)
+- title: "Akira"
+  year: 1988
+  img: akira.webp
+  url: https://en.wikipedia.org/wiki/Akira_(1988_film)
+- title: "Amadeus"
+  year: 1984
+  img: amadeus.webp
+  url: https://en.wikipedia.org/wiki/Amadeus_(film)
+- title: "American History X"
+  year: 1998
+  img: american-history-x.webp
+  url: https://en.wikipedia.org/wiki/American_History_X
+- title: "Before Sunrise"
+  year: 1995
+  img: before-sunrise.webp
+  url: https://en.wikipedia.org/wiki/Before_Sunrise
 - title: "Brazil"
   year: 1985
   img: brazil.webp
   url: https://en.wikipedia.org/wiki/Brazil_(1985_film)
+- title: "Call Me by Your Name"
+  year: 2017
+  img: call-me-by-your-name.webp
+  url: https://en.wikipedia.org/wiki/Call_Me_by_Your_Name_(film)
+- title: "Casino"
+  year: 1995
+  img: casino.webp
+  url: https://en.wikipedia.org/wiki/Casino_(1995_film)
+- title: "Cinema Paradiso"
+  year: 1988
+  img: cinema-paradiso.webp
+  url: https://en.wikipedia.org/wiki/Cinema_Paradiso
+- title: "Citizen Kane"
+  year: 1941
+  img: citizen-kane.webp
+  url: https://en.wikipedia.org/wiki/Citizen_Kane
+- title: "Cruella"
+  year: 2021
+  img: cruella.webp
+  url: https://en.wikipedia.org/wiki/Cruella_(film)
+- title: "Dallas Buyers Club"
+  year: 2013
+  img: dallas-buyers-club.webp
+  url: https://en.wikipedia.org/wiki/Dallas_Buyers_Club
+- title: "Dead Poets Society"
+  year: 1989
+  img: dead-poets-society.webp
+  url: https://en.wikipedia.org/wiki/Dead_Poets_Society
 - title: "Enemy"
   year: 2013
   img: enemy.webp
   url: https://en.wikipedia.org/wiki/Enemy_(2013_film)
+- title: "Five Feet Apart"
+  year: 2019
+  img: five-feet-apart.webp
+  url: https://en.wikipedia.org/wiki/Five_Feet_Apart
 - title: "Gozu"
   year: 2003
   img: gozu.webp
   url: https://en.wikipedia.org/wiki/Gozu
+- title: "Grave of the Fireflies"
+  year: 1988
+  img: grave-of-the-fireflies.webp
+  url: https://en.wikipedia.org/wiki/Grave_of_the_Fireflies
+- title: "Hidden Figures"
+  year: 2016
+  img: hidden-figures.webp
+  url: https://en.wikipedia.org/wiki/Hidden_Figures
+- title: "Howl's Moving Castle"
+  year: 2004
+  img: howls-moving-castle.webp
+  url: https://en.wikipedia.org/wiki/Howl's_Moving_Castle_(film)
 - title: "Jacob’s Ladder"
   year: 1990
   img: jacobs-ladder.webp
   url: https://en.wikipedia.org/wiki/Jacob%27s_Ladder_(1990_film)
+- title: "Little Women"
+  year: 2019
+  img: little-women.webp
+  url: https://en.wikipedia.org/wiki/Little_Women_(2019_film)
 - title: "Lost Highway"
   year: 1997
   img: lost-highway.webp
   url: https://en.wikipedia.org/wiki/Lost_Highway_(film)
+- title: "Love, Rosie"
+  year: 2014
+  img: love-rosie.webp
+  url: https://en.wikipedia.org/wiki/Love,_Rosie_(film)
+- title: "Love, Simon"
+  year: 2018
+  img: love-simon.webp
+  url: https://en.wikipedia.org/wiki/Love,_Simon
+- title: "Marriage Story"
+  year: 2019
+  img: marriage-story.webp
+  url: https://en.wikipedia.org/wiki/Marriage_Story
+- title: "Memories of Murder"
+  year: 2003
+  img: memories-of-murder.webp
+  url: https://en.wikipedia.org/wiki/Memories_of_Murder
+- title: "Misery"
+  year: 1990
+  img: misery.webp
+  url: https://en.wikipedia.org/wiki/Misery_(film)
 - title: "Persona"
   year: 1966
   img: persona.webp
   url: https://en.wikipedia.org/wiki/Persona_(1966_film)
+- title: "Platoon"
+  year: 1986
+  img: platoon.webp
+  url: https://en.wikipedia.org/wiki/Platoon_(film)
+- title: "Ponyo"
+  year: 2008
+  img: ponyo.webp
+  url: https://en.wikipedia.org/wiki/Ponyo
+- title: "Princess Mononoke"
+  year: 1997
+  img: princess-mononoke.webp
+  url: https://en.wikipedia.org/wiki/Princess_Mononoke
+- title: "Prisoners"
+  year: 2013
+  img: prisoners.webp
+  url: https://en.wikipedia.org/wiki/Prisoners_(2013_film)
+- title: "Raging Bull"
+  year: 1980
+  img: raging-bull.webp
+  url: https://en.wikipedia.org/wiki/Raging_Bull
+- title: "Rush"
+  year: 2013
+  img: rush.webp
+  url: https://en.wikipedia.org/wiki/Rush_(2013_film)
+- title: "Soul"
+  year: 2020
+  img: soul.webp
+  url: https://en.wikipedia.org/wiki/Soul_(2020_film)
 - title: "Stalker"
   year: 1979
   img: stalker.webp
@@ -38,14 +150,50 @@
   year: 2008
   img: synecdoche-new-york.webp
   url: https://en.wikipedia.org/wiki/Synecdoche,_New_York
+- title: "The Breakfast Club"
+  year: 1985
+  img: the-breakfast-club.webp
+  url: https://en.wikipedia.org/wiki/The_Breakfast_Club
 - title: "The Cabinet of Dr Caligari"
   year: 1920
   img: the-cabinet-of-dr-caligari.webp
   url: https://en.wikipedia.org/wiki/The_Cabinet_of_Dr._Caligari
+- title: "The Hateful Eight"
+  year: 2015
+  img: the-hateful-eight.webp
+  url: https://en.wikipedia.org/wiki/The_Hateful_Eight
+- title: "The Help"
+  year: 2011
+  img: the-help.webp
+  url: https://en.wikipedia.org/wiki/The_Help_(film)
 - title: "The Holy Mountain"
   year: 1973
   img: the-holy-mountain.webp
   url: https://en.wikipedia.org/wiki/The_Holy_Mountain_(1973_film)
+- title: "The Hunt"
+  year: 2012
+  img: the-hunt.webp
+  url: https://en.wikipedia.org/wiki/The_Hunt_(2012_film)
+- title: "The Intouchables"
+  year: 2011
+  img: the-intouchables.webp
+  url: https://en.wikipedia.org/wiki/The_Intouchables
+- title: "The Invisible Guest"
+  year: 2017
+  img: the-invisible-guest.webp
+  url: https://en.wikipedia.org/wiki/The_Invisible_Guest
+- title: "The Iron Giant"
+  year: 1999
+  img: the-iron-giant.webp
+  url: https://en.wikipedia.org/wiki/The_Iron_Giant
+- title: "The Perks of Being a Wallflower"
+  year: 2012
+  img: the-perks-of-being-a-wallflower.webp
+  url: https://en.wikipedia.org/wiki/The_Perks_of_Being_a_Wallflower_(film)
+- title: "The Untouchables"
+  year: 1987
+  img: the-untouchables.webp
+  url: https://en.wikipedia.org/wiki/The_Untouchables_(film)
 - title: "Tokyo Story (東京物語)"
   year: 1953
   img: tokyo-story.webp
@@ -54,3 +202,7 @@
   year: 1953
   img: ugetsu.webp
   url: https://en.wikipedia.org/wiki/Ugetsu
+- title: "Your Name."
+  year: 2016
+  img: your-name.webp
+  url: https://en.wikipedia.org/wiki/Your_Name
