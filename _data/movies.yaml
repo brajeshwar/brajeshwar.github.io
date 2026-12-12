@@ -127,7 +127,7 @@
   img: captain-fantastic.webp
   url: https://en.wikipedia.org/wiki/Captain_Fantastic_(film)
 - title: "Casablanca"
-  year: 1943
+  year: 1942
   img: casablanca.webp
   url: https://en.wikipedia.org/wiki/Casablanca_(film)
 - title: "Catch Me If You Can"
@@ -507,7 +507,7 @@
   img: oblivion.webp
   url: https://en.wikipedia.org/wiki/Oblivion_(2013_film)
 - title: "Obsession"
-  year: 2026
+  year: 2025
   img: obsession.webp
   url: https://en.wikipedia.org/wiki/Obsession_(2025_film)
 - title: "Oldboy"
@@ -547,7 +547,7 @@
   img: pirates-of-the-caribbean-the-curse-of-the-black-pearl.webp
   url: "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl"
 - title: "Predestination"
-  year: 2015
+  year: 2014
   img: predestination.webp
   url: https://en.wikipedia.org/wiki/Predestination_(film)
 - title: "Pride & Prejudice"
@@ -937,7 +937,7 @@
 - title: "V for Vendetta"
   year: 2005
   img: v-for-vendetta.webp
-  url: https://en.wikipedia.org/wiki/V_for_Vendetta
+  url: https://en.wikipedia.org/wiki/V_for_Vendetta_(film)
 - title: "Vertigo"
   year: 1958
   img: vertigo.webp
