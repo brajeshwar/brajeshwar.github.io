@@ -26,6 +26,10 @@
   year: 2017
   img: call-me-by-your-name.webp
   url: https://en.wikipedia.org/wiki/Call_Me_by_Your_Name_(film)
+- title: "Captain Fantastic"
+  year: 2016
+  img: captain-fantastic.webp
+  url: https://en.wikipedia.org/wiki/Captain_Fantastic_(film)
 - title: "Casino"
   year: 1995
   img: casino.webp
@@ -38,6 +42,10 @@
   year: 1941
   img: citizen-kane.webp
   url: https://en.wikipedia.org/wiki/Citizen_Kane
+- title: "Colossus: The Forbin Project"
+  year: 1970
+  img: colossus-the-forbin-project.webp
+  url: https://en.wikipedia.org/wiki/Colossus%3A_The_Forbin_Project
 - title: "Cruella"
   year: 2021
   img: cruella.webp
@@ -70,10 +78,18 @@
   year: 2004
   img: howls-moving-castle.webp
   url: https://en.wikipedia.org/wiki/Howl's_Moving_Castle_(film)
+- title: "Ikiru (生きる)"
+  year: 1952
+  img: ikiru.webp
+  url: https://en.wikipedia.org/wiki/Ikiru
 - title: "Jacob’s Ladder"
   year: 1990
   img: jacobs-ladder.webp
   url: https://en.wikipedia.org/wiki/Jacob%27s_Ladder_(1990_film)
+- title: "Jojo Rabbit"
+  year: 2019
+  img: jojo-rabbit.webp
+  url: https://en.wikipedia.org/wiki/Jojo_Rabbit
 - title: "Little Women"
   year: 2019
   img: little-women.webp
@@ -138,6 +154,10 @@
   year: 1979
   img: stalker.webp
   url: https://en.wikipedia.org/wiki/Stalker_(1979_film)
+- title: "Stand by Me"
+  year: 1986
+  img: stand-by-me.webp
+  url: https://en.wikipedia.org/wiki/Stand_by_Me_(film)
 - title: "Synecdoche, New York"
   year: 2008
   img: synecdoche-new-york.webp
@@ -190,6 +210,10 @@
   year: 1953
   img: ugetsu.webp
   url: https://en.wikipedia.org/wiki/Ugetsu
+- title: "Vertigo"
+  year: 1958
+  img: vertigo.webp
+  url: https://en.wikipedia.org/wiki/Vertigo_(film)
 - title: "Your Name."
   year: 2016
   img: your-name.webp

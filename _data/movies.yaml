@@ -126,10 +126,6 @@
   year: 2005
   img: brokeback-mountain.webp
   url: https://en.wikipedia.org/wiki/Brokeback_Mountain
-- title: "Captain Fantastic"
-  year: 2016
-  img: captain-fantastic.webp
-  url: https://en.wikipedia.org/wiki/Captain_Fantastic_(film)
 - title: "Casablanca"
   year: 1942
   img: casablanca.webp
@@ -146,10 +142,6 @@
   year: 2017
   img: coco.webp
   url: https://en.wikipedia.org/wiki/Coco_(2017_film)
-- title: "Colossus: The Forbin Project"
-  year: 1970
-  img: colossus-the-forbin-project.webp
-  url: https://en.wikipedia.org/wiki/Colossus%3A_The_Forbin_Project
 - title: "Come and See"
   year: 1985
   img: come-and-see.webp
@@ -338,10 +330,6 @@
   year: 2003
   img: identity.webp
   url: https://en.wikipedia.org/wiki/Identity_(2003_film)
-- title: "Ikiru (生きる)"
-  year: 1952
-  img: ikiru.webp
-  url: https://en.wikipedia.org/wiki/Ikiru
 - title: "Inception"
   year: 2010
   img: inception.webp
@@ -386,10 +374,6 @@
   year: 2014-2023
   img: john-wick.webp
   url: https://en.wikipedia.org/wiki/John_Wick
-- title: "Jojo Rabbit"
-  year: 2019
-  img: jojo-rabbit.webp
-  url: https://en.wikipedia.org/wiki/Jojo_Rabbit
 - title: "Joker"
   year: 2019
   img: joker.webp
@@ -694,10 +678,6 @@
   year: 2015
   img: spotlight.webp
   url: https://en.wikipedia.org/wiki/Spotlight_(film)
-- title: "Stand by Me"
-  year: 1986
-  img: stand-by-me.webp
-  url: https://en.wikipedia.org/wiki/Stand_by_Me_(film)
 - title: "Star Wars"
   year: 1977
   img: star-wars.webp
@@ -954,10 +934,6 @@
   year: 2005
   img: v-for-vendetta.webp
   url: https://en.wikipedia.org/wiki/V_for_Vendetta_(film)
-- title: "Vertigo"
-  year: 1958
-  img: vertigo.webp
-  url: https://en.wikipedia.org/wiki/Vertigo_(film)
 - title: "WALL·E"
   year: 2008
   img: wall-e.webp
