@@ -607,7 +607,7 @@ test.describe('with JavaScript disabled', () => {
     await expect
       .poll(() => pictures.first().evaluate((img) => img.complete && img.naturalWidth > 0))
       .toBe(true);
-    expect(await page.locator('.chapter h2').count()).toBe(9);
+    expect(await page.locator('.chapter h2').count()).toBe(10);
     await expect(page.locator('.foot')).toBeVisible();
     const buttons = await page
       .locator('button, input')

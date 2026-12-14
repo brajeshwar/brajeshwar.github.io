@@ -206,6 +206,27 @@ main {
   margin: 0 0 1em;
 }
 
+/* The short version: one panel, no figure, the width of the words. */
+.chapter.eli5 {
+  grid-template-columns: minmax(0, 40rem);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.eli5 .words {
+  max-width: none;
+  padding: 1.5rem 1.75rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--floor);
+  border-radius: 14px;
+}
+
+@media (max-width: 30rem) {
+  .eli5 .words {
+    padding: 1.25rem 1.1rem 0.5rem;
+  }
+}
+
 .kicker {
   margin: 0 0 0.4rem;
   font-size: 0.75rem;
@@ -375,6 +396,33 @@ code {
             </picture>
           </div>
         </figure>
+      </section>
+
+      <section class="chapter eli5" id="eli5">
+        <div class="words">
+          <p class="kicker">Explain it like I&rsquo;m five</p>
+          <h2>The short version</h2>
+          <p>
+            An ordinary computer thinks with tiny switches. Each one is off or on, and it solves a
+            puzzle by flipping them, one careful step at a time.
+          </p>
+          <p>
+            A quantum computer thinks with something stranger. Picture a coin spinning on a table:
+            not heads, not tails, but leaning one way or the other. When it stops, you get one
+            side, and the lean decides how likely each side was.
+          </p>
+          <p>
+            The leanings behave like ripples on a pond. Two ripples can stack into a bigger wave,
+            or meet and cancel into flat water. A quantum program sets things up so the ripples
+            for the wrong answers cancel and the ripples for the right answer stack. Then, when
+            you look, the right answer is the one you are most likely to see.
+          </p>
+          <p>
+            That trick only works for some puzzles. For games, writing, or watching videos, the
+            computer you already have is still the better tool.
+          </p>
+          <p class="key">The chapters below take each of those steps slowly, with a picture to play with.</p>
+        </div>
       </section>
 
       <section class="chapter" id="bits">

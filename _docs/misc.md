@@ -60,9 +60,9 @@ The rules:
 
 ## /misc/quantum-computing/ — Quantum computing, simply
 
-How a quantum computer works, for a reader with no physics, in eight small
-isometric figures to play with and a closing chapter of what it is good
-for. Asked for on 2026-12-14 as a standalone page with "3D Isometric
+How a quantum computer works, for a reader with no physics: a short
+explain-it-like-I'm-five version first, then eight small isometric figures
+to play with, and a closing chapter of what it is good for. Asked for on 2026-12-14 as a standalone page with "3D Isometric
 visualization, motion, and animation", with Michael Solomentsev's
 [Quantum Computing for the Confused](https://quantumcomputingfortheconfused.com/)
 as a reference. The page links to it as further reading and uses none of
@@ -70,6 +70,7 @@ its text or figures; no license is stated there.
 
 | Chapter | The figure | The one idea |
 |---|---|---|
+| The short version | none | the whole idea for a five-year-old: switches, a spinning coin, ripples that cancel |
 | 1 Bits | five switches | a bit can be read and copied freely |
 | 2 Qubits | an arrow in a ball, and a tally | a reading gives 0 or 1 by chance and ends the lean |
 | 3 Interference | two amplitude bars, H, Z, X | amplitudes have signs, and paths can cancel |
@@ -82,7 +83,7 @@ its text or figures; no license is stated there.
 
 | File | Job |
 |---|---|
-| `index.html` | The page, its CSS, and all nine chapters as text |
+| `index.html` | The page, its CSS, the short version, and all nine chapters as text |
 | `js/qubits.js` | The model: a register of real amplitudes, and the gates H, X, Z, CNOT, the oracle, diffusion, and measurement |
 | `js/iso.js` | Isometric drawing on a 2D canvas: boxes, tiles, balls, rings, arrows, and text |
 | `js/bars.js` | Amplitudes as bars on tiles, plus up and minus hanging down |
