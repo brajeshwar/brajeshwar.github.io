@@ -476,6 +476,68 @@ test('jj goes by the clock, and remembers the button until it agrees again', asy
   await expect(later.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+// ---- /misc/quantum-computing/: figures that answer their buttons --------
+
+const QC = '/misc/quantum-computing/';
+
+test('the quantum figures answer their buttons, with no errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto(QC);
+  // Every figure has its canvas in place of the picture.
+  expect(await page.locator('[data-scene] canvas').count()).toBe(9);
+  await expect(page.locator('[data-scene="hero"] .still')).toBeHidden();
+
+  // H twice: the two paths into 1 cancel.
+  const waves = page.locator('[data-scene="interference"]');
+  const h = waves.getByRole('button', { name: 'H', exact: true });
+  await h.click();
+  await expect(waves.locator('.readout')).toContainText('(50%)');
+  await h.click();
+  await expect(waves.locator('.readout')).toContainText('The two paths into 1 cancelled.');
+
+  // An entangled pair reads 00 or 11, never 01 or 10.
+  const pair = page.locator('[data-scene="entangle"]');
+  await pair.getByRole('button', { name: 'H on A' }).click();
+  await pair.getByRole('button', { name: 'CNOT, A to B' }).click();
+  await pair.getByRole('button', { name: 'Read 100 times' }).click();
+  await expect(pair.locator('.readout')).toContainText('01 0, 10 0');
+
+  // The search steps to its reading, and stops there.
+  const search = page.locator('[data-scene="search"]');
+  const next = search.getByRole('button', { name: 'Next step' });
+  for (let i = 0; i < 6; i++) await next.click();
+  await expect(next).toBeDisabled();
+  await expect(search.locator('.readout')).toContainText('Read ');
+
+  // Each hardware kind can be chosen.
+  const kinds = page.locator('[data-scene="hardware"]');
+  await kinds.getByRole('button', { name: 'Photons' }).click();
+  await expect(kinds.getByRole('button', { name: 'Photons' })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  expect(errors).toEqual([]);
+});
+
+test('quantum computing goes by the clock, and remembers the button', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.clock.setFixedTime(new Date(2026, 11, 14, 22, 0));
+  await page.goto(QC);
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Light' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  // Choosing what the clock says forgets the choice.
+  await page.getByRole('button', { name: 'Dark' }).click();
+  await page.clock.setFixedTime(new Date(2026, 11, 15, 12, 0));
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+});
+
 // ---- JavaScript off: the site still works (guardrail 4) -----------------
 
 test.describe('with JavaScript disabled', () => {
@@ -531,6 +593,24 @@ test.describe('with JavaScript disabled', () => {
     await expect(page.locator('.foot')).toBeVisible();
     const buttons = await page
       .locator('button')
+      .evaluateAll((bs) => bs.filter((b) => b.checkVisibility()).length);
+    expect(buttons).toBe(0);
+  });
+
+  test('quantum computing is the whole explainer as text, with a picture per figure', async ({
+    page,
+  }) => {
+    await page.goto(QC);
+    const pictures = page.locator('.still img');
+    expect(await pictures.count()).toBe(9);
+    // Lazy pictures load as they scroll into view; the first loads at once.
+    await expect
+      .poll(() => pictures.first().evaluate((img) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
+    expect(await page.locator('.chapter h2').count()).toBe(9);
+    await expect(page.locator('.foot')).toBeVisible();
+    const buttons = await page
+      .locator('button, input')
       .evaluateAll((bs) => bs.filter((b) => b.checkVisibility()).length);
     expect(buttons).toBe(0);
   });

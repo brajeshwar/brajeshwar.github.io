@@ -36,7 +36,7 @@ red test keeps the last good build live; lint runs locally only, before a commit
 `jekyll serve --future`: it holds the 2099 drafts. That is why the tests build their own copy.
 
 **Pages outside the site's look** are in `misc/`: the London South Bank and Dubai Marina models,
-and "jj in 3D". All live; how they were made is in [`misc.md`](misc.md).
+"jj in 3D", and "Quantum computing, simply". All live; how they were made is in [`misc.md`](misc.md).
 
 **Open.** See [`todo.md`](todo.md). Proposed and waiting for his word: move the `anchors.js`
 script out of `/about/`'s Markdown into `page.html`, which would leave `about.md` and `cv.md`

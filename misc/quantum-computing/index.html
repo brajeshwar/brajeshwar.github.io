@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Quantum computing, simply | Brajeshwar</title>
+    <meta
+      name="description"
+      content="How a quantum computer works, in eight small isometric pictures you can play with: bits, qubits, amplitudes that cancel, entanglement, a real search, noise, the hardware, and what it is good for."
+    />
+    <link rel="canonical" href="https://brajeshwar.com/misc/quantum-computing/" />
+    <script data-cfasync="false">
+// Day or night, settled before the page paints. data-cfasync keeps Cloudflare's
+// Rocket Loader from holding it back until after the page has painted. The theme
+// is ?theme= in the address, or the one the reader chose with the button, kept
+// across visits, or else their own clock: dark from seven in the evening to six
+// in the morning, as on the other pages in /misc/. data-clock keeps the clock's
+// answer for the button.
+(function(){var d=document.documentElement,h=new Date().getHours(),c=h>=19||h<6?'dark':'light',t=c,q=/[?&]theme=(light|dark)/.exec(location.search);try{t=localStorage.getItem('qc-theme')||t}catch(e){}if(q)t=q[1];d.classList.add('js');d.dataset.clock=c;d.dataset.theme=t;document.querySelector('meta[name=color-scheme]').content=t})();
+    </script>
+    <style>
+/* A one-off, on its own (see _docs/misc.md): nothing here loads the site's
+   stylesheet or scripts. It is in color, because color carries meaning in
+   the pictures: teal is a plus amplitude, rose a minus one, blue a 0, and
+   orange a 1. The canvas reads these, so they stay plain six-digit hex. */
+:root {
+  --bg: #0d1120;
+  --bg-glow: #1a2244;
+  --ink: #e8ebf5;
+  --dim: #8f98b3;
+  --floor: #1d2542;
+  --glow-floor: #2c3766;
+  --edge: #3b4772;
+  --plus: #3fd0c9;
+  --minus: #ff6b8b;
+  --zero: #6fb6ff;
+  --one: #ffb45c;
+  --accent: #b18cff;
+  --glow: #ffe08a;
+  --gold: #f5c451;
+  --sphere: #8fb4ff;
+  --panel: #151b31;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6f3ec;
+    --bg-glow: #fffdf7;
+    --ink: #1b2133;
+    --dim: #646b85;
+    --floor: #e3ded1;
+    --glow-floor: #f0e4bf;
+    --edge: #b6af9f;
+    --plus: #0e9b94;
+    --minus: #d6345e;
+    --zero: #2b7bd5;
+    --one: #d47b22;
+    --accent: #7449dc;
+    --glow: #c4950f;
+    --gold: #e0a81e;
+    --sphere: #6a8bd6;
+    --panel: #fffdf8;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f3ec;
+  --bg-glow: #fffdf7;
+  --ink: #1b2133;
+  --dim: #646b85;
+  --floor: #e3ded1;
+  --glow-floor: #f0e4bf;
+  --edge: #b6af9f;
+  --plus: #0e9b94;
+  --minus: #d6345e;
+  --zero: #2b7bd5;
+  --one: #d47b22;
+  --accent: #7449dc;
+  --glow: #c4950f;
+  --gold: #e0a81e;
+  --sphere: #6a8bd6;
+  --panel: #fffdf8;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.6 var(--serif);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 90% 50rem at 70% 0, var(--bg-glow), transparent) no-repeat;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+h1,
+h2,
+.kicker,
+.controls,
+.readout,
+.foot,
+.top {
+  font-family: var(--sans);
+}
+
+/* The theme switch, top right, and only with a script to work it. */
+.top {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+:root:not(.js) #theme {
+  display: none;
+}
+
+button {
+  font: 600 0.8rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Each chapter is its words and its figure. On a wide screen they sit side
+   by side and the figure stays in view while the words scroll past it. */
+.chapter {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--floor);
+}
+
+.chapter:first-child {
+  border-top: 0;
+  padding-top: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .chapter {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .chapter .figure {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.words {
+  max-width: 34rem;
+}
+
+.words p {
+  margin: 0 0 1em;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.lede {
+  font-size: 1.15rem;
+}
+
+.note {
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--dim);
+}
+
+.key {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+.plus {
+  color: var(--plus);
+  font-weight: 700;
+}
+
+.minus {
+  color: var(--minus);
+  font-weight: 700;
+}
+
+.zero {
+  color: var(--zero);
+  font-weight: 700;
+}
+
+.one {
+  color: var(--one);
+  font-weight: 700;
+}
+
+code {
+  font: 0.85em var(--mono);
+}
+
+.figure {
+  margin: 0;
+}
+
+.stage img,
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.live .still {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex: 1 1 14rem;
+}
+
+.controls input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.controls b {
+  font-family: var(--mono);
+}
+
+.readout {
+  min-height: 3em;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+
+/* Controls and the readout need the script; without it the figure is the
+   picture alone. */
+:root:not(.js) .controls,
+:root:not(.js) .readout {
+  display: none;
+}
+
+.reading {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.foot {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  border-top: 1px solid var(--floor);
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+.foot p {
+  margin: 0;
+}
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <button type="button" id="theme"></button>
+    </div>
+
+    <main>
+      <section class="chapter" id="start">
+        <div class="words">
+          <p class="kicker">An explainer</p>
+          <h1>Quantum computing, simply</h1>
+          <p class="lede">
+            A quantum computer is not a faster ordinary computer. It is a different kind of
+            machine, one that does a few things far better than anything we have, and most things
+            no better at all.
+          </p>
+          <p>
+            Here is how it works, in eight small pictures you can play with, and then what it may
+            be good for. No mathematics past squaring a number.
+          </p>
+        </div>
+        <figure class="figure" data-scene="hero">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/hero-dark.webp" />
+              <img
+                src="posters/hero.webp"
+                width="960"
+                height="692"
+                alt="A qubit drawn as an arrow leaning inside a glass ball, above a row of bits that are plain on and off blocks."
+              />
+            </picture>
+          </div>
+        </figure>
+      </section>
+
+      <section class="chapter" id="bits">
+        <div class="words">
+          <p class="kicker">1 &middot; Bits</p>
+          <h2>A bit is a switch</h2>
+          <p>
+            An ordinary computer keeps everything as bits. A bit is a switch: on or off, 1 or 0.
+            Five in a row can count from 0 to 31, each worth twice the one to its right. Flip them,
+            and the number changes.
+          </p>
+          <p>
+            Two things about bits are so ordinary we never notice them. You can look at a bit
+            without changing it. And you can copy it as often as you like. Neither is true of a
+            qubit.
+          </p>
+        </div>
+        <figure class="figure" data-scene="bits">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/bits-dark.webp" />
+              <img
+                src="posters/bits.webp"
+                width="960"
+                height="500"
+                loading="lazy"
+                alt="Five switches in a row reading 1 1 0 1 0, worth 16, 8, 4, 2, and 1: the number 26."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="flip" data-bit="0">16</button>
+            <button type="button" data-do="flip" data-bit="1">8</button>
+            <button type="button" data-do="flip" data-bit="2">4</button>
+            <button type="button" data-do="flip" data-bit="3">2</button>
+            <button type="button" data-do="flip" data-bit="4">1</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="qubit">
+        <div class="words">
+          <p class="kicker">2 &middot; Qubits</p>
+          <h2>A qubit is an arrow</h2>
+          <p>
+            A qubit is best pictured as an arrow inside a ball. Straight up, it will certainly read
+            <span class="zero">0</span>; straight down, certainly <span class="one">1</span>. Lean
+            it, and reading it becomes a matter of chance, with the lean setting the odds.
+          </p>
+          <p>
+            Reading is the catch. You never see the arrow. You get one plain 0 or 1, and the arrow
+            is left pointing straight at what you got: the lean is gone. To learn the odds, you set
+            up the same qubit again and again and read it every time.
+          </p>
+          <p>
+            So a leaning qubit is not &ldquo;0 and 1 at the same time&rdquo;. It is in one
+            definite state, the lean, which is neither. The popular phrase hides the part that
+            does the work, and that part comes next.
+          </p>
+        </div>
+        <figure class="figure" data-scene="qubit">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/qubit-dark.webp" />
+              <img
+                src="posters/qubit.webp"
+                width="960"
+                height="634"
+                loading="lazy"
+                alt="A qubit's arrow leaning 60 degrees from straight up, beside two columns for the chances: 75 percent for 0 and 25 percent for 1."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <label>Lean <input type="range" data-do="lean" min="0" max="180" step="1" value="60" /></label>
+            <button type="button" data-do="measure">Read it</button>
+            <button type="button" data-do="many">Read 100 times</button>
+            <button type="button" data-do="clear">Clear</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="interference">
+        <div class="words">
+          <p class="kicker">3 &middot; Interference</p>
+          <h2>Amplitudes can cancel</h2>
+          <p>
+            Behind every chance is a number called an amplitude, and the chance is that number
+            squared. A chance is never negative. An amplitude can be.
+          </p>
+          <p>
+            That is the secret. Two ways of reaching the same answer can arrive with opposite
+            signs, and then they cancel, the way two waves meeting crest to trough leave flat
+            water. This is interference.
+          </p>
+          <p>
+            Try it. The gate <code>H</code> turns a sure 0 into an even mix, and a sure 1 into an
+            even mix with a minus sign on the 1. Press it once: 50 and 50. Press it again, and you
+            might expect the coin to stay tossed. Instead you get 0, every time, because the two
+            paths into 1 arrive as <span class="plus">plus</span> and
+            <span class="minus">minus</span> and cancel. Put <code>Z</code>, which turns the sign
+            of the 1, between the two, and the cancellation moves: H, Z, H gives a sure 1.
+          </p>
+          <p>
+            A quantum program is a careful arrangement of such cancellations, so that wrong
+            answers cancel and the right one adds up.
+          </p>
+        </div>
+        <figure class="figure" data-scene="interference">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/interference-dark.webp" />
+              <img
+                src="posters/interference.webp"
+                width="960"
+                height="864"
+                loading="lazy"
+                alt="Two tiles, for 0 and 1. After H, Z: a plus bar of 0.71 stands on 0, and a minus bar of 0.71 hangs below 1."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="h">H</button>
+            <button type="button" data-do="z">Z</button>
+            <button type="button" data-do="x">X</button>
+            <button type="button" data-do="reset">Start over</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="many">
+        <div class="words">
+          <p class="kicker">4 &middot; Many qubits</p>
+          <h2>Each qubit doubles the amplitudes</h2>
+          <p>
+            Two bits hold one of four patterns: 00, 01, 10, or 11. Two qubits carry an amplitude
+            for each of the four. Three qubits carry eight. Every qubit added doubles the count:
+            10 qubits carry 1,024 amplitudes, and 300 carry more than there are atoms in the
+            observable universe.
+          </p>
+          <p>
+            That is why ordinary computers cannot imitate quantum ones past a few dozen qubits:
+            they would have to write every amplitude down.
+          </p>
+          <p>
+            But the amplitudes are not storage you can read. Read three qubits and you get three
+            bits, one pattern, and the rest is gone. All those amplitudes help only if
+            interference can gather the answer into a few of them before you look.
+          </p>
+        </div>
+        <figure class="figure" data-scene="many">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/many-dark.webp" />
+              <img
+                src="posters/many.webp"
+                width="960"
+                height="768"
+                loading="lazy"
+                alt="Eight tiles, one for each pattern of three bits from 000 to 111, each with an equal plus bar of 0.35: a 13 percent chance each."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="h" data-qubit="0">H on qubit 1</button>
+            <button type="button" data-do="h" data-qubit="1">H on qubit 2</button>
+            <button type="button" data-do="h" data-qubit="2">H on qubit 3</button>
+            <button type="button" data-do="measure">Read all three</button>
+            <button type="button" data-do="reset">Start over</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="entanglement">
+        <div class="words">
+          <p class="kicker">5 &middot; Entanglement</p>
+          <h2>Two qubits, one state</h2>
+          <p>
+            Put qubit A into an even mix with H. Then apply <code>CNOT</code>, which flips qubit B
+            wherever A reads 1. Two amplitudes are left, for 00 and 11.
+          </p>
+          <p>
+            Read the pair, and you get 00 or 11, half and half, but never 01 or 10. The two no
+            longer have states of their own, only a shared one. That is entanglement.
+          </p>
+          <p>
+            It holds however far apart the two are taken, which Einstein called spooky. Yet it
+            sends no message. Whoever reads A sees a fair coin toss, and nothing done to B can
+            change that; the agreement shows only when the two sides compare notes, by ordinary
+            means.
+          </p>
+          <p>
+            Entanglement is what lets qubits work together, so that a gate on one or two of them
+            shapes the amplitudes of all of them.
+          </p>
+        </div>
+        <figure class="figure" data-scene="entangle">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/entangle-dark.webp" />
+              <img
+                src="posters/entangle.webp"
+                width="960"
+                height="672"
+                loading="lazy"
+                alt="Four tiles for 00, 01, 10, and 11. Plus bars of 0.71 stand on 00 and 11; 01 and 10 are empty."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="h">H on A</button>
+            <button type="button" data-do="cnot">CNOT, A to B</button>
+            <button type="button" data-do="measure">Read both</button>
+            <button type="button" data-do="many">Read 100 times</button>
+            <button type="button" data-do="reset">Start over</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="search">
+        <div class="words">
+          <p class="kicker">6 &middot; An algorithm</p>
+          <h2>A search, by interference</h2>
+          <p>
+            Here is a real quantum algorithm, Grover&rsquo;s search, on three qubits. One of the
+            eight patterns is the answer. A test called the oracle can recognize it but cannot
+            point to it: all it does is turn the sign of the answer&rsquo;s amplitude.
+          </p>
+          <p>
+            Step through it. Spread the qubits into an even mix of all eight. The oracle flips one
+            sign; the chances do not change, so reading now would still be a guess. Then reflect
+            every amplitude about their average, the faint plane. The flipped one sat far below
+            the average, so it lands far above it, and the rest shrink. One round lifts the answer
+            from 13% to 78%, and a second to 95%.
+          </p>
+          <p>
+            Notice what did not happen. The computer did not try all eight answers and pick the
+            right one. It ran the same few steps over all the amplitudes, arranged so that the
+            wrong ones interfere away. A third round would overshoot and drop the answer to 33%,
+            so the number of rounds matters.
+          </p>
+          <p>
+            For a list of <i>N</i> items this takes about &radic;<i>N</i> rounds, against about
+            <i>N</i>/2 tries one by one. Worthwhile, but far from magic, and for most real
+            searches the costs of running a quantum computer eat the gain.
+          </p>
+        </div>
+        <figure class="figure" data-scene="search">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/search-dark.webp" />
+              <img
+                src="posters/search.webp"
+                width="960"
+                height="816"
+                loading="lazy"
+                alt="Eight tiles after two rounds of the search. The answer, 010, has a tall plus bar of 0.97, a 95 percent chance; the other seven are small."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="next">Next step</button>
+            <button type="button" data-do="reset">Start over</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="noise">
+        <div class="words">
+          <p class="kicker">7 &middot; Noise</p>
+          <h2>Fragile, and how it is fixed</h2>
+          <p>
+            A qubit&rsquo;s lean is held in something tiny: a circuit, an atom, a particle of
+            light. Stray heat, vibration, or a passing field nudges it, and every nudge is a
+            small, unseen reading. In time the lean leaks into the surroundings and the qubit is
+            an ordinary coin. This is decoherence, and it is the main reason quantum computers are
+            hard to build.
+          </p>
+          <p>
+            The answer is error correction: spread one reliable qubit, a logical qubit, over many
+            physical ones, and keep checking them. The simplest form of the idea is three copies
+            and a majority vote. One accidental flip, and the vote still gets it right. Two, and
+            it does not, which is why real codes use many more qubits.
+          </p>
+          <p class="note">
+            The picture is the idea at its plainest. Qubits cannot be copied, and looking at them
+            would end the computation, so real codes entangle their qubits and measure only
+            whether neighbors agree, never what they hold. Estimates for a useful machine run to
+            hundreds or thousands of physical qubits for every logical one.
+          </p>
+        </div>
+        <figure class="figure" data-scene="noise">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/noise-dark.webp" />
+              <img
+                src="posters/noise.webp"
+                width="960"
+                height="576"
+                loading="lazy"
+                alt="Three physical qubits standing for one logical 0. The middle one has been flipped to 1 by noise; the other two outvote it."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="flip">A stray flip</button>
+            <button type="button" data-do="fix">Check and fix</button>
+            <button type="button" data-do="reset">Start over</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="hardware">
+        <div class="words">
+          <p class="kicker">8 &middot; Hardware</p>
+          <h2>What they are made of</h2>
+          <p>There is no settled design yet. Four kinds lead.</p>
+          <p>
+            <b>Superconducting circuits.</b> Tiny loops of metal on a chip that carry current with
+            no resistance, chilled in a refrigerator stacked like a chandelier to about a
+            hundredth of a degree above absolute zero. Microwave pulses are the gates.
+          </p>
+          <p>
+            <b>Trapped ions.</b> Charged atoms held in a row by electric fields in a vacuum, and
+            worked by lasers. Slower, but very precise, and any ion in the row can be made to act
+            with any other.
+          </p>
+          <p>
+            <b>Neutral atoms.</b> Uncharged atoms held in a grid by tightly focused beams of
+            light, called optical tweezers, which can carry them around to bring pairs together.
+          </p>
+          <p>
+            <b>Photons.</b> Particles of light running through channels on a chip. They are hard
+            to make interact, but they travel well, and the light itself needs no refrigerator,
+            though the best detectors do.
+          </p>
+        </div>
+        <figure class="figure" data-scene="hardware">
+          <div class="stage">
+            <picture class="still">
+              <source media="(prefers-color-scheme: dark)" srcset="posters/hardware-dark.webp" />
+              <img
+                src="posters/hardware.webp"
+                width="960"
+                height="672"
+                loading="lazy"
+                alt="A superconducting quantum computer's refrigerator: gold plates stacked like a chandelier, each smaller than the one above, with the chip at the bottom."
+              />
+            </picture>
+          </div>
+          <div class="controls">
+            <button type="button" data-do="kind" data-kind="0" aria-pressed="true">Superconducting</button>
+            <button type="button" data-do="kind" data-kind="1" aria-pressed="false">Trapped ions</button>
+            <button type="button" data-do="kind" data-kind="2" aria-pressed="false">Neutral atoms</button>
+            <button type="button" data-do="kind" data-kind="3" aria-pressed="false">Photons</button>
+          </div>
+          <p class="readout" aria-live="polite"></p>
+        </figure>
+      </section>
+
+      <section class="chapter" id="uses">
+        <div class="words">
+          <p class="kicker">9 &middot; Uses</p>
+          <h2>What they will be good for</h2>
+          <p>
+            Not for everything. A quantum computer will not run your browser, your spreadsheet, or
+            your games faster, and it will not replace the computer you have. It is an
+            accelerator for a few problems of the right shape: huge, structured, and with an
+            answer that interference can gather.
+          </p>
+          <p>
+            <b>Simulating nature.</b> Molecules and materials are quantum themselves, and the
+            amplitudes that swamp an ordinary computer are what a quantum one holds by nature.
+            This was the first idea for these machines, Richard Feynman&rsquo;s in 1981, and
+            chemistry and materials are the likeliest early use.
+          </p>
+          <p>
+            <b>Breaking today&rsquo;s encryption.</b> Shor&rsquo;s algorithm, from 1994, factors
+            large numbers enormously faster than any known ordinary method, and much of the
+            internet&rsquo;s encryption rests on factoring, and problems like it, being hard. It
+            needs a large, error-corrected machine that does not exist yet. But messages recorded
+            today could be read later, so new, post-quantum encryption that resists it is already
+            being rolled out.
+          </p>
+          <p>
+            <b>Search, optimization, and machine learning.</b> Here the gains are mostly
+            square-root ones like Grover&rsquo;s, and getting large data into qubits and back out
+            is slow. Promising in places, unproven in most.
+          </p>
+          <p>
+            So, in one line: a quantum computer computes with amplitudes, which can cancel. On a
+            few problems that is an enormous advantage. On most, it is none.
+          </p>
+          <p class="reading">
+            To read further: Michael Solomentsev&rsquo;s
+            <a href="https://quantumcomputingfortheconfused.com/">Quantum Computing for the Confused</a>,
+            a longer, careful book that is frank about the hype.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Made with AI, so the pictures and their notes may not be accurate. Last updated
+        <time datetime="2026-12-14">December 14, 2026</time>.
+        <a href="https://brajeshwar.com/">&larr; brajeshwar.com</a>
+      </p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

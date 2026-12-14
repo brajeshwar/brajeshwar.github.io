@@ -53,6 +53,77 @@ The rules:
   a user agent, not anything (2026-11-19, his standing order). A generic
   `brajeshwar.com-misc/1.0` is enough for Overpass.
 
+## /misc/quantum-computing/ — Quantum computing, simply
+
+How a quantum computer works, for a reader with no physics, in eight small
+isometric figures to play with and a closing chapter of what it is good
+for. Asked for on 2026-12-14 as a standalone page with "3D Isometric
+visualization, motion, and animation", with Michael Solomentsev's
+[Quantum Computing for the Confused](https://quantumcomputingfortheconfused.com/)
+as a reference. The page links to it as further reading and uses none of
+its text or figures; no license is stated there.
+
+| Chapter | The figure | The one idea |
+|---|---|---|
+| 1 Bits | five switches | a bit can be read and copied freely |
+| 2 Qubits | an arrow in a ball, and a tally | a reading gives 0 or 1 by chance and ends the lean |
+| 3 Interference | two amplitude bars, H, Z, X | amplitudes have signs, and paths can cancel |
+| 4 Many qubits | eight bars | n qubits carry 2^n amplitudes, yet give back n bits |
+| 5 Entanglement | four bars, 100 readings | 00 and 11 only, and no message sent |
+| 6 An algorithm | Grover's search on eight bars | the oracle flips a sign; reflecting about the average lifts it |
+| 7 Noise | three qubits and a vote | decoherence, and error correction at its plainest |
+| 8 Hardware | four small machines | superconducting, ions, neutral atoms, photons |
+| 9 Uses | none | simulation, Shor, and the limits of square-root gains |
+
+| File | Job |
+|---|---|
+| `index.html` | The page, its CSS, and all nine chapters as text |
+| `js/qubits.js` | The model: a register of real amplitudes, and the gates H, X, Z, CNOT, the oracle, diffusion, and measurement |
+| `js/iso.js` | Isometric drawing on a 2D canvas: boxes, tiles, balls, rings, arrows, and text |
+| `js/bars.js` | Amplitudes as bars on tiles, plus up and minus hanging down |
+| `js/sphere.js` | A qubit as an arrow in a glass ball |
+| `js/scenes/*.js` | One file per figure, each handed a small kit by `app.js` |
+| `js/app.js` | The theme button, a canvas per figure, and one frame loop for the figures on screen |
+| `posters/` | Each figure as a picture, light and dark, for readers without JavaScript |
+
+- **The pictures are computed, not drawn.** Every bar comes from the model
+  in `qubits.js`, and `_test/build.spec.mjs` checks the model gives the
+  numbers the chapters quote: H twice is a sure 0, H Z H a sure 1, the Bell
+  pair, and Grover's 13%, 78%, 95%, then the overshoot to 33%.
+- **Native modules**, so the page does not open from the file system; serve
+  the folder. Node imports `qubits.js` directly for the test.
+- **Each axis is drawn the same length, 120 degrees apart**: a true
+  orthographic view, so a sphere's outline is a circle. A lean is drawn
+  across the screen (`ACROSS` in `sphere.js`) so it reads at its true angle;
+  leaned along an axis, 60 degrees looked like 85.
+- **Labels are a second pass**, drawn after every bar and tile, so a near
+  bar never hides a far label.
+- **The theme** is the reader's clock unless they chose, kept as `qc-theme`,
+  with `?theme=` and `?still` as on jj, and reduced motion honored.
+- **The posters** are `?poster`, which sets each figure to the moment its
+  alt text describes (the search after two rounds, its answer hidden at
+  010) and holds it still. `node scripts/quantum-posters.mjs` serves the
+  repository, photographs every canvas at 960 pixels wide in both themes,
+  and writes WebP with `cwebp`. Run it after changing a scene.
+- [WARNING] A media query's `rem` is the browser's 16px, not the page's 18px, so the two
+  columns start at 960px wide; the poster script draws at a 480px column at
+  twice the pixels to stay in one.
+
+What is simplified, and should stay honest:
+
+- **Amplitudes are real numbers.** Every gate shown keeps them real; in
+  general they are complex, and the hero's turning arrow is the only hint of
+  phase.
+- **The error correction figure is a classical repetition code.** The note
+  under it says that real codes cannot copy qubits and measure only whether
+  neighbors agree.
+- **No dated numbers**: no qubit counts, no companies, no funding, and no
+  resource estimates, so nothing goes stale. The one ratio given, hundreds
+  to thousands of physical qubits per logical one, is a range.
+- **The hardware is not to scale**, which the code says.
+
+Untested: Safari, Firefox, a real phone, and a screen reader.
+
 ## /misc/jj/ — jj in 3D
 
 Jujutsu, the version control system, one command at a time. Drafted

@@ -354,6 +354,36 @@ test('jj keeps to its folder, and its script-free lesson is the one lessons.js t
   expect(source === made, 'run node scripts/jj-lesson.mjs').toBe(true);
 });
 
+test('quantum computing keeps to its folder, and every file it names is there', () => {
+  const dir = '/misc/quantum-computing/';
+  const html = read(dir + 'index.html');
+  expect(html).not.toContain('/assets/');
+  expect(html).toContain('<script data-cfasync="false">\n// Day or night');
+  const named = [...html.matchAll(/<(?:script|img|source)\b[^>]*?\s(?:src|srcset)="([^"]+)"/g)];
+  expect(named.length).toBeGreaterThan(15);
+  for (const [, file] of named) expect(exists(dir + file), file).toBe(true);
+  const scenes = [...read(dir + 'js/app.js').matchAll(/from '\.\/([^']+)'/g)];
+  expect(scenes.length).toBeGreaterThan(8);
+  for (const [, file] of scenes) expect(exists(dir + 'js/' + file), file).toBe(true);
+});
+
+test('the quantum model does the arithmetic the page describes', async () => {
+  // The chapters quote these numbers; the pictures are drawn from this model.
+  const { Register, tilted } = await import('../misc/quantum-computing/js/qubits.js');
+  const round = (q) => q.amps.map((a) => Math.round(a * 1000) / 1000);
+  const r = Math.round(Math.SQRT1_2 * 1000) / 1000;
+  expect(round(new Register(1).h(0).h(0))).toEqual([1, 0]);
+  expect(round(new Register(1).h(0).z(0).h(0))).toEqual([0, 1]);
+  expect(round(new Register(2).h(0).cnot(0, 1))).toEqual([r, 0, 0, r]);
+  expect(Math.round(tilted(60).chances()[0] * 100)).toBe(75);
+  // Grover on three qubits: 13%, then 78%, 95%, and an overshoot to 33%.
+  const q = new Register(3).h(0).h(1).h(2);
+  const answer = () => Math.round(q.chances()[5] * 100);
+  expect(answer()).toBe(13);
+  const seen = [1, 2, 3].map(() => (q.mark(5).diffuse(), answer()));
+  expect(seen).toEqual([78, 95, 33]);
+});
+
 test('the one-off pages say when they were last updated, and it is not older', () => {
   // The date in each foot is written by hand, so it is held to the last
   // commit of the live page's own files; the kept versions beside it do not
@@ -365,6 +395,7 @@ test('the one-off pages say when they were last updated, and it is not older', (
     'london-southbank': walk,
     'dubai-marina': walk,
     jj: ['index.html', 'js', 'poster.webp', 'poster-dark.webp'],
+    'quantum-computing': ['index.html', 'js', 'posters'],
   };
   for (const [folder, files] of Object.entries(live)) {
     const html = read(`/misc/${folder}/index.html`);
