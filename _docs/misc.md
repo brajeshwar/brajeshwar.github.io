@@ -41,6 +41,11 @@ The rules:
   by hand; `_test/build.spec.mjs` holds it to the folder's last commit.
 - **Its URL is permanent once pushed**, like any other (guardrail 2), so it
   goes into `_test/urls.txt` by hand.
+- **It gets a card on `/misc/`**, the index, by an entry in
+  `_data/misc.yaml`: title, summary, and its light and dark posters, newest
+  first. The index is `_pages/misc.html`, an ordinary page in the site's
+  chrome, linked from the footer, and styled by `_sass/misc.scss`; a build
+  test fails when a folder has no card. Built 2026-12-14.
 - **A script that makes a page's data is kept**, in `scripts/`, which the
   build leaves out (2026-11-19: *"What's stopping us from keeping the data
   script? If it cost nothing, let's keep it."*). It reverses the earlier rule

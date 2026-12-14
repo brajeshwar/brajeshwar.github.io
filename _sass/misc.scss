@@ -1,0 +1,95 @@
+/* ============================================================
+   /misc/: a card for each one-off page (_pages/misc.html).
+   ------------------------------------------------------------
+   The list sits in the reading measure, through page.scss's rule for
+   `.page > ul`, so two cards run across on a wide screen and one on a
+   phone. The posters are the pages' own pictures, in color, which is the
+   one place color reaches the site's grayscale: they show what is behind
+   the link.
+   ============================================================ */
+
+.page-misc .misc-cards {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--space-l);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.page-misc .misc-cards li {
+  margin: 0;
+  padding: 0;
+}
+
+.page-misc .misc-cards a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.page-misc .misc-cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: var(--border-size-hairline) var(--border-style) var(--border-color);
+  border-radius: var(--border-radius);
+  transition: opacity var(--transition-duration);
+}
+
+.page-misc .misc-cards a:hover img,
+.page-misc .misc-cards a:focus-visible img {
+  opacity: var(--opacity-low);
+}
+
+.page-misc .misc-cards h2 {
+  margin: var(--space-xs) 0 var(--space-3xs);
+  font-size: var(--step-1);
+  line-height: 1.3;
+}
+
+.page-misc .misc-cards a:hover h2,
+.page-misc .misc-cards a:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.page-misc .misc-cards p {
+  margin: 0;
+  color: var(--text-color-low);
+}
+
+.page-misc .misc-cards .misc-cards__article {
+  margin-top: var(--space-3xs);
+  font-size: var(--step--1);
+}
+
+/* Light and dark: the poster for the theme in force. Without JavaScript
+   there is no data-theme, and the system decides, as it does for the
+   colors in themes.scss. */
+.page-misc .misc-cards .misc-cards__dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .page-misc .misc-cards {
+  .misc-cards__light {
+    display: none;
+  }
+
+  .misc-cards__dark {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .page-misc .misc-cards {
+    .misc-cards__light {
+      display: none;
+    }
+
+    .misc-cards__dark {
+      display: block;
+    }
+  }
+}

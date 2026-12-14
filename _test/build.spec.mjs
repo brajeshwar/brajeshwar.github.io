@@ -354,6 +354,21 @@ test('jj keeps to its folder, and its script-free lesson is the one lessons.js t
   expect(source === made, 'run node scripts/jj-lesson.mjs').toBe(true);
 });
 
+test('/misc/ has a card for every page in misc/, and the footer links it', () => {
+  // The cards come from _data/misc.yaml, kept by hand; a new folder needs one.
+  const html = read('/misc/index.html');
+  const linked = [...html.matchAll(/<a href="\/misc\/([^/"]+)\/">/g)].map((m) => m[1]).sort();
+  const folders = readdirSync(`${SITE}/misc`, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  expect(linked).toEqual(folders);
+  const posters = [...html.matchAll(/<img class="misc-cards__(?:light|dark)" src="([^"]+)"/g)];
+  expect(posters.length).toBe(folders.length * 2);
+  for (const [, src] of posters) expect(exists(src), src).toBe(true);
+  expect(read('/index.html')).toContain('<a href="/misc/">Misc</a>');
+});
+
 test('quantum computing keeps to its folder, and every file it names is there', () => {
   const dir = '/misc/quantum-computing/';
   const html = read(dir + 'index.html');

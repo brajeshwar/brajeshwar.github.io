@@ -33,6 +33,8 @@ footer:
     url: "/books/"
   - title: Film
     url: "/film/"
+  - title: Misc
+    url: "/misc/"
 - links:
   - title: Legal
     url: "/legal/"

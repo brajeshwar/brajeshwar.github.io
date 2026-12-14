@@ -1,0 +1,43 @@
+# The one-off pages in misc/, as cards on /misc/ (_pages/misc.html), newest
+# first. Each folder there gets an entry here when it goes live; the build
+# test holds the two lists to each other.
+#
+#   title    the page's own name, as its <title> gives it
+#   url      the folder, with its trailing slash
+#   summary  one sentence
+#   poster   the light picture, and poster_dark the dark one, both under url
+#   width, height  the light poster's size, so the card holds its space
+#   article  optional: the post the page goes with
+
+- title: Quantum computing, simply
+  url: /misc/quantum-computing/
+  summary: How a quantum computer works, in eight small isometric figures to play with, from a single bit to a real search.
+  poster: posters/hero.webp
+  poster_dark: posters/hero-dark.webp
+  width: 960
+  height: 692
+
+- title: jj in 3D
+  url: /misc/jj/
+  summary: Jujutsu, the version control system, one command at a time, with how Git does each step beside it.
+  poster: poster.webp
+  poster_dark: poster-dark.webp
+  width: 1120
+  height: 700
+
+- title: Walks Round Dubai Marina
+  url: /misc/dubai-marina/
+  summary: A model of Dubai Marina to turn and fly through, with five walks round it and the sun where it stands today, to find the shade.
+  poster: poster.webp
+  poster_dark: poster-dark.webp
+  width: 1600
+  height: 800
+
+- title: A Stroll along the South Bank, London
+  url: /misc/london-southbank/
+  summary: A model of the South Bank to turn and fly through, from Waterloo Station to Shad Thames, across Tower Bridge, and back.
+  poster: poster.webp
+  poster_dark: poster-dark.webp
+  width: 1600
+  height: 800
+  article: /2026/london-south-bank-stroll/

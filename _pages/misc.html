@@ -1,0 +1,42 @@
+---
+layout: page
+title: Misc
+style: page-misc
+---
+
+{%- comment -%}
+  The index of misc/, the one-off pages that live outside the site's look.
+  The cards come from _data/misc.yaml; add a folder there when it goes live.
+  The folders themselves never load the site's CSS, so this page is the one
+  place they meet the site's chrome. See _docs/misc.md.
+
+  Each card carries both posters and misc.scss shows the one for the theme,
+  as an <img> pair rather than a <picture>, because a <source> media query
+  follows only the system, not the reader's chosen theme.
+{%- endcomment -%}
+
+<p>
+  Pieces that stand on their own: a model to fly through, a lesson to step
+  through, an explainer to play with. Some go with an article; others may one
+  day. Each is a page of its own, in color and outside the look of this site,
+  and each works without JavaScript, as a picture and its words.
+</p>
+
+<p>They are made with AI, and each says so at its foot.</p>
+
+<ul class="misc-cards">
+  {%- for item in site.data.misc %}
+  <li>
+    <a href="{{ item.url | relative_url }}">
+      <img class="misc-cards__light" src="{{ item.url | append: item.poster | relative_url }}" width="{{ item.width }}" height="{{ item.height }}" alt="" loading="lazy" decoding="async">
+      <img class="misc-cards__dark" src="{{ item.url | append: item.poster_dark | relative_url }}" width="{{ item.width }}" height="{{ item.height }}" alt="" loading="lazy" decoding="async">
+      <h2>{{ item.title }}</h2>
+    </a>
+    <p>{{ item.summary }}</p>
+    {%- if item.article %}
+    {%- assign post = site.posts | where: "url", item.article | first %}
+    <p class="misc-cards__article">Goes with <a href="{{ item.article | relative_url }}">{{ post.title | default: item.article }}</a>.</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
