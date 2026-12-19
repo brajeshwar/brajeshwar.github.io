@@ -133,6 +133,10 @@ The repository is public on GitHub, so every file, comment, doc, and commit mess
 published the moment it is pushed, and history keeps it after a later edit. Write each one
 for a stranger who will read it.
 
+- **Unpublished is not private (2026-12-19).** A file that never renders on brajeshwar.com,
+  such as a doc, a comment, a test, a script, or the Makefile, is still read on GitHub. It
+  gets the same finish as a published page: polished, with nothing a human reader would fault.
+  Work that is not ready to be seen stays out of the repo, the way drafts do (see above).
 - **Nothing private.** No personal details (his or anyone's), no paths from his machine
   beyond the repo, no account or device IDs, no secrets, and nothing about other projects or
   his private folders. A command that needs a local path says `<cache-folder>`, not the
