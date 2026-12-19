@@ -35,6 +35,12 @@ _data/albums.yaml
 CLAUDE.local.md
 CLAUDE.local.log.md
 
+# Drafts live outside the repository, in a private folder, and `_drafts` is a
+# local link to it. A draft is half-written and nobody's business until it is
+# ready; it becomes public when it moves into _posts/. No trailing slash: git
+# sees a link as a file, and `_drafts/` would match only a real directory.
+/_drafts
+
 # Editor / tooling local state
 .claude/*
 # [WARNING] `.claude/*`, NOT `.claude/`, and the difference is the whole rule. Git cannot

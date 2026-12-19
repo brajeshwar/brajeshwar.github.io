@@ -20,8 +20,8 @@ and keeping it out of the build are two separate switches.
 
 ## What this site is
 A Jekyll site (kramdown) with **1,468 post files (2001–2026)** — 1,457 publish, since 11 are
-future-dated and `future: false` holds them back (the 2099-dated drafts in `_posts/todo/`, plus
-any post scheduled ahead) — of which **1,397 have no YAML front matter** — titles come from the
+future-dated and `future: false` holds them back (any post scheduled ahead; the 2099 drafts
+counted then have since left the repository, see below) — of which **1,397 have no YAML front matter** — titles come from the
 `# H1` via `jekyll-titles-from-headings` + `jekyll-optional-front-matter`. Search is **Pagefind**,
 run as a post-build step.
 Deploy is **GitHub Pages via GitHub Actions** (`.github/workflows/jekyll-build-deploy.yml`):
@@ -43,12 +43,15 @@ other four came off the shelf in `579b6e09` (*"Four posts come off the work-in-p
 rule above demonstrating itself. Do not read the 2026-08-09 list as a current inventory; measure
 it (`ls _posts/todo/`) when it matters.
 
-[WARNING] **SO `_posts/todo/` HOLDS TWO DIFFERENT THINGS, and the date tells them apart:**
+**Drafts are not in the repository (2026-12-19).** A draft is half-written and private until
+it is ready, and this repository is public. `_drafts` is a gitignored link to a private folder
+outside the repo; `make drafts` serves the site with them (`--drafts --future`, since some carry
+a 2099 date). A checkout without the link simply has no drafts. When one is ready it moves into
+`_posts/`, and from then on it is public. History still holds the drafts committed before that
+day; rewriting it to remove them is not worth the signatures (guardrail 8).
 
-| date | state | what the folder means |
-|---|---|---|
-| **2099** | not published | a genuine draft, parked until it is ready |
-| **past** | **PUBLISHED AND LIVE** | *"it is published but I want to remember to continue to work on it"* — a work-in-progress that is already public |
+So `_posts/todo/` now holds only **published, live** work in progress: *"it is published but I
+want to remember to continue to work on it"*. Never put a 2099 draft back in it.
 
 **A past-dated file in `_posts/todo/` is not a mistake to correct.** It is his shelf for live
 articles he intends to keep editing (2026-08-09: *"when I add a published article to 'todo', it

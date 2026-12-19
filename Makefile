@@ -10,7 +10,7 @@
 # --watch even wipes _site/pagefind/ on every rebuild. So ⌘K search only works
 # locally when you serve a freshly indexed _site. Use `make serve` for that.
 
-.PHONY: albums build cv-pdf own-pdf pagefind serve dev clean test test-site test-urls lint format
+.PHONY: albums build cv-pdf own-pdf pagefind serve dev drafts clean test test-site test-urls lint format
 
 ## albums  — fetch albums.oinam.com's feed into _data/albums.yaml (generated, gitignored).
 ##           The home page's Albums strip is EMPTY without it, so `build` runs it
@@ -50,6 +50,11 @@ serve: build
 ##           shows its "open the search page" fallback). For content/layout work.
 dev:
 	bundle exec jekyll serve
+
+## drafts  — `dev` plus the drafts (`_drafts`, a gitignored link to a private
+##           folder) and the future-dated posts, which a 2099 draft needs to show.
+drafts:
+	bundle exec jekyll serve --drafts --future
 
 ## test    — build a production-parity copy into _test/site, then run every check
 ##           against it (_docs/testing.md). Its OWN directory, not _site: a running
