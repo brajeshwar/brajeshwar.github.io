@@ -622,6 +622,10 @@ home-support li {
   display: block;
   margin-top: var(--space-3xs);
 
+  /* In by the thumbnail's corner radius, so the words line up with where its
+     straight edge begins rather than with the outside of the curve. */
+  padding-inline: var(--border-radius);
+
   font-size: var(--step--2);
   line-height: var(--scale-small);
   text-wrap: pretty;
