@@ -13,6 +13,14 @@
 .jump-strip {
   position: relative;
   margin-bottom: var(--space-m);
+
+  /* Lets the tray know when it is stuck; see the foot of this file. */
+  container-type: scroll-state;
+
+  /* The page's own color behind the tray's rounded top corners, so where a
+     browser cannot square them off, no picture shows through. */
+  background: var(--bg-color-lower);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
 /* Years hang off the header rule: `main` begins one --space-l below the
@@ -89,7 +97,7 @@
   background: var(--bg-color);
 
   border: var(--border-size) var(--border-style) var(--border-color);
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border-radius: var(--border-radius);
 
   /* No padding: a link's hover fills its cell edge to edge, and the first
      and last reach the sides. Clipped so those two take the tray's rounded
@@ -110,6 +118,8 @@
    read as a 2px seam. */
 .jump-strip--years .jump-nav {
   border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 /* An auto-fit grid rather than a flex row. The tracks are equal and as many
@@ -244,5 +254,16 @@ main:has(.jump-strip--letters) :is(h2, h3)[id] {
 @media (min-width: bp.$large) {
   main:has(.jump-strip--letters) :is(h2, h3)[id] {
     scroll-margin-top: 4rem;
+  }
+}
+
+/* Stuck, the tray belongs to the window's edge: its top corners straighten
+   and its top line goes. A browser without scroll-state queries keeps the
+   rounded corners. */
+@container scroll-state(stuck: top) {
+  .jump-nav {
+    border-top-color: transparent;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 }
