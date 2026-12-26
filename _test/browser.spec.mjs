@@ -205,9 +205,11 @@ test('reduced motion jumps at once, unless the address asks for the glide', asyn
 
 test('a glide stops when the reader takes over', async ({ page }) => {
   await page.goto('/archives/');
+  // The wheel turns on the glide's first step, wherever that is.
+  await page.evaluate(() =>
+    addEventListener('scroll', () => dispatchEvent(new WheelEvent('wheel')), { once: true })
+  );
   await page.locator('.jump-nav a[href="#2001"]').click();
-  await page.waitForFunction(() => window.scrollY > 0);
-  await page.mouse.wheel(0, 1);
   await page.waitForTimeout(1200); // longer than the longest glide
   await expect(page.locator('[id="2001"]')).not.toBeInViewport();
   await expect(page).toHaveURL(/\/archives\/$/);

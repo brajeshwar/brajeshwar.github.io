@@ -17,8 +17,8 @@
 (function () {
   'use strict';
 
-  var SHORTEST = 450; // milliseconds, for a hop to the next heading
-  var LONGEST = 900; // ...and for the length of a long page
+  var SHORTEST = 350; // milliseconds, for a hop to the next heading
+  var LONGEST = 500; // ...and for any real distance, however far
   var INTERRUPTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,10 +26,10 @@
   var insisted = asked.toLowerCase() === 'on';
   var stop = null;
 
-  /* Starts from rest, is nearly a third of the way there in a sixth of the time,
-     and spends the second half settling. */
+  /* Up to speed almost at once: half the way in the first sixth of the time,
+     and the second half spent settling. */
   function ease(t) {
-    return 1 - Math.pow(1 - Math.pow(t, 1.5), 5);
+    return 1 - Math.pow(1 - Math.pow(t, 1.2), 6);
   }
 
   function topOf(target) {
