@@ -901,8 +901,8 @@ naming them is what stops the next page inventing a sixth:
 **The jump bar** (2026-12-26) is one module for any page long enough to need it:
 `_includes/jump-nav.html` and `_sass/jump-nav.scss`. `/archives/` gives it years, `/books/`
 letters, and `/film/` letters plus its three sections (Movies, To Watch, TV). It is anchors and
-`position: sticky`, with no script. The links are built from the same data as the sections, so a
-letter with nothing under it is not offered. Letters stick at every width; years only from 768px,
+`position: sticky`, with no script. The links are built from the same data as the sections. The
+whole alphabet always shows; a letter with nothing under it yet is faint text, not a link. Letters stick at every width; years only from 768px,
 because on a phone they take too many rows. Where the browser knows `:target-current`, the letter
 on screen is underlined. The bar sits below the header by the header's own margin, rounded on every
 corner, the same on all three pages; once stuck, its top corners straighten to meet the window's

@@ -135,7 +135,7 @@
   white-space: nowrap;
 }
 
-.jump-nav a {
+.jump-nav :is(a, span) {
   padding: calc(2 * var(--space-3xs)) var(--space-3xs);
   font-family: var(--font-family-monospace);
   font-size: var(--step--2);
@@ -153,15 +153,20 @@
 }
 
 /* The letters are tight side to side, so the cell gives its width to them. */
-.jump-strip--letters .jump-nav__links a {
+.jump-strip--letters .jump-nav__links :is(a, span) {
   padding-inline: 0;
 }
 
 /* Shorter rows on a phone, where the letters wrap and still stick. */
 @media (max-width: bp.$small) {
-  .jump-strip--letters .jump-nav a {
+  .jump-strip--letters .jump-nav :is(a, span) {
     padding-block: var(--space-3xs);
   }
+}
+
+/* A letter with nothing under it yet: it holds its place, faintly. */
+.jump-nav span {
+  opacity: 0.35;
 }
 
 /* Hover and focus: darker text on the tray's own border color, so the

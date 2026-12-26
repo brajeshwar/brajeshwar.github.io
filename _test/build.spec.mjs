@@ -470,6 +470,8 @@ test('page-specific scripts load only where they have work', () => {
   expect(bad).toEqual([]);
 });
 
+const ALPHABET = '#!ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 test('every link in a jump bar has its section, once', () => {
   for (const p of ['/archives/', '/books/', '/film/']) {
     const html = read(`${p}index.html`);
@@ -480,6 +482,9 @@ test('every link in a jump bar has its section, once', () => {
       ids.filter((id) => html.split(` id="${id}"`).length !== 2),
       p
     ).toEqual([]);
+    // Linked or not, no letter is missing.
+    const text = nav.replace(/<[^>]+>/g, ' ');
+    if (p !== '/archives/') expect(text.match(/#!|\b[A-Z]\b/g)?.join(''), p).toBe(ALPHABET);
   }
 });
 

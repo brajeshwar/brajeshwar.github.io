@@ -119,8 +119,8 @@ title_style: vertical
 {%- endcomment -%}
 
 {%- comment -%}
-  The bar of letters, from the same files as the shelves below, so it never
-  offers a letter the page does not have.
+  The bar of letters, from the same files as the shelves below, so a letter
+  is a link only when it has a shelf to go to.
 {%- endcomment -%}
 {%- assign shelf_keys = "" -%}
 {%- for group in site.data.books -%}

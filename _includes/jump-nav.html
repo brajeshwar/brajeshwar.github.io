@@ -13,7 +13,9 @@
               26, 25, 24 read as 20|26, 20|25, 20|24
 
   Build `links` from the data that builds the sections, so the two cannot
-  disagree. The id `01` is numbers and symbols, and shows as `#!`. A year
+  disagree. The id `01` is numbers and symbols, and shows as `#!`. The whole
+  alphabet always shows; a letter with nothing under it yet is quiet text
+  rather than a link, and becomes one when its first title arrives. A year
   shows its last two digits and keeps the full year in its href and its
   aria-label.
 
@@ -43,15 +45,21 @@
     </div>
     {%- endif %}
     <div class="jump-nav__links">
-      {%- for id in jump_links %}
-      {%- if id == "01" %}
-      <a href="#01" aria-label="Numbers and symbols">#!</a>
-      {%- elsif id.size == 4 %}
-      <a href="#{{ id }}" aria-label="{{ id }}">{{ id | slice: 2, 2 }}</a>
+      {%- if include.century %}
+      {%- for year in jump_links %}
+      <a href="#{{ year }}" aria-label="{{ year }}">{{ year | slice: 2, 2 }}</a>
+      {%- endfor %}
       {%- else %}
-      <a href="#{{ id }}">{{ id | upcase }}</a>
+      {%- assign alphabet = "01,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z" | split: "," %}
+      {%- for id in alphabet %}
+      {%- if id == "01" %}{% assign letter = "#!" %}{% else %}{% assign letter = id | upcase %}{% endif %}
+      {%- if jump_links contains id %}
+      <a href="#{{ id }}"{% if id == "01" %} aria-label="Numbers and symbols"{% endif %}>{{ letter }}</a>
+      {%- else %}
+      <span aria-hidden="true">{{ letter }}</span>
       {%- endif %}
       {%- endfor %}
+      {%- endif %}
     </div>
   </nav>
 </div>
