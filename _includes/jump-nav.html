@@ -30,6 +30,7 @@
   Ignored by Pagefind: a row of bare letters or years is noise in the index.
 {%- endcomment -%}
 {%- assign jump_links = include.links | split: "," -%}
+<div class="jump-corners" aria-hidden="true"></div>
 <div class="jump-strip jump-strip--{% if include.century %}years{% else %}letters{% endif %}">
   {%- if include.century %}
   <span class="jump-century" aria-hidden="true">{{ include.century }}</span>

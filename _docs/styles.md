@@ -905,8 +905,9 @@ letters, and `/film/` letters plus its three sections (Movies, To Watch, TV). It
 whole alphabet always shows; a letter with nothing under it yet is faint text, not a link. Letters stick at every width; years only from 768px,
 because on a phone they take too many rows. Where the browser knows `:target-current`, the letter
 on screen is underlined. The bar sits below the header by the header's own margin, rounded on every
-corner, the same on all three pages; once stuck, its top corners straighten to meet the window's
-edge (a scroll-state query; a browser without it keeps them rounded). To add it to a page, include it directly in the element that holds the
+corner, the same on all three pages. Its top corners are drawn by a separate element that does not
+stick, so they scroll away and leave the tray square against the window's edge, in every browser.
+To add it to a page, include it directly in the element that holds the
 sections, and give each heading the matching id.
 
 [WARNING] **Timeline is now a shared look in ONE file, and this paragraph used to say the opposite.**

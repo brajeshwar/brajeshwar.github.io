@@ -166,7 +166,7 @@ for (const width of [390, 768, 1280]) {
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
       const bar = await page.locator('.jump-strip').boundingBox();
       const heading = await page.locator(`[id="${id}"]`).boundingBox();
-      expect(Math.round(bar.y), path).toBe(0);
+      expect(Math.round(bar.y), path).toBe(-1); // its top line is past the edge
       expect(heading.y, `${path}#${id}`).toBeGreaterThanOrEqual(bar.y + bar.height);
     }
   });
