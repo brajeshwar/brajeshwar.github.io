@@ -32,9 +32,7 @@
    the photo into the header's own padding.
 
    [WARNING] Keep the first term in step with the header's margin-bottom in
-   chrome.scss. `.jump-strip--years` cancels the same margin and deliberately
-   does not take the second term: it is a tray of links, and the rule above
-   it is doing its job. Do not make one match the other.
+   chrome.scss.
 
    No `border-radius` here: a curve against the edge of the viewport reads as
    a rendering fault. Past 1600px it gets one; see below the caption rule. */

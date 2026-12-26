@@ -23,14 +23,6 @@
   border-radius: 0 0 var(--border-radius) var(--border-radius);
 }
 
-/* Years hang off the header rule: `main` begins one --space-l below the
-   header's border-bottom, so cancel exactly that to rise and meet it.
-   [WARNING] Keep in step with the header's margin-bottom in chrome.scss;
-   if that changes and this does not, the strip detaches and floats. */
-.jump-strip--years {
-  margin-top: calc(-1 * var(--space-l));
-}
-
 /* ---- The century, for years only ------------------------------
    A big "20" in the margin left of the tray, read as the common prefix of
    every two-digit label beside it: 20|26, 20|25, 20|24.
@@ -112,14 +104,6 @@
    marks the caption instead. */
 .jump-strip--letters .jump-nav {
   scroll-target-group: auto;
-}
-
-/* The header's own border-bottom already draws this line; a second would
-   read as a 2px seam. */
-.jump-strip--years .jump-nav {
-  border-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
 }
 
 /* An auto-fit grid rather than a flex row. The tracks are equal and as many

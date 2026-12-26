@@ -904,7 +904,9 @@ letters, and `/film/` letters plus its three sections (Movies, To Watch, TV). It
 `position: sticky`, with no script. The links are built from the same data as the sections, so a
 letter with nothing under it is not offered. Letters stick at every width; years only from 768px,
 because on a phone they take too many rows. Where the browser knows `:target-current`, the letter
-on screen is underlined. To add it to a page, include it directly in the element that holds the
+on screen is underlined. The bar sits below the header by the header's own margin, rounded on every
+corner, the same on all three pages; once stuck, its top corners straighten to meet the window's
+edge (a scroll-state query; a browser without it keeps them rounded). To add it to a page, include it directly in the element that holds the
 sections, and give each heading the matching id.
 
 [WARNING] **Timeline is now a shared look in ONE file, and this paragraph used to say the opposite.**
@@ -1039,8 +1041,7 @@ It is a flourish, not content; the article below still starts on the band's left
 - `100%`, not `100vw` — `100vw` includes the scrollbar and overflows horizontally by its
   width.
 - The negative top margin is what makes it "stick to the header border-bottom". [WARNING] Keep it in
-  step with `header`'s `margin: 0 auto var(--space-l)` in chrome.css. `.jump-strip--years` does the
-  same trick and carries the same warning.
+  step with `header`'s `margin: 0 auto var(--space-l)` in chrome.css.
 - No `border-radius` — it runs to the window edge, and a curve against the edge of the
   viewport reads as a rendering fault.
 - Its caption stays on the body width, not the image's. The image is a bleed and the caption
