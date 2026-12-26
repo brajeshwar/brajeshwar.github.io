@@ -187,6 +187,22 @@ test('a click on an anchor glides, lands, and sets the address', async ({ page }
   await expect(page).toHaveURL(/\/archives\/$/);
 });
 
+test('reduced motion jumps at once, unless the address asks for the glide', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // The address changes at once on a jump, and only on landing for a glide.
+  const click = () =>
+    page.locator('.jump-nav a[href="#2015"]').evaluate((a) => {
+      a.click();
+      return location.hash;
+    });
+  await page.goto('/archives/');
+  expect(await click()).toBe('#2015');
+  await page.goto('/archives/?motion=on');
+  expect(await click()).toBe('');
+  await expect(page).toHaveURL(/motion=on#2015$/);
+  await expect(page.locator('[id="2015"]')).toBeInViewport();
+});
+
 test('a glide stops when the reader takes over', async ({ page }) => {
   await page.goto('/archives/');
   await page.locator('.jump-nav a[href="#2001"]').click();

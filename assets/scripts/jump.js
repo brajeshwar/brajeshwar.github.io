@@ -10,6 +10,8 @@
  * answered, and a reader who asks for less motion. A wheel, a touch, or a key
  * stops the glide where it is.
  *
+ * To see it on a computer set to reduce motion, add ?motion=on to the address.
+ *
  * With JavaScript off, base.scss's smooth scrolling does the job.
  */
 (function () {
@@ -20,6 +22,8 @@
   var INTERRUPTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var asked = new URLSearchParams(window.location.search).get('motion') || '';
+  var insisted = asked.toLowerCase() === 'on';
   var stop = null;
 
   /* Starts from rest, is nearly a third of the way there in a sixth of the time,
@@ -71,7 +75,8 @@
   }
 
   document.addEventListener('click', function (event) {
-    if (event.defaultPrevented || event.button !== 0 || reduced.matches) return;
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (reduced.matches && !insisted) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     var link = event.target.closest('a[href^="#"]');
