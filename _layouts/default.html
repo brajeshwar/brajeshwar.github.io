@@ -104,6 +104,11 @@
 {%- endcomment -%}
 <script defer src="{{ '/assets/scripts/keys.js' | relative_url }}" data-help="{{ '/assets/scripts/keys-help.js' | relative_url }}" data-home="{{ '/' | relative_url }}" data-random="{{ '/random/' | relative_url }}"></script>
 {%- comment -%}
+  The glide to an anchor. Last, so a script that answers a click itself has
+  already done so.
+{%- endcomment -%}
+<script defer src="{{ '/assets/scripts/jump.js' | relative_url }}"></script>
+{%- comment -%}
   No analytics script, and none to add. Cloudflare Web Analytics inserts its
   one beacon into every page on the way out, for browsers only, so curl never
   sees it. See _docs/hosting.md.

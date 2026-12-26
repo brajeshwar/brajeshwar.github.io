@@ -172,6 +172,31 @@ for (const width of [390, 768, 1280]) {
   });
 }
 
+test('a click on an anchor glides, lands, and sets the address', async ({ page }) => {
+  await page.goto('/archives/');
+  await page.locator('.jump-nav a[href="#2015"]').click();
+  await expect(page).toHaveURL(/#2015$/); // set on landing
+  const year = page.locator('[id="2015"]');
+  await expect(year).toBeInViewport();
+  expect(await year.evaluate((el) => el.matches(':target'))).toBe(true);
+  const bar = await page.locator('.jump-strip').boundingBox();
+  await expect.poll(async () => (await year.boundingBox()).y).toBeLessThan(bar.height + 40);
+  expect((await year.boundingBox()).y).toBeGreaterThanOrEqual(bar.height);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/archives\/$/);
+});
+
+test('a glide stops when the reader takes over', async ({ page }) => {
+  await page.goto('/archives/');
+  await page.locator('.jump-nav a[href="#2001"]').click();
+  await page.waitForFunction(() => window.scrollY > 0);
+  await page.mouse.wheel(0, 1);
+  await page.waitForTimeout(1200); // longer than the longest glide
+  await expect(page.locator('[id="2001"]')).not.toBeInViewport();
+  await expect(page).toHaveURL(/\/archives\/$/);
+});
+
 test('footnotes become sidenotes on a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(POST_WITH_NOTES);

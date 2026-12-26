@@ -34,6 +34,7 @@ Gzip is per file at `-9`. "Pages" is out of the 1,485 built pages that carry the
 | `keys.js` | 4.8 KB | 1.8 KB | 0.9 KB | every page (single-key shortcuts: `h` `r` `a` `d` `w` `s` `g g` `Shift+G` `t` `?`, 2026-11-15) |
 | `keys-help.js` | 3.3 KB | 1.6 KB | 0.8 KB | **on demand**, the first time `?` is pressed; its URL rides on `keys.js`'s `data-help` so the hash step rewrites it |
 | `back-to-top.js` | 4.3 KB | 1.0 KB | 0.6 KB | every page, but **self-limiting**: returns at once unless the page is >2.5 viewports tall. Its only job is a show/hide threshold; the float-then-settle is CSS `position: sticky` ([`styles.md`](styles.md) §6) |
+| `jump.js` | 3.1 KB | 1.2 KB | 0.7 KB | every page (the glide to an anchor: quick start, soft landing, 2026-12-26; measured by `esbuild --minify` alone) |
 | `sidenotes.js` | 13.6 KB | 4.9 KB | 1.9 KB | **93 pages**, only where footnotes exist |
 | `anchors.js` | 2.1 KB | 0.5 KB | 0.3 KB | **457 pages**, only where an `h2`+ exists |
 | `strip-nav.js` | 6.7 KB | 1.3 KB | 0.7 KB | **2 pages** with a Books/Album strip |
@@ -59,6 +60,7 @@ to that ([`testing.md`](testing.md), "JavaScript off"). What each script's absen
 | `anchors.js` | No `#` links beside headings. The headings keep their ids, so a pasted `#fragment` still lands |
 | `strip-nav.js` | The strips are native horizontal scrollers, and the arrows ship `hidden` |
 | `back-to-top.js` | The link is never inserted, so there is no dead control; scrolling up still works |
+| `jump.js` | Anchors still scroll smoothly, on the browser's own curve (`scroll-behavior`, base.scss) |
 | `random.js` | `/random/` shows its link to the build's chosen post instead of following it |
 | no-flash snippet | The saved mode is not applied; the OS mode is. Only a saved choice is lost |
 
