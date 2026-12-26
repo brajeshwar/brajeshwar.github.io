@@ -118,6 +118,19 @@ title_style: vertical
   they keep the measure and the styling they had as parameters.
 {%- endcomment -%}
 
+{%- comment -%}
+  The bar of letters, from the same files as the shelves below, so it never
+  offers a letter the page does not have.
+{%- endcomment -%}
+{%- assign shelf_keys = "" -%}
+{%- for group in site.data.books -%}
+{%- if group[1].size > 0 -%}
+{%- assign shelf_keys = shelf_keys | append: "," | append: group[0] -%}
+{%- endif -%}
+{%- endfor -%}
+{%- assign shelf_keys = shelf_keys | remove_first: "," -%}
+{% include jump-nav.html links=shelf_keys label="Jump to a letter" %}
+
 <p class="container-ideal card-grid__sub">Here are some of my all-time favorite books; the ones I have read and re-read, and would highly recommend.</p>
 
 {% include card-grid.html

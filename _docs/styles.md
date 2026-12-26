@@ -363,6 +363,7 @@ Flattened 2026-07-19 from 25 numbered ITCSS partials to 12 plainly-named files (
       post.css        article bundle
       page.css        page bundle (empty hook today)
       album.css       gallery bundle
+      jump-nav.css    the jump bar on Archives, Books, and Film
       home.css        \
       archives.css     |
       search.css       |  per-page one-offs
@@ -391,7 +392,7 @@ Flattened 2026-07-19 from 25 numbered ITCSS partials to 12 plainly-named files (
 
     Foundation      config → themes → base → chrome → column
     Layout          cards → album → page → post
-    Page one-offs   archives → home → now → search → timeline → own → cv
+    Page one-offs   jump-nav → archives → home → now → search → timeline → own → cv
 
 Order is the cascade; there is no other mechanism now. Two consequences:
 
@@ -473,7 +474,7 @@ Blast radius, checked rather than assumed: color only, on those six. Browsers re
 `:visited` styling to a short list of color properties, so the `text-decoration` in those
 rules never leaked into visited state; hover was already covered by `.post-nav__link:hover`
 re-stating it at (0,2,0). Everything at (0,1,1) or higher already won and is untouched —
-`.footer-links a`, `.footer-social a`, `.archive-years a`, the Pagefind result titles.
+`.footer-links a`, `.footer-social a`, `.jump-nav a`, the Pagefind result titles.
 
 ### Old → new filename map
 Historical entries in [`archive.md`](archive.md) and in the sections above still use the
@@ -895,7 +896,16 @@ naming them is what stops the next page inventing a sixth:
 | **Reading** | posts, prose pages | `main` at the site width; prose capped at `--measure` |
 | **Timeline** | `/about/`, `/cv/`, `/about/brajeshwar.com/`, `/now/` | spine, dots, entries |
 | **Album** | `/film/`, `/devices/` | fluid `ul.item__cards` thumbnail grid |
-| **Listing** | `/archives/` | dense rows + the year scrubber |
+| **Listing** | `/archives/` | dense rows + the jump bar |
+
+**The jump bar** (2026-12-26) is one module for any page long enough to need it:
+`_includes/jump-nav.html` and `_sass/jump-nav.scss`. `/archives/` gives it years, `/books/`
+letters, and `/film/` letters plus its three sections (Movies, To Watch, TV). It is anchors and
+`position: sticky`, with no script. The links are built from the same data as the sections, so a
+letter with nothing under it is not offered. Letters stick at every width; years only from 768px,
+because on a phone they take too many rows. Where the browser knows `:target-current`, the letter
+on screen is underlined. To add it to a page, include it directly in the element that holds the
+sections, and give each heading the matching id.
 
 [WARNING] **Timeline is now a shared look in ONE file, and this paragraph used to say the opposite.**
 It described `/about/` and `/now/` as deliberate copies that must be kept in step by hand,
@@ -1029,7 +1039,7 @@ It is a flourish, not content; the article below still starts on the band's left
 - `100%`, not `100vw` — `100vw` includes the scrollbar and overflows horizontally by its
   width.
 - The negative top margin is what makes it "stick to the header border-bottom". [WARNING] Keep it in
-  step with `header`'s `margin: 0 auto var(--space-l)` in chrome.css. `.archive-strip` does the
+  step with `header`'s `margin: 0 auto var(--space-l)` in chrome.css. `.jump-strip--years` does the
   same trick and carries the same warning.
 - No `border-radius` — it runs to the window edge, and a curve against the edge of the
   viewport reads as a rendering fault.

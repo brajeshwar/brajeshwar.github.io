@@ -1,0 +1,248 @@
+@use 'breakpoints' as bp; // emits nothing; see _sass/breakpoints.scss
+
+/* ============================================================
+   The jump bar (_includes/jump-nav.html): years on /archives/,
+   letters on /books/ and /film/.
+   ------------------------------------------------------------
+   A tray of links that stays at the top of the window while the
+   list scrolls under it. No script.
+   ============================================================ */
+
+/* The wrapper owns the position: the tray and the century mark must travel
+   together, so the sticky lives here rather than on the nav. */
+.jump-strip {
+  position: relative;
+  margin-bottom: var(--space-m);
+}
+
+/* Years hang off the header rule: `main` begins one --space-l below the
+   header's border-bottom, so cancel exactly that to rise and meet it.
+   [WARNING] Keep in step with the header's margin-bottom in chrome.scss;
+   if that changes and this does not, the strip detaches and floats. */
+.jump-strip--years {
+  margin-top: calc(-1 * var(--space-l));
+}
+
+/* ---- The century, for years only ------------------------------
+   A big "20" in the margin left of the tray, read as the common prefix of
+   every two-digit label beside it: 20|26, 20|25, 20|24.
+
+   [WARNING] The markup emits only those two digits (Liquid `slice: 0, 2`),
+   and this positions by the right edge. Setting the whole "2026" and letting
+   the opaque tray hide half of it looks the same but cannot be spaced: the
+   digits are one string, and the next digit's ink sits a fraction of a pixel
+   from the "0", so any gap drags it into view.
+
+   Quiet on purpose: a wayfinding device, behind the thing people click.
+   ------------------------------------------------------------ */
+.jump-century {
+  position: absolute;
+  top: 50%;
+
+  /* The right edge meets the tray's left edge (the strip is the containing
+     block and the tray fills it), then backs off for a little daylight.
+     2px renders as about 3px, because the italic "0" carries some right side
+     bearing of its own. */
+  right: 100%;
+  margin-right: 2px;
+
+  transform: translateY(-50%);
+  z-index: 0; /* under .jump-nav (z-index 1) */
+
+  font-family: var(--font-family-monospace);
+  font-variant-numeric: tabular-nums;
+  /* Capped so the mark is never taller than the tray it hides behind. An
+     overhang is invisible at rest but is clipped by the viewport edge the
+     moment the strip sticks at top: 0. */
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+
+  /* Italic echoes the slant of the beta above it in the same margin. Oblique
+     keeps the advance widths, so the right-edge placement still holds. */
+  font-style: italic;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  /* Two knobs doing one job: tune the opacity and leave the mix. Turned
+     down together, they make the mark vanish. */
+  color: color-mix(in oklch, var(--text-color) 9%, var(--bg-color-lower));
+  opacity: 0.45;
+
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Only where the margin can hold the mark. The margin is (100vw − band) / 2,
+   and the mark needs about 44px of it. Below this it is not drawn; the labels
+   work without it. */
+@media (max-width: 1250px) {
+  .jump-century {
+    display: none;
+  }
+}
+
+.jump-nav {
+  position: relative;
+  z-index: 1; /* paints over .jump-century */
+
+  /* Opaque: the list scrolls underneath when this is stuck. */
+  background: var(--bg-color);
+
+  border: var(--border-size) var(--border-style) var(--border-color);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+  /* No padding: a link's hover fills its cell edge to edge, and the first
+     and last reach the sides. Clipped so those two take the tray's rounded
+     corners. */
+  padding: 0;
+  overflow: clip;
+}
+
+/* Lets the browser mark the link whose section is on screen, for
+   :target-current below. Browsers without it simply mark nothing. Letters
+   only: a jump to a short year can mark the year after it, so /archives/
+   marks the caption instead. */
+.jump-strip--letters .jump-nav {
+  scroll-target-group: auto;
+}
+
+/* The header's own border-bottom already draws this line; a second would
+   read as a 2px seam. */
+.jump-strip--years .jump-nav {
+  border-top: 0;
+}
+
+/* An auto-fit grid rather than a flex row. The tracks are equal and as many
+   fit per row as the width allows, so the links are one row on a desktop and
+   even rows on a phone, with no sideways scrolling and no ragged last row. */
+.jump-nav__links {
+  /* 1.5rem is the WCAG 2.2 target minimum, 24px. It keeps 27 letters to two
+     rows on a phone from 360px. */
+  --jump-track: 1.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--jump-track), 1fr));
+}
+
+/* 1.75rem tracks and a 2px gap keep the years to one row from 1024px with
+   room to spare: 30px a year fits 32 in the 971px of the strip there. */
+.jump-strip--years .jump-nav__links {
+  --jump-track: 1.75rem;
+  gap: 2px;
+}
+
+.jump-nav__sections {
+  display: flex;
+  border-bottom: var(--border-size) var(--border-style) var(--border-color);
+}
+
+.jump-nav__sections a {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+.jump-nav a {
+  padding: calc(2 * var(--space-3xs)) var(--space-3xs);
+  font-family: var(--font-family-monospace);
+  font-size: var(--step--2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-decoration: none;
+
+  /* Subdued at rest; the strip is a wayfinding aid. --text-color-low, not
+     --text-color-lower: these are small controls and want AA's 4.5:1 with
+     room to spare. */
+  color: var(--text-color-low);
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+/* The letters are tight side to side, so the cell gives its width to them. */
+.jump-strip--letters .jump-nav__links a {
+  padding-inline: 0;
+}
+
+/* Shorter rows on a phone, where the letters wrap and still stick. */
+@media (max-width: bp.$small) {
+  .jump-strip--letters .jump-nav a {
+    padding-block: var(--space-3xs);
+  }
+}
+
+/* Hover and focus: darker text on the tray's own border color, so the
+   cell reads as part of the tray's frame. The focus ring is drawn inside
+   the cell, since the tray clips anything outside it.
+
+   [WARNING] --bg-color-high is not a raised background. It bridges to
+   --color-primary, the foreground, and paints a near-black chip under dark
+   text. */
+.jump-nav a:hover,
+.jump-nav a:focus-visible {
+  color: var(--text-color-higher);
+  background-color: var(--border-color);
+}
+
+.jump-nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Where the reader is now. On its own, since a browser that does not know
+   the selector drops the whole rule. */
+.jump-nav a:target-current {
+  color: var(--text-color-higher);
+  box-shadow: inset 0 -2px 0 0 var(--accent);
+}
+
+/* From 1024px the sections and the letters share one row. */
+@media (min-width: bp.$large) {
+  .jump-nav {
+    display: flex;
+  }
+
+  .jump-nav__links {
+    flex: 1 1 0;
+  }
+
+  .jump-nav__sections {
+    border-bottom: 0;
+    border-right: var(--border-size) var(--border-style) var(--border-color);
+  }
+
+  .jump-nav__sections a {
+    padding-inline: var(--space-xs);
+  }
+}
+
+/* Letters stick at every width. Years stick from tablet up: on a phone they
+   take three or four rows, a fifth of the screen held for good, which is
+   worse than scrolling past. At 768px they are two rows, so that is the cut. */
+.jump-strip--letters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .jump-strip--years {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+/* A jumped-to letter or section lands clear of the stuck bar. It must exceed
+   the bar's height, which varies as the links wrap. /archives/ keeps its own
+   values with its captions, in archives.scss.
+
+   [WARNING] Not derivable from a token. Measure in a browser after touching
+   the bar's padding, font size, or track width. */
+main:has(.jump-strip--letters) :is(h2, h3)[id] {
+  scroll-margin-top: 8rem;
+}
+
+@media (min-width: bp.$large) {
+  main:has(.jump-strip--letters) :is(h2, h3)[id] {
+    scroll-margin-top: 4rem;
+  }
+}

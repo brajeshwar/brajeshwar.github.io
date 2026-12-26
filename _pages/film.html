@@ -5,59 +5,45 @@ style: page-film
 title_style: vertical
 ---
 
+{%- comment -%}
+  Movies are shelved by the first letter of the title as written, so "The
+  Matrix" is under T. Anything before A is a number and goes under `#!`.
+  `slugify: 'latin'` folds an accent, so an "É" files under E.
+{%- endcomment -%}
+{%- assign movies = site.data.movies | sort: "title" -%}
+{%- assign numbered = movies | where_exp: "m", "m.title < 'A'" -%}
+{%- assign shelves = movies | where_exp: "m", "m.title >= 'A'" | group_by_exp: "m", "m.title | slugify: 'latin' | slice: 0" | sort: "name" -%}
+{%- assign shelf_keys = shelves | map: "name" | join: "," -%}
+{%- if numbered.size > 0 -%}{%- assign shelf_keys = shelf_keys | prepend: "01," -%}{%- endif -%}
+{% include jump-nav.html links=shelf_keys label="Jump to a section or a letter"
+   sections="movies=Movies,movies-india=To Watch,tv=TV" %}
+
 <p class="container-ideal">
   I enjoy watching films (movies and TV series). I watch a lot of them.
   These are the ones I can watch and re-watch repeatedly, and continue to appreciate as masterpieces.
   <br><code>Edited: Dec 31, 2026</code>
 </p>
 
-{% if site.data.movies %}
+{% if movies.size > 0 %}
 <h2 id="movies">Movies</h2>
-<ul class="item__cards">
-{% assign sorted_movies = site.data.movies | sort:'title' -%}
-{% for movie in sorted_movies -%}
-  <li>
-    <a href="{{ movie.url }}">
-      <figure>
-        <img width="225" height="300" src="{{ site.baseurl | prepend: site.url }}/static/films/{{ movie.img }}" alt="{{ movie.title }}">
-        <figcaption>{{ movie.title }} <span>({{ movie.year }})</span></figcaption>
-      </figure>
-    </a>
-  </li>
-{% endfor -%}
-</ul>
+{% if numbered.size > 0 %}
+<h3 id="01">#!</h3>
+{% include film-grid.html items=numbered %}
+{% endif %}
+{%- for shelf in shelves %}
+<h3 id="{{ shelf.name }}">{{ shelf.name | upcase }}</h3>
+{% include film-grid.html items=shelf.items %}
+{%- endfor %}
 {% endif %}
 
-{% if site.data.movies %}
+{% if site.data.movies-tbd %}
 <h2 id="movies-india">Movies (To Watch)</h2>
-<ul class="item__cards">
-{% assign sorted_movies = site.data.movies-tbd | sort:'title' -%}
-{% for movie in sorted_movies -%}
-  <li>
-    <a href="{{ movie.url }}">
-      <figure>
-        <img width="225" height="300" src="{{ site.baseurl | prepend: site.url }}/static/films/{{ movie.img }}" alt="{{ movie.title }}">
-        <figcaption>{{ movie.title }} <span>({{ movie.year }})</span></figcaption>
-      </figure>
-    </a>
-  </li>
-{% endfor -%}
-</ul>
+{% assign to_watch = site.data.movies-tbd | sort: "title" -%}
+{% include film-grid.html items=to_watch %}
 {% endif %}
 
 {% if site.data.tv %}
 <h2 id="tv">TV-Series</h2>
-<ul class="item__cards">
-{% assign sorted_series = site.data.tv | sort:'title' -%}
-{% for series in sorted_series -%}
-  <li>
-    <a href="{{ series.url }}">
-      <figure>
-        <img width="225" height="300" src="{{ site.baseurl | prepend: site.url }}/static/films/{{ series.img }}" alt="{{ series.title }}">
-        <figcaption>{{ series.title }} <span>({{ series.year }})</span></figcaption>
-      </figure>
-    </a>
-  </li>
-{% endfor -%}
-</ul>
+{% assign series = site.data.tv | sort: "title" -%}
+{% include film-grid.html items=series %}
 {% endif %}

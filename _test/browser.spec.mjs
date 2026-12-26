@@ -152,6 +152,26 @@ test('the logo keeps its size before the stylesheet arrives', async ({ page }) =
   expect(box.width).toBeLessThanOrEqual(40);
 });
 
+for (const width of [390, 768, 1280]) {
+  test(`a jump lands clear of the bar, which stays, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // no smooth scroll to wait out
+    for (const [path, id] of [
+      ['/film/', 'm'],
+      ['/film/', 'tv'],
+      ['/books/', 'm'],
+    ]) {
+      await page.goto(path);
+      await page.locator(`.jump-nav a[href="#${id}"]`).click();
+      await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+      const bar = await page.locator('.jump-strip').boundingBox();
+      const heading = await page.locator(`[id="${id}"]`).boundingBox();
+      expect(Math.round(bar.y), path).toBe(0);
+      expect(heading.y, `${path}#${id}`).toBeGreaterThanOrEqual(bar.y + bar.height);
+    }
+  });
+}
+
 test('footnotes become sidenotes on a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(POST_WITH_NOTES);

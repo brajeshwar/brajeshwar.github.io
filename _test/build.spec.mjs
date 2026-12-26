@@ -470,6 +470,19 @@ test('page-specific scripts load only where they have work', () => {
   expect(bad).toEqual([]);
 });
 
+test('every link in a jump bar has its section, once', () => {
+  for (const p of ['/archives/', '/books/', '/film/']) {
+    const html = read(`${p}index.html`);
+    const nav = html.match(/<nav class="jump-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const ids = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length, p).toBeGreaterThan(20);
+    expect(
+      ids.filter((id) => html.split(` id="${id}"`).length !== 2),
+      p
+    ).toEqual([]);
+  }
+});
+
 test('the search index is built', () => {
   expect(exists('/pagefind/pagefind.js')).toBe(true);
 });

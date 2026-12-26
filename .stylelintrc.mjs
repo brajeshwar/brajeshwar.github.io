@@ -13,5 +13,7 @@ export default {
     // Sass math. Spacing inside calc() is Prettier's call.
     'scss/operator-no-unspaced': null,
     'scss/operator-no-newline-after': null,
+    // Newer than Stylelint's list; the jump bar uses it (jump-nav.scss).
+    'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['target-current'] }],
   },
 };

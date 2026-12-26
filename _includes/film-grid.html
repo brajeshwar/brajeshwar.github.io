@@ -1,0 +1,18 @@
+{%- comment -%}
+  A grid of films or series, for /film/: poster, title, and year.
+
+  Parameters:
+    items  entries from _data/movies.yaml, movies-tbd.yaml, or tv.yaml
+{%- endcomment -%}
+<ul class="item__cards">
+{% for item in include.items -%}
+  <li>
+    <a href="{{ item.url }}">
+      <figure>
+        <img width="225" height="300" src="{{ site.baseurl | prepend: site.url }}/static/films/{{ item.img }}" alt="{{ item.title }}">
+        <figcaption>{{ item.title }} <span>({{ item.year }})</span></figcaption>
+      </figure>
+    </a>
+  </li>
+{% endfor -%}
+</ul>

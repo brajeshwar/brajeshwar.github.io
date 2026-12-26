@@ -55,6 +55,8 @@ to match the old favicon filter, so it had been hiding a broken image on `/about
 - **No script errors** on the home page, a footnoted post, `/about/`, `/archives/`, `/books/`,
   `/cv/`, `/search/`, `/random/` and the 404.
 - **Sidenotes** appear on a wide screen.
+- **The jump bar** on `/film/` and `/books/` stays at the top after a jump, and the heading lands
+  clear of it, at phone, tablet, and desktop widths.
 - **JavaScript off** (guardrail 4): every page above renders its content, footnotes stay
   footnotes, `/search/` shows its `<noscript>` way out, and auto still follows a dark OS.
 - **`/misc/london-southbank/`**: the page settles as the model or as the picture, with no

@@ -43,55 +43,13 @@ title: Archives
 <h1 class="spine-only">{{ page.title }}</h1>
 
   {%- comment -%}
-    Sticky year jump-nav. The anchors are the <caption> ids below — those already
-    existed, so /archives/#2024 has always worked; this just makes them reachable
-    without scrolling back to the top. Pure CSS sticky, no JS (guardrail 4).
-    pagefind-ignored: 26 bare year numbers would be noise in the index, on a page
-    that is already a list of every post title.
+    The years, as the shared jump bar. Its anchors are the <caption> ids below,
+    so /archives/#2024 works with or without it. The century comes from the
+    newest year rather than being typed, so it follows the archive into 2100.
   {%- endcomment -%}
-  {%- comment -%}
-    Labels are the last two digits (26, 25 … 01), iOS-Contacts style — but the
-    href and the caption id stay the FULL year, so /archives/#2024 keeps working.
-    aria-label restores the full year for screen readers, which would otherwise
-    hear "26". No ambiguity to worry about: site.posts spans 2001–2026, and the
-    2100-dated drafts in _posts/todo/ are future-dated, so Jekyll never builds
-    them into this list.
-  {%- endcomment -%}
-  {%- comment -%}
-    The strip and the century mark stick together, so the wrapper carries the
-    sticky — not the nav. The mark has to be a SIBLING of the nav, not a child
-    or a pseudo-element of it: inside a stacking context a negative-z-index
-    child still paints ABOVE its parent's background, so it could never be
-    hidden by the tray it is supposed to sit behind.
-  {%- endcomment -%}
-  <div class="archive-strip">
-
-    {%- comment -%}
-      The shared century, sitting in the left margin so every 2-digit label in
-      the tray beside it reads as 20|26, 20|25, 20|24 … Taken from the newest
-      year rather than hardcoded, so it follows the archive into 2100.
-
-      Sliced to the first two digits (2026-07-27). It used to render the whole
-      "2026" centered on the tray's left edge, letting the opaque tray hide the
-      second half — but the two halves are one string, so the "26" could not be
-      moved away from the "20" to open a gap: their ink is 0.35px apart at this
-      size, and sliding the string left just walked the "2" of "26" out into
-      the margin as a smudge beside the "0". Nothing was ever visible of the
-      hidden half, so not drawing it costs nothing and buys full control of the
-      spacing. See the note in archives.css.
-
-      aria-hidden: it is a typographic device, and a screen reader already gets
-      the full year from each link's aria-label.
-    {%- endcomment -%}
-    <span class="archive-century" aria-hidden="true">{{ years[0].name | slice: 0, 2 }}</span>
-
-    <nav class="archive-years" aria-label="Jump to year" data-pagefind-ignore>
-      {%- for year in years %}
-      <a href="#{{ year.name }}" aria-label="{{ year.name }}">{{ year.name | slice: 2, 2 }}</a>
-      {%- endfor %}
-    </nav>
-
-  </div>
+  {%- assign year_links = years | map: "name" | join: "," -%}
+  {%- assign century = years[0].name | slice: 0, 2 -%}
+  {% include jump-nav.html links=year_links label="Jump to year" century=century %}
 
   <page-archives>
     {%- for year in years %}
