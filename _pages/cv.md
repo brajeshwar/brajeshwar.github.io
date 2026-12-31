@@ -60,7 +60,7 @@ In 9-months, I added $300M+ to Wipro’s sales pipeline on my own, and a further
 
 I lead a small, focused team building three internal tools: an AI-assisted prototype builder, an LLM router (similar to OpenRouter), and an IDE with a built-in knowledge graph and ontology for each project.
 
-I am also training and building a team of 10+ AI-native product designers and developers.
+I am also training and building a team of 100+ AI-native product designers and developers.
 
 ## Valinor Earth
 
