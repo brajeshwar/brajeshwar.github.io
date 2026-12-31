@@ -54,7 +54,7 @@ I’m lucky to have worked with some of the best teams, engineers, designers, fo
 
 ## Wipro
 
-2026 Apr — Present · AI Product Lead · Bangalore (India)
+2026 Apr — Present · General Manager, Practice Head for AI Products · Bangalore (India)
 
 In 9-months, I added $300M+ to Wipro’s sales pipeline on my own, and a further $500M+ with the team. I work directly with Sales, GTM, and clients to understand their businesses and turn ideas into working prototypes and product portfolios, for Apple, Google, Chevron, J&J, Blackstone, Peloton, and bp, among others.
 
