@@ -4,8 +4,8 @@ Guidance for AI agents (Claude Code) working in this repo.
 
 ## Active work
 There is no big-bang redesign in flight and no version to work toward — the site just keeps
-evolving. Work happens on **`main`**, and **every push to `main` auto-deploys** via GitHub
-Actions, so keep changes small and reviewable. **Read [`_docs/memory.md`](_docs/memory.md)
+evolving. Work happens on **`main`**, and **every push to `main` auto-deploys** via
+Cloudflare Pages, so keep changes small and reviewable. **Read [`_docs/memory.md`](_docs/memory.md)
 first each session** ("Where we are"), then [`_docs/todo.md`](_docs/todo.md). Design
 philosophy is [`_docs/design.md`](_docs/design.md), the visual system and CSS architecture
 are [`_docs/styles.md`](_docs/styles.md), hosting is [`_docs/hosting.md`](_docs/hosting.md).
@@ -24,8 +24,9 @@ future-dated and `future: false` holds them back (any post scheduled ahead; the 
 counted then have since left the repository, see below) — of which **1,397 have no YAML front matter** — titles come from the
 `# H1` via `jekyll-titles-from-headings` + `jekyll-optional-front-matter`. Search is **Pagefind**,
 run as a post-build step.
-Deploy is **GitHub Pages via GitHub Actions** (`.github/workflows/jekyll-build-deploy.yml`):
-Ruby → `jekyll build` → Node → `pagefind` → `deploy-pages`, on push, daily cron, and manual.
+Deploy is **Cloudflare Pages**, which runs `make build` on every push to `main`. There is no daily
+build and no test gate, so run `make test` before a push. The GitHub Actions workflow is paused and
+kept as the way back. See [`_docs/hosting.md`](_docs/hosting.md).
 
 [WARNING] **`_posts/todo/` IS JUST A FOLDER — IT PUBLISHES NOTHING AND HIDES NOTHING.** Jekyll collects
 `_posts/**` recursively, so a subdirectory namespaces nothing: **the DATE is the only thing that
@@ -285,4 +286,4 @@ for a stranger who will read it.
 `git diff --name-only main` should touch only layouts / includes / css / js / docs / build config —
 never content. Permalinks unchanged. **`make test` passes** — it builds its own copy into
 `_test/site/` and runs the suite there, never against the `_site/` a `jekyll serve --future`
-may be writing; CI runs the same suite before deploying ([`_docs/testing.md`](_docs/testing.md)).
+may be writing; nothing else runs it before a deploy ([`_docs/testing.md`](_docs/testing.md)).

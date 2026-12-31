@@ -32,6 +32,11 @@ export default [
     languageOptions: { sourceType: 'module', globals: globals.node },
   },
   {
+    // Cloudflare Pages Functions: no Node, only the web's own Request and Response.
+    files: ['functions/**/*.js'],
+    languageOptions: { sourceType: 'module', globals: globals.serviceworker },
+  },
+  {
     // page.evaluate() callbacks run in the browser, not in Node.
     files: ['_test/browser.spec.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },

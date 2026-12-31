@@ -108,6 +108,10 @@ collections:
   pages:
     output: true
 
+# Jekyll skips underscore files unless they are named. Cloudflare reads this one.
+include:
+  - _headers
+
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -128,6 +132,7 @@ exclude:
   - Makefile            # dev tooling
   - package.json        # dev tooling (tests, Pagefind) — see _docs/testing.md
   - package-lock.json
+  - functions           # Cloudflare Pages runs these from the checkout — see _docs/hosting.md
   - eslint.config.mjs   # ESLint will not read a dotfile name; Prettier and Stylelint configs are dotfiles
   - scripts             # post-build scripts run from the checkout, not the published site
   # NOTE: agents-manifest.json is intentionally NOT excluded — Jekyll must render it so

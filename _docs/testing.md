@@ -6,9 +6,9 @@ like this do not pop up next time."*
     make test
 
 That builds a production-parity copy of the site into `_test/site/` (about 15 seconds) and
-runs every check against it (about 10 more). In CI the same suite runs against `_site/` after
-Pagefind and **before the upload, so a failing test stops the deploy**. The live site stays on
-the last good build, the same deal as the album fetch.
+runs every check against it (about 10 more). **Run it before a push: since 2026-12-31 nothing
+else does.** Cloudflare Pages builds and deploys without it, and the GitHub Actions workflow that
+stopped a deploy on a failing test is paused ([`hosting.md`](hosting.md)).
 
 ## Why its own build directory
 

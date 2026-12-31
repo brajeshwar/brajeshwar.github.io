@@ -7,8 +7,8 @@ here stops being true, change it here, and let the old version go to git or to
 ## Where we are (2026-11-29)
 
 The site keeps evolving on `main`; every push deploys (guardrail 7: commit freely, push only when
-asked). Start a session with `gh run list`: a failed cron is the only sign that the site has
-stopped updating.
+asked). Cloudflare Pages builds and serves the site; a failed build shows only in its
+dashboard, and leaves the last good one live.
 
 **The look, now.**
 
@@ -29,8 +29,8 @@ stopped updating.
 - Icons are Phosphor, regular (`_includes/icons/`).
 
 **How to work on it.** `make test` builds into `_test/site/` and runs Playwright, with JavaScript
-on and off; `make lint` runs ESLint, Stylelint, and Prettier. CI runs the tests before deploying, so a
-red test keeps the last good build live; lint runs locally only, before a commit. See [`testing.md`](testing.md).
+on and off; `make lint` runs ESLint, Stylelint, and Prettier. Both run
+locally only: tests before a push, lint before a commit. See [`testing.md`](testing.md).
 
 [WARNING] `_site/` is not a production build while he previews with
 `jekyll serve --future`: it holds the 2099 drafts. That is why the tests build their own copy.

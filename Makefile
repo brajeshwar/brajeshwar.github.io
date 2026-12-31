@@ -1,10 +1,11 @@
 # brajeshwar.com — local dev loop. See _docs/search.md + _docs/agents.md.
 #
-# One PRE-build step, then Jekyll, then three post-build steps (exactly like CI):
+# One PRE-build step, then Jekyll, then four post-build steps:
 #   0. ruby scripts/fetch-albums.rb           → _data/albums.yaml, the Albums strip
 #   1. node scripts/build-agent-markdown.mjs  → .md twins + /llms.txt for AI agents
 #   2. esbuild --minify (in place)            → JS at ~40% of its source size
-#   3. npx pagefind --site _site              → the ⌘K SEARCH INDEX
+#   3. node scripts/hash-assets.mjs           → content hashes in the asset names
+#   4. npx pagefind --site _site              → the ⌘K SEARCH INDEX
 #
 # IMPORTANT: `jekyll serve` on its own does NOT build the search index — and its
 # --watch even wipes _site/pagefind/ on every rebuild. So ⌘K search only works
@@ -14,17 +15,19 @@
 
 ## albums  — fetch albums.oinam.com's feed into _data/albums.yaml (generated, gitignored).
 ##           The home page's Albums strip is EMPTY without it, so `build` runs it
-##           first — exactly as the Actions workflow does.
+##           first.
 ##           [WARNING] `ruby`, not `bundle exec ruby`: the script is stdlib-only, but rexml is a
 ##           bundled gem and bundler hides those unless the Gemfile names them.
 albums:
 	ruby scripts/fetch-albums.rb
 
-## build   — full production-parity build into _site/ (site + agent .md + search index)
+## build   — the production build into _site/. Cloudflare Pages runs exactly this on
+##           every push to main (_docs/hosting.md).
 build: albums
 	bundle exec jekyll build
 	node scripts/build-agent-markdown.mjs
 	npx --yes esbuild _site/assets/scripts/*.js --minify --outdir=_site/assets/scripts --allow-overwrite
+	node scripts/hash-assets.mjs
 	npx pagefind --site _site
 
 ## cv-pdf  — re-print /cv/ to static/pdf/brajeshwar-oinam.pdf (A4), then COMMIT it.
@@ -65,7 +68,7 @@ TEST_SITE := _test/site
 test: test-site
 	SITE=$(TEST_SITE) npx playwright test -c _test/playwright.config.mjs
 
-## test-site — just the build half of `test`, the same steps CI runs, in CI's order
+## test-site — just the build half of `test`, the same steps as `build`, minus the album feed
 test-site:
 	JEKYLL_ENV=production bundle exec jekyll build -q -d $(TEST_SITE)
 	node scripts/build-agent-markdown.mjs $(TEST_SITE)
@@ -80,7 +83,7 @@ test-urls: test-site
 	node _test/update-urls.mjs $(TEST_SITE)
 
 ## lint    — ESLint + Stylelint + a Prettier check over the CODE: _sass, assets/scripts,
-##           scripts, _test. Never content, never the Liquid layouts. CI runs this too.
+##           scripts, _test. Never content, never the Liquid layouts.
 lint:
 	npm run lint
 

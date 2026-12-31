@@ -33,13 +33,15 @@
 
 name: Deploy Jekyll via Push and Schedule
 
+# PAUSED (2026-12-31). Cloudflare Pages builds and serves the site now; see
+# _docs/hosting.md. Kept whole, as the way back: uncomment the two triggers.
 on:
   # schedule a deploy every day
-  schedule:
-    - cron: '1 0 * * *'
+  # schedule:
+  #   - cron: '1 0 * * *'
   # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+  # push:
+  #   branches: ["main"]
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

@@ -1,0 +1,12 @@
+# Response headers for Cloudflare Pages. Jekyll copies this file because
+# _config.yml names it under `include:`.
+#
+# Anything not named here gets Cloudflare's default, `max-age=0,
+# must-revalidate`: it is checked each time, so a deploy shows at once.
+
+# The CSS, JavaScript, and fonts carry a content hash in their names
+# (scripts/hash-assets.mjs), so a year is safe. Two rules that set the same
+# header are joined with a comma, so the default is removed first.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000

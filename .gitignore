@@ -10,6 +10,7 @@ vendor/
 # Node / Pagefind tooling (commit package.json + lockfile, not the deps)
 node_modules/
 .pagefind-cache/
+.wrangler/
 
 # Test build + Playwright output (make test). _test/ itself is committed.
 _test/site/

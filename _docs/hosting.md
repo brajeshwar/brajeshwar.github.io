@@ -5,12 +5,33 @@ Decisions are dated where they were taken.
 
 ## Where it runs
 
-The primary host is GitHub Pages, built and deployed by GitHub Actions. Cloudflare Pages
-builds the same repo as a backup, added 2026-07-26, reversing the 2026-07-05 call recorded
-below. Cloudflare also provides DNS and CDN, sitting in front of the GitHub Pages origin.
+**GitHub holds the code. Cloudflare Pages builds it and serves it (2026-12-31).** Every push to
+`main` builds; there is no other step.
 
-Only the GitHub Pages deploy answers on brajeshwar.com. The Cloudflare Pages build is a
-standby: it proves the site still builds somewhere else, and can be promoted by moving DNS.
+- **Build command:** `JEKYLL_ENV=production make build`, output `_site`, set in the Pages
+  project's dashboard. The steps are in the `Makefile`, so a local build is the same build.
+- **`_headers`** gives the hashed files under `/assets/` their one-year cache. Everything else is
+  checked on each request, so a deploy, or a new CV PDF, shows at once.
+- **`functions/`** serves video and audio only, because Safari needs partial responses and Pages
+  sends whole files.
+
+**Why.** On 2026-12-31 the certificate GitHub Pages holds for the domain expired without being
+renewed, and Cloudflare, on Full (strict), answered `526` for whatever it had not cached. A site
+that Cloudflare serves itself has no second certificate to expire.
+
+**What went with it**, knowingly:
+
+- **No daily build.** [WARNING] A future-dated post appears with the first push on or after its
+  date, not by itself. The Albums strip is as new as the last push.
+- **No tests before a deploy.** Run `make test` before pushing. A build that fails outright still
+  leaves the last good one live.
+
+**The way back.** The GitHub Actions workflow is paused, not deleted: restore its two triggers.
+GitHub Pages also needs a valid certificate before it can sit behind Full (strict). If Jekyll ever
+stops building on Pages, Workers static assets are the next choice.
+
+The sections below on GitHub's build, the backup, and the 2026-11-20 decision describe the earlier
+setup, and are kept for that way back.
 
 ## GitHub: build and deploy
 
