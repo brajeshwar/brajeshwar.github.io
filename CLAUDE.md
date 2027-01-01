@@ -186,7 +186,7 @@ for a stranger who will read it.
    concatenate+minify step for JS *on publish* is permitted (a build tool, not a runtime
    dependency). **Built 2026-07-27**, as minify-only: esbuild rewrites `_site/assets/scripts/*.js`
    in place, so no HTML reference changes and the environments that skip the step (local
-   `jekyll serve`, the Cloudflare backup) keep working. Concatenation was considered and
+   `jekyll serve`) keep working. Concatenation was considered and
    deliberately not done. See [`_docs/javascript.md`](_docs/javascript.md).
 7. **Commits: signed, in Brajeshwar's name, and never pushed unasked.**
    - **Every commit is GPG-signed.** `commit.gpgsign = true` is already set and the key is in
@@ -229,18 +229,17 @@ for a stranger who will read it.
 - One trap **went away** with it: a literal Liquid tag in a CSS comment used to break the
   build. These are no longer parsed as Liquid, so a stray tag in a comment is just text.
 - **Externalised 2026-07-27, reversing the inlining.** `/assets/*` is served
-  `cache-control: max-age=31536000` — a year, gzipped, no `_headers` file; the year is Cloudflare's
-  zone Browser Cache TTL (see [`_docs/hosting.md`](_docs/hosting.md)). Inlining re-sent ~6.6KB gzip on *every* page view and could never be cached (the HTML
-  is only `max-age=600`); external is one fetch, then free. Break-even is under two page views.
+  `cache-control: max-age=31536000` — a year, gzipped, set by `_headers` (see [`_docs/hosting.md`](_docs/hosting.md)). Inlining re-sent ~6.6KB gzip on *every* page view and could never be cached (the HTML
+  is checked on every request); external is one fetch, then free. Break-even is under two page views.
   Per-layout splitting existed to keep the *inline* payload small and is now pointless: one URL
   shared by every page is one cache entry, where per-layout files would each miss separately.
 - [WARNING] **A year-long cache means filenames must change when bytes do.**
   `scripts/hash-assets.mjs` renames CSS/JS **and fonts** to `<name>.<hash>.ext` after the build
   and rewrites every reference, in two passes — fonts first, then the CSS that points at them,
   so the stylesheet's hash covers its own font URLs. Must run AFTER the esbuild minify step.
-  (A `?v=<date>` query string was the alternative and is worse: the daily cron would bust it
-  every day for unchanged bytes, and some caches ignore query strings outright.) It runs in Actions only; local `jekyll serve` serves the unhashed paths and
-  is internally consistent, as is the Cloudflare Pages backup.
+  (A `?v=<date>` query string was the alternative and is worse: every deploy would bust it
+  for unchanged bytes, and some caches ignore query strings outright.) It runs in `make build`; local `jekyll serve` serves the unhashed paths and
+  is internally consistent.
 - [WARNING] **Every stylesheet now applies to every page.** There is no layout gate any more, so a
   selector must anchor to something page-specific — a class (`.page`, `.post`) or a custom
   element (`<photo-cover>`) — never a bare `main > article > h2`. `page.scss` was the one file

@@ -354,6 +354,9 @@ sidenotes for the kids-smartwatch post. These are what it left open:
       `sidenotes.js`, which is a patch and not a cure. Adding the attributes fixes both properly,
       but it means touching markup around content — Brajeshwar's call. See
       [`sidenotes.md`](sidenotes.md) → *Images without dimensions*.
+- [ ] **Set the zone's Browser Cache TTL to *Respect Existing Headers*.** Until then a returning
+      reader can keep an old CV PDF or a replaced image for a year; see [`hosting.md`](hosting.md)
+      → *Where it runs*. A Cloudflare dashboard setting, so it is his call.
 - [ ] **Ruby is on 3.3.5, seven patches behind its own branch** *(deferred 2026-08-09 — "we
       will revisit this later")*. 3.3.12 is the current patch; 3.4.10 and 4.0.6 are the other
       stable lines. **Target 3.4.10, not 4.0.6.** Nothing blocks it: sass-embedded is strictest
@@ -362,10 +365,9 @@ sidenotes for the kids-smartwatch post. These are what it left open:
       [WARNING] **GitHub Pages is not the constraint and never was** — no github-pages gem, and Pages
       only receives a static artifact. The pin came from a 2025-06-28 Cloudflare failure
       (`f96455cc`) against a v2 build image that shipped Ruby 3.2.2 and could not supply 3.4.4.
-      [WARNING] **Bump the WORKFLOW value first, not `.ruby-version`** — the latter moves local dev and
-      the Cloudflare backup too, and the point of the standby is to still be on the old Ruby if
-      the new one breaks. Then `git diff Gemfile.lock`: a `RUBY VERSION` block appearing there
-      would pin Cloudflare as well. Full trace in [`hosting.md`](hosting.md) → *Versions*.
+      [WARNING] **`.ruby-version` is now the live build's pin**, since Cloudflare Pages builds the
+      site. Try a bump on a branch first, and check its preview build. Then `git diff Gemfile.lock`:
+      a `RUBY VERSION` block appearing there would pin Cloudflare as well. Full trace in [`hosting.md`](hosting.md) → *Versions*.
 - [ ] **Back to Top's height gate reads `scrollHeight` once, before images load.** The control is
       only built on a page taller than 2.5 viewports, measured at `DOMContentLoaded` — so a long
       gallery whose images have no intrinsic height yet can fail the test and never get one.

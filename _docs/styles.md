@@ -291,10 +291,10 @@ the round trip recurs. Measuring instead of assuming:
     cache-control: max-age=31536000
     content-encoding: gzip
 
-A year, gzipped, on every `/assets/*` file. There is no `_headers` file; that is simply what
-the host serves. So the fetch happens once and the file is then free on every page, for every
+A year, gzipped, on every `/assets/*` file. The `_headers` file sets it.
+So the fetch happens once and the file is then free on every page, for every
 visit, for a year — while inlining re-sent ~6.6 KB gzip on *every* page view and could never
-be cached at all, because the HTML is only `max-age=600`. Break-even is under two page
+be cached at all, because the HTML is checked on every request. Break-even is under two page
 views.
 
 And one file, not per-layout bundles. Splitting existed to keep the *inline* payload

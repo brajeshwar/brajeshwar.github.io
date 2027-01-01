@@ -2,7 +2,8 @@
 # _config.yml names it under `include:`.
 #
 # Anything not named here gets Cloudflare's default, `max-age=0,
-# must-revalidate`: it is checked each time, so a deploy shows at once.
+# must-revalidate`. On brajeshwar.com the zone's Browser Cache TTL then raises
+# images, PDFs, and scripts to a year; see _docs/hosting.md.
 
 # The CSS, JavaScript, and fonts carry a content hash in their names
 # (scripts/hash-assets.mjs), so a year is safe. Two rules that set the same

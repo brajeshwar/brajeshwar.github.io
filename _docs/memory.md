@@ -51,7 +51,7 @@ as plain Markdown.
 | [`styles.md`](styles.md) | The visual system and the CSS architecture |
 | [`javascript.md`](javascript.md) | Every script, what it does, and what happens without it |
 | [`search.md`](search.md) | Pagefind and the ⌘K palette |
-| [`hosting.md`](hosting.md) | GitHub Pages, Cloudflare, caching, and analytics |
+| [`hosting.md`](hosting.md) | Cloudflare Pages, GitHub, caching, and analytics |
 | [`testing.md`](testing.md) | The test suite and the linter |
 | [`agents.md`](agents.md) | The Markdown twins and `llms.txt` for AI agents |
 | [`sidenotes.md`](sidenotes.md) | Sidenotes from footnotes |

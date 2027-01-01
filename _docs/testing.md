@@ -23,7 +23,7 @@ time this suite ran: `_site/2099/` existed locally while every one of those URLs
 
 One runner, Playwright, for both tiers. `@playwright/test` is the only test dependency, and
 the browser is the installed **Google Chrome** (`channel: 'chrome'`), not a downloaded one.
-GitHub's runner image already has Chrome, so the daily cron downloads nothing.
+GitHub's runner image already has Chrome, so the paused workflow would download nothing.
 
 **`_test/build.spec.mjs`** reads the built files, with no browser:
 
@@ -78,7 +78,7 @@ treats a missing `data-theme` as auto.
   To put new URLs under the same protection, run `make test-urls` now and then and commit
   `_test/urls.txt`. It only ever adds; taking a URL off the list is a decision, made by hand,
   and it normally comes with a `_redirect/` stub.
-- **Keep it offline and deterministic.** It gates the daily deploy, so nothing in it may
+- **Keep it offline and deterministic.** It is the only check before a deploy, so nothing in it may
   fetch the network (no external link checking) or depend on timing beyond polling for a
   transition to end. The browser tests enforce the first half: a `beforeEach` in
   `browser.spec.mjs` aborts every request that leaves the local server, since the home

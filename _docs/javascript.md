@@ -140,8 +140,7 @@ returns you to the post you came from, checked via `document.referrer`; the odds
 1,456, but that once reads as a broken button rather than a coincidence. Verified: 0
 self-hits in 20,000 draws, 1,455 distinct landings out of 1,455 possible. With JS off, the
 page shows a real link to a post picked at *build* time (Liquid has no random filter, so the
-seed is `site.time | date: '%s' | modulo: site.posts.size`), and the daily cron rotates it on
-its own. This is deliberately not a `<meta http-equiv="refresh">`: an auto-redirect with no
+seed is `site.time | date: '%s' | modulo: site.posts.size`), and each deploy rotates it. This is deliberately not a `<meta http-equiv="refresh">`: an auto-redirect with no
 JS to replace the history entry traps the Back button. The page is `noindex, follow` with
 `sitemap: false` and `data-pagefind-ignore` — it is a doorway, not a destination, and its
 content changes every build.
@@ -154,20 +153,16 @@ control, which costs nothing since scrolling up is always possible.
 ## Minify on publish — BUILT 2026-07-27
 
 `npx esbuild _site/assets/scripts/*.js --minify --outdir=_site/assets/scripts --allow-overwrite`,
-run in the Actions workflow after `jekyll build`, and in `make build` so local
-production-parity matches CI. The result: 36.7 KB → 15.2 KB raw, and 13.9 KB → 6.6 KB
+run in `make build`, which is also what Cloudflare Pages runs. The result: 36.7 KB → 15.2 KB raw, and 13.9 KB → 6.6 KB
 gzipped. A 59% cut raw, 52% gzipped.
 
 ### In place, and that is the whole design
 
 The step rewrites the files in `_site`; it changes no HTML. Every page still loads
-`/assets/scripts/<name>.js`, exactly as before. That matters because two other environments
-never run this step: local `jekyll serve`, where you get the readable originals — which is
-what you want while working — and the Cloudflare Pages backup, whose build command is set
-dashboard-side and is deliberately left alone (see [`hosting.md`](hosting.md)), so it keeps
-serving the unminified files. Both work, unchanged. Pointing the layout at bundle files that
-only CI produces would have left both of them with no JavaScript at all: a silent, total
-failure of the enhancement layer on the standby host, discovered only when it was needed.
+`/assets/scripts/<name>.js`, exactly as before. That matters because local
+`jekyll serve` never runs this step: there you get the readable originals, which is what you
+want while working. Pointing the layout at bundle files that only `make build` produces would
+leave it with no JavaScript at all.
 
 ### Concatenation: considered, not done
 

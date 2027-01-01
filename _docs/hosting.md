@@ -10,8 +10,12 @@ Decisions are dated where they were taken.
 
 - **Build command:** `JEKYLL_ENV=production make build`, output `_site`, set in the Pages
   project's dashboard. The steps are in the `Makefile`, so a local build is the same build.
-- **`_headers`** gives the hashed files under `/assets/` their one-year cache. Everything else is
-  checked on each request, so a deploy, or a new CV PDF, shows at once.
+- **`_headers`** gives the hashed files under `/assets/` their one-year cache. Pages, feeds,
+  and the `.md` copies are checked on each request, so a deploy shows at once.
+- [WARNING] **Images, PDFs, and Pagefind's scripts still get a year in the reader's browser**
+  (measured 2027-01-01). Pages sends `max-age=0`, and the zone's Browser Cache TTL raises it. A
+  returning reader can hold an old CV PDF, or an image replaced under the same name. Now that
+  `_headers` covers `/assets/`, setting that TTL to *Respect Existing Headers* would end it.
 - **`functions/`** serves video and audio only, because Safari needs partial responses and Pages
   sends whole files.
 
@@ -30,8 +34,10 @@ that Cloudflare serves itself has no second certificate to expire.
 GitHub Pages also needs a valid certificate before it can sit behind Full (strict). If Jekyll ever
 stops building on Pages, Workers static assets are the next choice.
 
-The sections below on GitHub's build, the backup, and the 2026-11-20 decision describe the earlier
-setup, and are kept for that way back.
+The sections below on GitHub's build, the cache headers, the backup, and the 2026-11-20 decision
+describe the earlier setup, and are kept for that way back. Where they differ from this section,
+this section is right. Two differences matter most: `.ruby-version` now moves the live build, and
+brajeshwar.com does point at the Pages project.
 
 ## GitHub: build and deploy
 

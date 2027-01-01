@@ -10,7 +10,7 @@
  *     $ curl -sSI https://brajeshwar.com/assets/print.css
  *     cache-control: max-age=31536000
  *
- * There is no _headers file; that is simply what the host serves. `max-age`
+ * The `_headers` file sets it. `max-age`
  * that long means the browser does not re-request and does not even
  * revalidate — it uses its copy. So a reader who has been here before keeps
  * the CSS, JS and fonts they already have, for up to a year, no matter what
@@ -22,9 +22,8 @@
  * (Brajeshwar asked, 2026-07-27.) Same goal, and the query string is the older
  * way of doing it, but it loses on both counts:
  *
- *   - A DATE BUSTS WHEN NOTHING CHANGED. This site rebuilds on a daily cron,
- *     so `?v=2026-07-28` would hand every returning reader a new URL every
- *     single day and re-download byte-identical CSS ~365 times a year. A
+ *   - A DATE BUSTS WHEN NOTHING CHANGED. Every build gets a new date, so
+ *     every deploy would make returning readers download byte-identical CSS. A
  *     content hash changes only when the bytes change, which is a handful of
  *     times a year. The date answers "when did we build", and the question is
  *     "did this file change".
@@ -58,9 +57,8 @@
  * max-age=600 HTML; externalising it on 2026-07-27 made the problem
  * load-bearing, and fixing it fixed the scripts and fonts too.
  *
- * Local `jekyll serve` never runs this, and neither does the Cloudflare Pages
- * backup. Both stay on the unhashed paths, internally consistent, and work
- * unchanged — this step renames files and their references together.
+ * Local `jekyll serve` never runs this. It stays on the unhashed paths,
+ * internally consistent, and works unchanged — this step renames files and their references together.
  *
  * Matching is on the path WITHOUT a leading slash ("assets/styles/site.css"),
  * so it survives the `--baseurl` the deploy workflow passes: a prefixed
