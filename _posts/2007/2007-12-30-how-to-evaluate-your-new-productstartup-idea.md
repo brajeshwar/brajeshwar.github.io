@@ -20,7 +20,7 @@ It will be a folly to review or analyze or even negate the points of such a succ
 
 Tractability is partially about the technical difficulty and much about timing and competition -- i.e., How advanced are the other solutions? Building a new blogging tool today is less-tractable because the bar is higher. Building the very first web search engine was probably pretty easy. Conversely, building the very first airplane was difficult, even though there wasn't any competition.
 
-I'm not sure if it is gifted to just the smarter people, but hitting the right timing and momentum is one of the hardest things while working on a product idea, developing it and pushing it to the users. You're are either too early or always late with the "Oh! I was thinking of that but I think I'm late now" moments. Or perhaps, one would learn after a heap-lot of failures and mistimings.
+Perhaps it is gifted to just the smarter people. Hitting the right timing and momentum is one of the hardest things while working on a product idea, developing it and pushing it to the users. You're are either too early or always late with the "Oh! I was thinking of that but I think I'm late now" moments. Or perhaps, one would learn after a heap-lot of failures and mistimings.
 
 ## Obviousness
 
@@ -30,15 +30,15 @@ Evan says,
 
 The key question for evaluating an idea is: Is it obvious why people should use it? In most cases, obviousness in this regard is inversely proportional to tractability. The cost of Blogger and Twitter's high tractability was the fact that they were defining a new type of behavior. The number one response to Twitter, still, is why would anyone do that? Once people try it, they tend to like it. But communicating its benefits is difficult. We're heartened by the fact that Why would anyone do that? was the default response by the mainstream to blogging for years, as well, and eventually tens of millions of people came around.
 
-As Evan says, there are indeed common ideas that are highly tractable and obvious, like Personals, dating applications, which is so obvious of being a great business proposition. However, from Internet history, we know that there are only a very few which are successful despite the humungous number of Personals related applications that we've seen since the beginning of the Internet.
+As Evan says, there are indeed common ideas that are highly tractable and obvious, like Personals, dating applications, which is so obvious of being a great business proposition. From Internet history, though, we know that only a few are successful despite the humungous number of Personals related applications that we've seen since the beginning of the Internet.
 
 ## Deepness
 
-This is one of those areas where, if you're few and small in number, don't really want to venture initially. The deeper the concept, the longer it will take; the longer it takes, you become more and more tired and tend to give up mid-way. I'm pretty sure most of the Applications that are deeper now started off small, shallow and its depth increases with the need and demand for features.
+This is one of those areas where, if you're few and small in number, don't want to venture initially. The deeper the concept, the longer it will take; the longer it takes, you become more and more tired and tend to give up mid-way. I'm pretty sure most of the Applications that are deeper now started off small, shallow and its depth increases with the need and demand for features.
 
 Wideness
 
-Of course, one would like their products/apps are widely used and adopted by as many users as possible. However, there are niche products or apps that are targeted for a smaller fraction of the users and are apt for just those few users.
+Of course, one would like their products/apps are widely used and adopted by as many users as possible. There are also niche products or apps that are targeted for a smaller fraction of the users and are apt for just those few users.
 
 Here is another excerpt from Evan's article;
 
@@ -52,7 +52,7 @@ Successfully spreading your product's reach through "viral" methods are mostly o
 
 ## Monetizability
 
-Of course, if you know a way to earn money out of your Product, it's definitely a plus point. However, it is rather common, especially among new entrepreneurs and developer-turned entrepreneurs to sideline the business point of earning money for a later date. We always believe if a product or an application is successful, there will always be a way to make money.
+Of course, if you know a way to earn money out of your Product, it's definitely a plus point. But it is common, especially among new entrepreneurs and developer-turned entrepreneurs to sideline the business point of earning money for a later date. We always believe if a product or an application is successful, there will always be a way to make money.
 
 ## Personally Compelling
 
