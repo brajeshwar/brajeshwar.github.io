@@ -1,12 +1,12 @@
 # The Shape of Online Tribes
 
-If you think moderating a Discord[^Discord] server full of meme-spamming teenagers is rough, imagine trying to keep two grad students from murdering each other over a Linux kernel patch on Usenet,[^Usenet] while both are dialing in at 28.8 kbps. Welcome to the long and glorious tradition of online tribes: noisy, passionate, and always one flame war away from implosion.
+If you think moderating a Discord[^Discord] server full of meme-spamming teenagers is rough, imagine trying to keep two grad students from murdering each other over a Linux kernel patch on Usenet,[^Usenet] while both are dialing in at 28.8 kbps. Welcome to the long and glorious tradition of online tribes, which are noisy, passionate, and always one flame war away from implosion.
 
 From the ASCII[^ASCII] wastelands of Usenet to the emoji-encrusted kingdoms of Discord, online communities keep mutating their shapes. But at their core, the problems have remained the same. Which is why every founder building a “community-driven product” in 2025 is still just reenacting the headaches of a Usenet moderator in 1993.
 
 ## Usenet: The Proto-Village
 
-Usenet was less a platform and more a lawless prairie of text. Discussions were deep, niche, and eternal. A thread about [C](https://en.wikipedia.org/wiki/C_(programming_language)) vs [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) could outlast empires. There were no guardrails. Spam ran free. Every new user triggered groans.
+Usenet was less a platform and more a lawless prairie of text. Discussions were deep, niche, and eternal. A thread about [C](https://en.wikipedia.org/wiki/C_(programming_language)) vs [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) could outlast empires. There were no guardrails, spam ran free, and every new user triggered groans.
 
 Founders love to talk about “engagement.” Usenet had engagement. The kind where someone would spend three weeks arguing about a semicolon. Imagine pitching that to VCs, “Our users argue so long, they forget to sleep.”
 
@@ -14,7 +14,7 @@ Founders love to talk about “engagement.” Usenet had engagement. The kind wh
 
 Then came [phpBB](https://en.wikipedia.org/wiki/PhpBB), [vBulletin](https://en.wikipedia.org/wiki/VBulletin), and their cousins. Suddenly, every geek with a hosting account could run their own digital fiefdom. You had mods wielding ban hammers like medieval lords. You had endless forum signatures filled with GIFs that could blind you at 3 AM.
 
-Problems multiplied: power-hungry mods, cliques, eternal off-topic threads. But the structure gave tribes a sense of belonging. Your forum was your kingdom. Until someone rage-quit, forked the community, and founded a rival forum across the digital river.
+The problems multiplied, from power-hungry mods and cliques to eternal off-topic threads. But the structure gave tribes a sense of belonging. Your forum was your kingdom. Until someone rage-quit, forked the community, and founded a rival forum across the digital river.
 
 ## IRC and Early Chatrooms: The Tavern Phase
 
@@ -32,9 +32,9 @@ Then the scale broke everything. [MySpace](https://en.wikipedia.org/wiki/Myspace
 {:.aside .right}
 Twitter, sorry, “X,” the world’s only town square rebranded to sound like a failed dating app. It’s where cat memes beat Nobel laureates, and the pivot screams desperation louder than the users who forgot why they stayed.
 
-Moderation? Impossible. Gatekeeping? Replaced by algorithmic feeds designed to fuel outrage. The empire phase brought reach, virality, and enough chaos to make you nostalgic for forum flame wars about anime vs manga.
+Moderation became impossible, and gatekeeping was replaced by algorithmic feeds designed to fuel outrage. The empire phase brought reach, virality, and enough chaos to make you nostalgic for forum flame wars about anime vs manga.
 
-Founders building in this era discovered the paradox of scale: more users, less community. More money, less soul. Every empire eventually rots under its own weight. Just ask MySpace.
+Founders building in this era discovered the paradox of scale. More users meant less community, and more money meant less soul. Every empire eventually rots under its own weight. Just ask MySpace.
 
 ## Discord and Slack: The Modern Return to Tribes
 
@@ -51,9 +51,9 @@ Founders rebranded these headaches as “community engagement.” The translatio
 
 Strip away the UI, the platforms, the emojis, and you’ll find the same dilemmas Usenet mods faced:
 
-- **Openness vs Gatekeeping.** Do you let everyone in, or guard the gates like a jealous dragon?  
-- **Moderation vs Chaos.** Do you enforce order, or let the villagers set fire to the tavern?  
-- **Intimacy vs Scale.** Do you keep the tribe small and cozy, or let it balloon into a faceless empire?  
+- Openness vs Gatekeeping: Do you let everyone in, or guard the gates like a jealous dragon?  
+- Moderation vs Chaos: Do you enforce order, or let the villagers set fire to the tavern?  
+- Intimacy vs Scale: Do you keep the tribe small and cozy, or let it balloon into a faceless empire?  
 
 Every founder discovers that the software doesn’t solve this. Humans are messy. Humans bring drama. And no amount of server boosts or AI-driven moderation will change that.
 
@@ -63,11 +63,11 @@ Every founder discovers that the software doesn’t solve this. Humans are messy
 
 Because communities, eeerrrr, “brand engagement,” are essentially free labor. They market your product, answer support questions, and create memes that money can’t buy. A healthy tribe is retention, feedback loop, and virality rolled into one.
 
-But communities also turn into cults, implode in drama, or devour their own moderators. Every founder who dreams of “community-led growth” eventually realizes: you don’t manage a tribe. You hold the line and pray the villagers don’t burn down your tavern.
+But communities also turn into cults, implode in drama, or devour their own moderators. Every founder who dreams of “community-led growth” eventually realizes that you don’t manage a tribe. You hold the line and pray the villagers don’t burn down your tavern.
 
 The shape of online tribes keeps changing. ASCII walls, GIF-laden forums, smoky IRC taverns, algorithmic empires, Discord servers full of anime profile pics. The software is different. The sociology is the same.
 
-So next time your product’s Slack erupts into chaos, remember this: you are part of a noble, hilarious tradition. A tradition that started when someone on Usenet wrote, **“Actually, C is superior to Lisp,”** and triggered a flame war that never really ended.
+So next time your product’s Slack erupts into chaos, remember that you are part of a noble, hilarious tradition. A tradition that started when someone on Usenet wrote, **“Actually, C is superior to Lisp,”** and triggered a flame war that never ended.
 
 [^Discord]: [Discord](https://en.wikipedia.org/wiki/Discord) is where every community starts as a family dinner and ends as tech support with memes. It’s the world’s loudest library—channels neatly labeled but nobody reads before shouting. Think of it as a startup’s Slack cosplay, except with more anime avatars and fewer deadlines. It’s also the only place where you can argue about quantum physics while a bot plays lo-fi beats in the background.
 
