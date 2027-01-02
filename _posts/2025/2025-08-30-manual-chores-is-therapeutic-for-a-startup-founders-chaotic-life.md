@@ -19,7 +19,7 @@ As a founder, I’ve realized these cultural practices have lessons hidden insid
 
 ## Scandinavian Dishwashing: Architecture in Plates
 
-[Take the dishwasher.](/2024/dishwasher-eco-mode-runs-longer-but-saves-water-electricity/) Most people see it as a utilitarian machine. I see it as a Scandinavian architect might, a structure waiting for form and balance.
+[Take the dishwasher.](/2024/dishwasher-eco-mode-runs-longer-but-saves-water-electricity/) Most people see it as a utilitarian machine. I see it as a Scandinavian architect might: a structure waiting for form and balance.
 
 {:.aside .left}
 “In the silence of arranging dishes or folding clothes, a founder rediscovers the rhythm that startups often erase.”
@@ -89,7 +89,7 @@ Manual chores are architectures of inner calm.
 
 Loading dishes like a Scandinavian architect. Washing clothes like a Japanese caretaker. Sweeping like a Zen monk. Gardening like an English steward. Brewing tea like a Chinese scholar. Folding with gratitude like Marie Kondo. Sharpening knives like a craftsman.
 
-Each ritual restores balance. Each one is a small reminder that building a company is as much about cultivating order within oneself.
+Each ritual restores balance. Each one is a small reminder that building a company is as much about cultivating order within oneself as it is about managing chaos.
 
 Startups are unpredictable. Chores are predictable. And somewhere between the two lies the founder’s resilience.
 
