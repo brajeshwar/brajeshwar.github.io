@@ -12,7 +12,7 @@ Startups of the 2008 era learned quickly that money was oxygen. Venture capital 
 
 ## The Talent Reset
 
-The downturn shifted the hiring market. Suddenly, top engineers and designers who had been priced out by big tech or finance were available at reasonable salaries. Startups that could articulate a strong vision, despite having limited financial resources, attracted talent who wanted to work on meaningful problems rather than chase big paychecks.
+The downturn shifted the hiring market. Suddenly, top engineers and designers who had been priced out by big tech or finance were available at reasonable salaries. Startups that could articulate a strong vision, despite having limited financial resources, attracted talent who wanted to work on meaningful problems more than chase big paychecks.
 
 [Uber](https://www.uber.com), founded in 2009, benefited from this reset. In its early years, it was able to hire engineers and operators who were suddenly open to risk. Likewise, [Square](https://squareup.com/) (also founded in 2009) recruited aggressively, convincing skilled people to bet on [Jack Dorsey’s](https://en.wikipedia.org/wiki/Jack_Dorsey) vision of democratizing payments rather than sticking to comfortable corporate paths.
 
@@ -20,12 +20,12 @@ A tighter labor market, paradoxically, leveled the playing field for startups wi
 
 ## Lean Before Lean Was Fashion
 
-[Eric Ries’](https://en.wikipedia.org/wiki/Eric_Ries) [The Lean Startup](https://en.wikipedia.org/wiki/The_Lean_Startup) came out in 2011, but many founders had already practiced its ethos out of necessity. Build small. Ship fast. Iterate relentlessly. The recession had no room for vanity metrics or endless stealth modes.
+[Eric Ries’](https://en.wikipedia.org/wiki/Eric_Ries) [The Lean Startup](https://en.wikipedia.org/wiki/The_Lean_Startup) came out in 2011, but many founders had already practiced its ethos out of necessity. They built small, shipped fast, and kept iterating. The recession had no room for vanity metrics or endless stealth modes.
 
 {:.aside .right}
 “If you’re not embarrassed by the first version of your product, you’ve launched too late.” — [Reid Hoffman](https://en.wikipedia.org/wiki/Reid_Hoffman)
 
-[Dropbox](https://www.dropbox.com) is the classic case. With his infamous demo video, [Drew Houston](https://en.wikipedia.org/wiki/Drew_Houston) validated the idea of cloud file sync without building the full product. Scarcity forced clarity: test demand before investing engineering cycles. This lean mindset became the cultural DNA of post-2008 startups and was later codified into the broader movement.
+[Dropbox](https://www.dropbox.com) is the classic case. With his infamous demo video, [Drew Houston](https://en.wikipedia.org/wiki/Drew_Houston) validated the idea of cloud file sync without building the full product. Scarcity forced clarity. Test demand before investing engineering cycles. This lean mindset became the cultural DNA of post-2008 startups and was later codified into the broader movement.
 
 Another less talked-about example is [Zynga](https://www.zynga.com). Its rapid rise in gaming wasn’t purely about [FarmVille](https://en.wikipedia.org/wiki/FarmVille); it was about testing countless small ideas cheaply and doubling down only when traction was proven. In a scarce market, wasteful bets were eliminated quickly.
 
@@ -37,30 +37,30 @@ When capital dried up, customers became the only reliable source of funding. Sub
 
 [HubSpot](https://www.hubspot.com), which IPO’d later in 2014, built much of its resilience by leaning into inbound marketing during the crisis years. By focusing on customer acquisition that didn’t rely on expensive advertising, it created durable distribution channels while conserving cash.
 
-The rule was simple—Customers over Capital. If you couldn’t get someone to pay, you didn’t have a business, no matter what investors thought.
+The rule was simple, Customers over Capital. If you couldn’t get someone to pay, you didn’t have a business, no matter what investors thought.
 
 ## Resilience as Strategy
 
-Founders who built during 2008 knew the market could change overnight. They hard-coded resilience into their strategies: multiple revenue streams, pragmatic growth targets, and a refusal to assume perpetual bull markets.
+Founders who built during 2008 knew the market could change overnight. They hard-coded resilience into their strategies, with multiple revenue streams, pragmatic growth targets, and a refusal to assume perpetual bull markets.
 
 {:.aside .left}
 “Timing, perseverance, and ten years of trying will eventually make you look like an overnight success.” — [Biz Stone](https://en.wikipedia.org/wiki/Biz_Stone)
 
-[Stripe](https://stripe.com/), founded in 2010, embodies this ethos. [Patrick](https://en.wikipedia.org/wiki/Patrick_Collison) and [John Collison](https://en.wikipedia.org/wiki/John_Collison) obsessed over infrastructure stability and usability, not flashy growth. Their decision to focus on developer trust gave them long-term dominance rather than a quick exit. Unlike many peers, Stripe was built for endurance, not hype.
+[Stripe](https://stripe.com/), founded in 2010, embodies this ethos. [Patrick](https://en.wikipedia.org/wiki/Patrick_Collison) and [John Collison](https://en.wikipedia.org/wiki/John_Collison) obsessed over infrastructure stability and usability, not flashy growth. Their decision to focus on developer trust gave them long-term dominance instead of a quick exit. Stripe was built for endurance, not hype.
 
-[Slack](https://slack.com/), which started life at [Tiny Speck](https://en.wikipedia.org/wiki/Slack_Technologies), didn’t find product-market fit with its original gaming idea. But its willingness to pivot under tight conditions created one of the most critical workplace tools of the 2010s. The lesson: resilience isn’t just financial—it’s cultural. Teams that adapted survived.
+[Slack](https://slack.com/), which started life at [Tiny Speck](https://en.wikipedia.org/wiki/Slack_Technologies), didn’t find product-market fit with its original gaming idea. But its willingness to pivot under tight conditions created one of the most critical workplace tools of the 2010s. Resilience is cultural as much as financial. Teams that adapted survived.
 
 ## What Founders Learned
 
 The Great Tech Reset created a generation of founders who were less dazzled by vanity metrics and more grounded in real business mechanics. Some of the enduring lessons include:
 
-- **Easy money hides bad ideas.** Scarcity forces clarity about whether you actually solve a problem.  
-- **Customer validation beats investor validation.** Users paying you is better than a VC term sheet.  
-- **Constraints fuel creativity.** With no excess funding, scrappy solutions become the norm.  
-- **Talent follows vision.** The best people join bold missions, not just for big salaries.  
-- **Resilience matters more than speed.** Surviving multiple cycles beats winning just one.
+- Easy money hides bad ideas: Scarcity forces clarity about whether you actually solve a problem.  
+- Customer validation beats investor validation: Users paying you is better than a VC term sheet.  
+- Constraints fuel creativity: With no excess funding, scrappy solutions become the norm.  
+- Talent follows vision: The best people join bold missions, not just for big salaries.  
+- Resilience matters more than speed: Surviving multiple cycles beats winning just one.
 
-Whether it’s AI hype corrections, rising interest rates, or global instability, the echoes of 2008 are loud. The startups that emerged strongest back then are now giants shaping our world. The throughline is simple: they didn’t treat scarcity as punishment, but as a crucible.  
+Whether it’s AI hype corrections, rising interest rates, or global instability, the echoes of 2008 are loud. The startups that emerged strongest back then are now giants shaping our world. What they share is simple. They treated scarcity as a crucible.  
 
 For founders today, the advice is evergreen, “Build Real Value.” Attract talent with purpose. Validate before you scale. And remember that resilience is the foundation of durable growth.
 
