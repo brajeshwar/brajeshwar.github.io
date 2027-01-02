@@ -6,19 +6,19 @@ Frugality isn’t just about pinching pennies. It is the art of extracting value
 
 ## The Forgotten Virtue
 
-After World War II, households across Europe and Asia rebuilt their lives with very little. Scarcity wasn’t a choice, but it fostered ingenuity that drove decades of growth. Japan, short on resources, perfected lean manufacturing. The oil shocks of the 1970s compelled Western companies to reassess their energy efficiency. Even the dot-com collapse of 2000 produced a generation of founders who learned that “burn rate” was not a badge of honor but a liability.
+After World War II, households across Europe and Asia rebuilt their lives with little. Nobody chose scarcity, yet it fostered ingenuity that drove decades of growth. Japan, short on resources, perfected lean manufacturing. The oil shocks of the 1970s compelled Western companies to reassess their energy efficiency. Even the dot-com collapse of 2000 produced a generation of founders who learned that “burn rate” was a liability.
 
-History keeps teaching the same lesson: extravagance looks clever in booms, but restraint proves wiser in busts.  
+History keeps teaching the same lesson. Extravagance looks clever in booms, but restraint proves wiser in busts.  
 
 ## Why Frugality Returns in Cycles
 
-In flush times, investors reward speed over sustainability. Startups raise capital not just to survive, but to grow faster than their competitors. Lavish offices, inflated headcounts, and “growth hacks” masquerade as strategy. Then comes the inevitable tightening. Capital dries up, valuations compress, and suddenly the companies that confused spending with progress face hard truths.
+In flush times, investors reward speed over sustainability. Startups raise capital to grow faster than their competitors. Lavish offices, inflated headcounts, and “growth hacks” masquerade as strategy. Then comes the inevitable tightening. Capital dries up, valuations compress, and suddenly the companies that confused spending with progress face hard truths.
 
-Frugality, neglected in good times, always returns as necessity. Stoic thinkers would call this natural. [Marcus Aurelius](https://en.wikipedia.org/wiki/Marcus_Aurelius) reminded himself daily to “confine yourself to the present.” Frugality is simply the discipline of staying within the present’s limits.  
+Frugality, neglected in good times, always returns as necessity. Stoic thinkers would call this natural. [Marcus Aurelius](https://en.wikipedia.org/wiki/Marcus_Aurelius) reminded himself daily to “confine yourself to the present.” Frugality is the discipline of staying within the present’s limits.  
 
 ## Frugality vs. False Economy
 
-There is a difference between being frugal and being cheap. Frugality is cutting what doesn’t matter. False economy is cutting the very muscle that keeps you alive.
+There is a difference between being frugal and being cheap. Frugality is cutting what doesn’t matter. False economy is cutting the muscle that keeps you alive.
 
 {:.aside .right}
 “Being default alive is the single most important thing for a startup.” — [Paul Graham](https://en.wikipedia.org/wiki/Paul_Graham_(programmer))
@@ -52,34 +52,34 @@ When travel collapsed during the pandemic, Airbnb’s revenue fell nearly 80%. T
 
 Faced with resource constraints after World War II, [Toyota](https://www.toyota.com) developed the “Toyota Production System.” What started as a frugal necessity became a global benchmark in efficiency. Waste was reduced, output improved, and competitors spent decades trying to catch up.  
 
-These stories converge on the same point: frugality is not a downgrade. It is a competitive advantage.  
+These stories converge on the same point. Frugality is a competitive advantage.  
 
 ## Tools and Tactics of Modern Frugality
 
 Frugality in today’s startups may look different, but it still follows the same principles. Frugality in practice is less about austerity and more about focus.
   
-- **Default Alive Mindset:** Founders ask, “If we never raise again, can we survive?”  
-- **Smaller, Leverage-Rich Teams:** Five engineers with the right tools outperform twenty with no focus.  
-- **Automation and AI:** Use software as force multipliers, replacing bureaucracy with process.  
-- **Profitability Over Vanity Metrics:** Revenue that pays bills beats downloads that don’t. 
+- Default Alive Mindset: Founders ask, “If we never raise again, can we survive?”  
+- Smaller, Leverage-Rich Teams: Five engineers with the right tools outperform twenty with no focus.  
+- Automation and AI: Use software as force multipliers, replacing bureaucracy with process.  
+- Profitability Over Vanity Metrics: Revenue that pays bills beats downloads that don’t. 
 
 ## A Cultural Shift
 
-What was once unfashionable is quietly becoming cool again. Extravagant perks now look out of touch. Venture capitalists talk about “disciplined growth.” Employees value stability over ping pong tables. The pendulum has swung.  
+What was once unfashionable is becoming cool again. Extravagant perks now look out of touch. Venture capitalists talk about “disciplined growth.” Employees value stability over ping pong tables. The pendulum has swung.  
 
-In a world fatigued by hype cycles and layoffs, frugality is not just survival—it’s branding. Companies that project thrift signal seriousness. They become the employers, vendors, and partners people trust.
+In a world fatigued by hype cycles and layoffs, frugality is also branding. Companies that project thrift signal seriousness. They become the employers, vendors, and partners people trust.
 
 ## The Stoic Founder’s Lens
 
-Frugality resonates with Stoic thought. [Seneca](https://en.wikipedia.org/wiki/Seneca_the_Younger) wrote, “It is not the man who has too little, but the man who craves more, that is poor.” A Stoic founder measures wealth not by burn rate but by durability.  
+Frugality resonates with Stoic thought. [Seneca](https://en.wikipedia.org/wiki/Seneca_the_Younger) wrote, “It is not the man who has too little, but the man who craves more, that is poor.” A Stoic founder measures wealth by durability.  
 
-To live and build frugally is to focus on essentials, control appetite, and resist vanity. It does not mean deprivation. It means mastery of enough.  
+To live and build frugally is to focus on essentials, control appetite, and resist vanity. Nobody has to be deprived. It is the mastery of enough.  
 
 ## Enduring Wealth in Simplicity
 
 {:.aside .right}
 “Wealth consists not in having great possessions, but in having few wants.” — [Epictetus](https://en.wikipedia.org/wiki/Epictetus)
 
-Downturns end. Bubbles reinflate. Hype returns. But the founders who have practiced frugality carry forward a durable muscle. They compound trust, reputation, and capital while others chase trends.
+Downturns end, bubbles reinflate, and hype returns. But the founders who have practiced frugality carry forward a durable muscle. They compound trust, reputation, and capital while others chase trends.
 
-Frugality is not merely a reaction to scarcity. It is a timeless operating system. One that reminds us: abundance may be cyclical, but restraint is always in season.
+Frugality is a timeless operating system. It reminds us that abundance may be cyclical, but restraint is always in season.
