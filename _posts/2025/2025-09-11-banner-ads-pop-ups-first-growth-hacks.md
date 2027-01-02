@@ -51,7 +51,7 @@ Looking back, banner ads and pop-ups read like a playbook of what *NOT* to do if
 
 ## The Never-Ending Pop-Up, Rebranded
 
-Pop-ups never died. They evolved. Today we call them “exit-intent modals” (“Wait! Don’t leave without subscribing!”) or “cookie consent banners.” They may be dressed up in the language of UX, but the DNA is pure 90s pop-up. Ambush the user before they can leave.
+Pop-ups never really died. They evolved. Today we call them “exit-intent modals” (“Wait! Don’t leave without subscribing!”) or “cookie consent banners.” They may be dressed up in the language of UX, but the DNA is pure 90s pop-up. Ambush the user before they can leave.
 
 The lesson here isn’t that ads are evil. It’s that users are not infinitely patient test subjects. People adapt, revolt, and demand better. What started as banner ads led to the rise of Ad blockers, which in turn fueled the development of subscription models and paywalls.
 
