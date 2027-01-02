@@ -1,6 +1,6 @@
 # Reinforcement Learning from Human Feedback (RLHF)
 
-[Reinforcement Learning from Human Feedback](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback) (RLHF) is an approach to align AI with human values, preferences, and ethical considerations. RLHF trains AI models by learning from human guidance, judgment, and feedback. RLHF has become critical with the advancement of [Large Language Models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs), such as [ChatGPT](https://chatgpt.com) and [Claude](https://claude.ai/), and other AI systems that must interact with humans.
+[Reinforcement Learning from Human Feedback](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback) (RLHF) is an approach to align AI with human values, preferences, and ethical considerations. RLHF trains AI models by learning from human guidance, judgment, and feedback. RLHF has become increasingly critical with the advancement of [Large Language Models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs), such as [ChatGPT](https://chatgpt.com) and [Claude](https://claude.ai/), and other AI systems that must interact with humans.
 
 We can’t easily program the “right” behavior but can recognize it when we see it. It’s like teaching a pet or child through guidance and encouragement instead of strict instructions. An AI may give correct answers, but most standard humans will know the right answer, not just the correct ones.
 
