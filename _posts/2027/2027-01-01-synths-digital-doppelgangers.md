@@ -87,7 +87,7 @@ I still decide, by hand, what each Synth may touch and what she may not. One day
 
 As of the beginning of 2027, this is very much a work in progress, and I expect it to change a lot. I will write more as it does.
 
-_Arin wrote the first draft from my notes. I rewrote how I want it to be, and the opinions and mistakes are mine._
+_Zerin wrote the first draft from my notes. I rewrote how I want it to be, and the opinions and mistakes are mine._
 
 [^doppelganger]: A [doppelgänger](https://en.wikipedia.org/wiki/Doppelgänger) is the double of a living person. In folklore, it is a ghostly one, and meeting yours is bad luck. Mine is made of text files, and better behaved.
 
