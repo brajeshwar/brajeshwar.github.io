@@ -10,10 +10,10 @@ Before Slack channels, Discord servers, or even web forums, there were bulletin 
 
 Running a [BBS](https://en.wikipedia.org/wiki/Bulletin_board_system) was not a passive hobby. It required vision, persistence, and an unusual combination of technical and social skills. A sysop would:
 
-- **Code:** tweak software, customize menus, patch together features.  
-- **Administer:** manage phone lines, maintain hardware, pay bills.  
-- **Moderate:** enforce rules, settle disputes, and kick out trolls.  
-- **Market:** spread the word in local computer clubs, trade disks, or even post flyers.  
+- Code: tweak software, customize menus, patch together features.  
+- Administer: manage phone lines, maintain hardware, pay bills.  
+- Moderate: enforce rules, settle disputes, and kick out trolls.  
+- Market: spread the word in local computer clubs, trade disks, or even post flyers.  
 
 If this list feels familiar, it’s because it is nearly identical to what early-stage founders do. In the same way that today’s solo founders spin up landing pages, handle customer support, write blog posts, and pitch investors, sysops wore every hat possible. They were the original “full-stack operators.”
 
