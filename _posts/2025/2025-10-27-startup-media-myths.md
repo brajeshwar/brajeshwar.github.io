@@ -53,7 +53,7 @@ These companies built resilience because they weren’t trapped in the myth cycl
 
 The antidote is not to ignore the media. It can be a useful accelerant. Press creates social proof. Product Hunt can introduce you to a niche group of early users. Investor signals can open doors. But none of these are substitutes for the fundamentals.
 
-Founders need to reframe these moments as tools, not milestones. Coverage can kickstart conversations, but it cannot sustain them. Launches can announce your arrival, but they cannot prove your relevance. The only reliable signals come from customers, by whether they stay, whether they pay, and whether they recommend others.  
+Founders need to reframe these moments as tools, not milestones. Coverage can kickstart conversations, but it cannot sustain them. Launches can announce your arrival, but they cannot prove your relevance. The only reliable signals come from customers: whether they stay, whether they pay, and whether they recommend others.  
 
 When you treat media as a lever instead of a life raft, its distortions lose power. You can welcome the spotlight without confusing it for sunlight.
 
