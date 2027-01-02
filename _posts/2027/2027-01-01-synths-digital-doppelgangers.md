@@ -1,6 +1,6 @@
 # Synths & Digital Doppelgängers
 
-In early 2026, I wrote about [BODD](/2026/bodd/), a Digital Doppelgänger[^doppelganger] for your AI. I knew that people will want their AI to know them and behave similar to them on their behalf, and I wanted mine to know me too. So I wrote myself down in plain-text files: how I write, what I have done, what I care about. Any AI tool could read those files, and when a better tool came along, the files would come with me.
+In early 2026, I wrote about [BODD](/2026/bodd/), a Digital Doppelgänger[^doppelganger] for your AI. I knew people would want an AI that knows them and can act on their behalf the way they would, and I wanted mine to know me too. So I wrote myself down in plain-text files: how I write, what I have done, what I care about. Any AI tool could read those files, and when a better tool came along, the files would come with me.
 
 The idea had personas in it from the beginning, a different version of me for each corner of the digital world. All of them were still me, though.
 
@@ -16,7 +16,7 @@ Kairo is the generalist, and my first point of contact. Behind her are four spec
 
 1. Arin designs and builds.
 2. Talos operates: what is due, what is stuck, who owns it.
-3. Lumen does the research, and
+3. Lumen does the research.
 4. Zerin writes.
 
 Each one has a `SOUL.md`, a page or so of plain English that says who she is, how she works, and what she must never do. Talos likes checklists and due dates, and is told to ask when a task is missing either. Lumen has to show her sources and say which parts she could not verify. Changing someone’s personality is a matter of editing a paragraph, which is more than I can say for any team I have managed.
