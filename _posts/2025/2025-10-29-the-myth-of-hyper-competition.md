@@ -19,7 +19,7 @@ Take a look at famous success stories. Google was not the first search engine, n
 {:.aside .left}
 “If you’re watching competitors, you’re not watching customers.”
 
-In fact, obsessing over competitors often leads founders astray. They rush to add features because “Company X has it.” They change pricing because “Company Y just dropped theirs.” They react instead of building from first principles. This dilutes clarity of vision, creates bloated products, and burns limited runway.
+In fact, obsessing over competitors often leads founders astray. They rush to add features because “Company X has it.” They change pricing not because customers complain, but because “Company Y just dropped theirs.” They react instead of building from first principles. This dilutes clarity of vision, creates bloated products, and burns limited runway.
 
 ## The Real Risks
 
