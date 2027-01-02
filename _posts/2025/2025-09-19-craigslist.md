@@ -1,6 +1,6 @@
 # Craigslist: The Eternal Startup That Refused to Grow Up
 
-In the noisy world of hyper-growth startups, there exists a relic that refuses to obey any of Silicon Valley’s commandments. [Craigslist](https://craigslist.org), a website that still resembles its 1999 appearance, generates over a billion dollars a year quietly. It lacks modern design, recommendation engines, venture capital backing, and a small, efficient team. It is the eternal startup that never grew up.
+In the noisy world of hyper-growth startups, there exists a relic that refuses to obey any of Silicon Valley’s commandments. [Craigslist](https://craigslist.org), a website that still resembles its 1999 appearance, generates over a billion dollars a year quietly. It lacks modern design, recommendation engines, and venture capital backing, and it runs on a small, efficient team. It is the eternal startup that never grew up.
 
 ## From Email List to Institution
 
