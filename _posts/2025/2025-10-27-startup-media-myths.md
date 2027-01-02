@@ -11,9 +11,9 @@ The media makes launches look like graduations. The startup emerges from stealth
 {:.aside .left}
 “Launching is not the same as making something people want.” — [Paul Graham](https://www.paulgraham.com) 
 
-Yet in practice, launches are just announcements. They don’t change the product. They don’t magically solve distribution. And they don’t guarantee that the market actually cares. A TechCrunch article may drive thousands of clicks in a single day, but the retention curve is usually brutal—spiking high, then collapsing almost instantly.  
+Yet in practice, launches are just announcements. They don’t change the product or magically solve distribution, and they don’t guarantee that the market cares. A TechCrunch article may drive thousands of clicks in a single day, but the retention curve is usually brutal, spiking high, then collapsing almost instantly.  
 
-This myth is dangerous because it teaches founders to overinvest in theatrics: the perfect landing page, the embargoed press cycle, the launch party. Time that could have gone into solving core customer pain gets siphoned into managing optics.
+This myth is dangerous because it teaches founders to overinvest in theatrics like the perfect landing page, the embargoed press cycle, the launch party. Time that could have gone into solving core customer pain gets siphoned into managing optics.
 
 ## The Mirage of Early Validation
 
@@ -28,20 +28,20 @@ The bigger issue is that even when founders “win” on Product Hunt, the audie
 
 ## The Investor Halo
 
-The media loves [stories about who invested](/2025/investor-halo-effect/), how much they wrote, and what valuation they assigned. These details get repeated endlessly—often eclipsing the actual problem the startup is solving.  
+The media loves [stories about who invested](/2025/investor-halo-effect/), how much they wrote, and what valuation they assigned. These details get repeated endlessly, often eclipsing the actual problem the startup is solving.  
 
 {:.aside .left}
 “If you’re not embarrassed by the first version of your product, you’ve launched too late.” — [Reid Hoffman](https://en.wikipedia.org/wiki/Reid_Hoffman)
 
-Founders absorb this framing and begin to believe that investor endorsement is equivalent to product-market fit. If a big-name VC is backing them, surely the market must agree. But capital is not the same as adoption. The halo can even accelerate failure: teams scale too early, spend too freely, and confuse investor attention with customer love.  
+Founders absorb this framing and begin to believe that investor endorsement is equivalent to product-market fit. If a big-name VC is backing them, surely the market must agree. But capital is not the same as adoption. The halo can even accelerate failure. Teams scale too early, spend too freely, and confuse investor attention with customer love.  
 
 The myth here is that funding is the story. In reality, funding is just an input. Customers, not investors, determine survival.
 
 ## Why Media Distorts Reality
 
-The distortion isn’t malicious. Media outlets need stories that are easy to tell and easy to consume. A 700-word launch piece fits the format. Nuanced progress—months of unglamorous iteration, late-night debugging, slow customer conversations—does not.  
+The distortion isn’t malicious. Media outlets need stories that are easy to tell and easy to consume. A 700-word launch piece fits the format. The slow progress of unglamorous iteration, late-night debugging, and customer conversations does not.  
 
-So the media amplifies punctuated events: launches, raises, pivots. Founders, already primed for external validation, start managing those events instead of the long, grinding process of building something useful. They prioritize appearances over durability.
+So the media amplifies punctuated events like launches, raises, and pivots. Founders, already primed for external validation, start managing those events instead of the long, grinding process of building something useful. They prioritize appearances over durability.
 
 ## The Quiet Counterexamples
 
@@ -53,7 +53,7 @@ These companies built resilience because they weren’t trapped in the myth cycl
 
 The antidote is not to ignore the media. It can be a useful accelerant. Press creates social proof. Product Hunt can introduce you to a niche group of early users. Investor signals can open doors. But none of these are substitutes for the fundamentals.
 
-Founders need to reframe these moments as tools, not milestones. Coverage can kickstart conversations, but it cannot sustain them. Launches can announce your arrival, but they cannot prove your relevance. The only reliable signals come from customers—whether they stay, whether they pay, and whether they recommend others.  
+Founders need to reframe these moments as tools, not milestones. Coverage can kickstart conversations, but it cannot sustain them. Launches can announce your arrival, but they cannot prove your relevance. The only reliable signals come from customers, by whether they stay, whether they pay, and whether they recommend others.  
 
 When you treat media as a lever instead of a life raft, its distortions lose power. You can welcome the spotlight without confusing it for sunlight.
 
