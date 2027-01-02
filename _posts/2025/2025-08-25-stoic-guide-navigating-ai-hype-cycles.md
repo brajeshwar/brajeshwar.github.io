@@ -28,7 +28,7 @@ Or take the humble Japanese notebook from brands like [Midori](/2024/midori/) or
 
 In the world of software, the Unix philosophy stands tall, [Do one thing and do it well](/2025/dotadiw/). Born in the 1970s, it remains alive today because of its simplicity, clarity, and focus. No marketing storm can topple an idea so fundamental.
 
-Contrast these with the corpses of overhyped technologies, VR headsets collecting dust, “killer apps” forgotten within months, crypto wallets now empty. Their flaw was the failure to ground themselves in genuine, lasting need.
+Contrast these with the corpses of overhyped technologies, VR headsets collecting dust, “killer apps” forgotten within months, crypto wallets now empty. Ambition was not their flaw; it was the failure to ground themselves in genuine, lasting need.
 
 <img class="full" src="/static/2025/stoicism-guru.webp" alt="Stoicism" loading="lazy">
 
@@ -52,7 +52,7 @@ In AI, countless startups now chase demos that look impressive for a moment but 
 
 Marcus Aurelius once wrote: “What stands in the way becomes the way.” In the turbulence of AI hype, the obstacle is noise, distraction, and exaggeration. But these obstacles, if approached with discipline, become the proving ground for those who wish to build something enduring.
 
-To practice Stoicism in AI is to welcome change, and still build as though your product should outlive you. It is to craft with the patience of the watchmaker, the humility of the notebook maker, and the clarity of the Unix engineer.
+To practice Stoicism in AI is to build, without scorning innovation or resisting change, as though your product should outlive you. It is to craft with the patience of the watchmaker, the humility of the notebook maker, and the clarity of the Unix engineer.
 
 [^DotComBoom]: The [dot-com bubble](https://en.wikipedia.org/wiki/Dot-com_bubble) or dot-com boom was a stock market bubble that ballooned during the late 1990s and peaked on Friday, March 10, 2000. This period of market growth coincided with the widespread adoption of the [World Wide Web](https://en.wikipedia.org/wiki/WorldWideWeb) and the [Internet](https://en.wikipedia.org/wiki/Internet), resulting in a dispensation of available venture capital and the rapid growth of valuations in new dot-com startups.
 
