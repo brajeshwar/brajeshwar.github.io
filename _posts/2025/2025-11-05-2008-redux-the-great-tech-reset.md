@@ -60,7 +60,7 @@ The Great Tech Reset created a generation of founders who were less dazzled by v
 - Talent follows vision: The best people join bold missions, not just for big salaries.  
 - Resilience matters more than speed: Surviving multiple cycles beats winning just one.
 
-Whether it’s AI hype corrections, rising interest rates, or global instability, the echoes of 2008 are loud. The startups that emerged strongest back then are now giants shaping our world. What they share is simple. They treated scarcity as a crucible.  
+Whether it’s AI hype corrections, rising interest rates, or global instability, the echoes of 2008 are loud. The startups that emerged strongest back then are now giants shaping our world. What they share is simple. They treated scarcity as a crucible, not as punishment.  
 
 For founders today, the advice is evergreen, “Build Real Value.” Attract talent with purpose. Validate before you scale. And remember that resilience is the foundation of durable growth.
 
