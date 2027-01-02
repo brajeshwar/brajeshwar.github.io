@@ -48,8 +48,8 @@ The Norwegian Consumer Council’s 2017 “WatchOut” [report highlighted insec
 Smartwatches and their companion apps often suffer from inadequate authentication checks. 
 
 - Having **default or hard-coded passwords** (e.g., “123456”) is common, which users rarely change.
-- **Weak session handling:** Tokens may not expire properly, allowing an attacker to reuse session tokens and access user data.
-- **Missing server-side checks:** Certain backends do not verify that the person requesting data actually owns the device.
+- Weak session handling: Tokens may not expire properly, allowing an attacker to reuse session tokens and access user data.
+- Missing server-side checks: Certain backends do not verify that the person requesting data actually owns the device.
 
 Security researchers at Pen Test Partners [discovered multiple watches](https://www.pentestpartners.com/security-blog/gps-watch-issues-again/) (including some generic models sold under different brand names) that allowed hackers to take over user accounts via poorly implemented password reset functions.
 
@@ -82,10 +82,10 @@ In some instances, families and regulators have found that data collected via ch
 
 India has a bigger problem with a lack of checks and balances regarding security and privacy, which extends to enforcement. The burgeoning rise of scams powered by technologies, including AI-enabled ones, is rampant with no immediate respite in sight. India does not have a dedicated child online privacy law akin to the [Children’s Online Privacy Protection Act](https://en.wikipedia.org/wiki/Children%27s_Online_Privacy_Protection_Act) (COPPA) in the U.S. or the strict requirements under the [European Union’s GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation) (especially its child-specific provisions).
 
-- **Proliferation of Low-Cost and Unbranded Devices.** India’s large consumer market and price-sensitive segments often rely on imported or locally assembled kids’ smartwatches sold under various brand names (or sometimes no brand at all). Many are rebranded Chinese models, frequently using the same firmware and companion apps with documented security flaws in other countries.[^Thinkrace]
-- **Easy Access to Online Stores.** Online marketplaces (Flipkart, Amazon, etc.) feature numerous kids’ smartwatch listings. Reviews and product descriptions frequently emphasize features like GPS tracking, voice calls, and “parental monitoring” but often omit security or data protection details.
-- **Lack of Consumer Awareness.** Parents may prioritize cost and basic safety functionalities (e.g., SOS calls and location tracking) over stringent privacy or data security features. Technical details or disclaimers about data handling (if present at all) are often minimal.
-- **Low Regulatory Enforcement.** Even with the [Digital Personal Data Protection Act](https://en.wikipedia.org/wiki/Digital_Personal_Data_Protection_Act,_2023), consumer complaints about data misuse or security breaches often had limited recourse. Enforcement bodies such as [CERT-In](https://en.wikipedia.org/wiki/Indian_Computer_Emergency_Response_Team) (Indian Computer Emergency Response Team) do address cybersecurity incidents but rarely investigate child-specific data privacy vulnerabilities in wearable devices.[^DPDP]
+- Proliferation of Low-Cost and Unbranded Devices: India’s large consumer market and price-sensitive segments often rely on imported or locally assembled kids’ smartwatches sold under various brand names (or sometimes no brand at all). Many are rebranded Chinese models, frequently using the same firmware and companion apps with documented security flaws in other countries.[^Thinkrace]
+- Easy Access to Online Stores: Online marketplaces (Flipkart, Amazon, etc.) feature numerous kids’ smartwatch listings. Reviews and product descriptions frequently emphasize features like GPS tracking, voice calls, and “parental monitoring” but often omit security or data protection details.
+- Lack of Consumer Awareness: Parents may prioritize cost and basic safety functionalities (e.g., SOS calls and location tracking) over stringent privacy or data security features. Technical details or disclaimers about data handling (if present at all) are often minimal.
+- Low Regulatory Enforcement: Even with the [Digital Personal Data Protection Act](https://en.wikipedia.org/wiki/Digital_Personal_Data_Protection_Act,_2023), consumer complaints about data misuse or security breaches often had limited recourse. Enforcement bodies such as [CERT-In](https://en.wikipedia.org/wiki/Indian_Computer_Emergency_Response_Team) (Indian Computer Emergency Response Team) do address cybersecurity incidents but rarely investigate child-specific data privacy vulnerabilities in wearable devices.[^DPDP]
 
 Not all kids’ smartwatches are as smart as they claim to be. Prioritizing security, functionality, and parental control features will help you choose a device that enhances your child’s safety without compromising their privacy.
 
@@ -108,20 +108,20 @@ Of course, the best is **not to tether your kids to a digital lease.** Ultimatel
 
 - Aug 6, 2026: Wired: [Hackers Stalked Me by Hijacking a Smartwatch for Kids](https://www.wired.com/story/hackers-stalked-me-by-hijacking-a-smartwatch-for-kids/)
 - Mar 4, 2026: A former student at KTH Royal Institute of Technology has demonstrated how a popular [children’s smartwatch can be fully compromised over the internet](https://www.kth.se/en/om/nyheter/centrala-nyheter/kth-studenten-hackade-klocka-for-barn-1.1461249). In his thesis, [Ethical Hacking of a Smartwatch for Kids: A Hacker’s Playground](https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A2037346&dswid=824), Gustaf Blomqvist conducted an ethical security assessment of a widely sold kids’ smartwatch and found what he describes as severe security flaws.
-- **tim.sh (2025)** [Everyone knows your location: tracking myself down through in-app ads](https://timsh.org/tracking-myself-down-through-in-app-ads/), [read the interesting comments](https://news.ycombinator.com/item?id=42909921) on Hacker News
-- **Kinzoo (2023)** [The pros and cons of smartwatches for children](https://www.kinzoo.com/blog/the-pros-and-cons-of-smartwatches-for-children)
-- **Bleeping Computer (2021)** [Smartwatches for children are a privacy and security nightmare](https://www.bleepingcomputer.com/news/security/smartwatches-for-children-are-a-privacy-and-security-nightmare/)
-- **CNET (2021)** [Life360 app is selling data from millions of families](https://www.cnet.com/tech/services-and-software/google-will-use-ai-to-determine-if-youre-lying-about-your-age/)
-- **The Markup (2021)** [The Popular Family Safety App Life360 Is Selling Precise Location Data on Its Tens of Millions of Users](https://themarkup.org/privacy/2021/12/06/the-popular-family-safety-app-life360-is-selling-precise-location-data-on-its-tens-of-millions-of-user)
-- **Wired (2020)** [Kids' Smartwatches Are a Security Nightmare Despite Years of Warnings](https://www.wired.com/story/kid-smartwatch-security-vulnerabilities/)
-- **TechCrunch (2019)** [Over 2 Million Kids’ GPS Watch Records Left Exposed](https://techcrunch.com/2019/12/18/cloud-flaws-millions-child-watch-trackers/)
-- **Bitdefender (2019)** [Kids’ Smartwatch Pulled off EU Market for Data Privacy Risks](https://www.bitdefender.com/en-gb/blog/hotforsecurity/kids-smartwatch-pulled-off-eu-market-data-privacy-risks)
-- **Hunton (2019)** [EU Recalls Children's Smartwatch Over Security Concerns](https://www.hunton.com/privacy-and-information-security-law/eu-recalls-childrens-smartwatch-over-security-concerns)
-- **News for Kids (2019)** [Children’s Smartwatches Can Be Dangerous](https://newsforkids.net/articles/2019/02/17/childrens-smartwatches-can-be-dangerous/)
-- **Security Today (2019)** [Millions of Children-Tracking Smartwatches Are At Risk Of Being Hacked](https://securitytoday.com/articles/2019/12/20/millions-of-smartwatches-are-at-risk-of-being-hacked.aspx)
-- **NextTV (2017)** [Smartwatches Can Endanger Kids](https://www.nexttv.com/news/groups-ftc-smartwatches-can-endanger-kids-415990)
-- **Forbrukerrådet (2017)** [Significant security flaws in smartwatches for children](https://www.forbrukerradet.no/side/significant-security-flaws-in-smartwatches-for-children/)
-- **TechCrunch (2017)** [Consumer report warns over safety of kids’ smartwatches](https://techcrunch.com/2017/10/19/consumer-report-warns-over-safety-of-kids-smartwatches/)
+- tim.sh (2025) [Everyone knows your location: tracking myself down through in-app ads](https://timsh.org/tracking-myself-down-through-in-app-ads/), [read the interesting comments](https://news.ycombinator.com/item?id=42909921) on Hacker News
+- Kinzoo (2023) [The pros and cons of smartwatches for children](https://www.kinzoo.com/blog/the-pros-and-cons-of-smartwatches-for-children)
+- Bleeping Computer (2021) [Smartwatches for children are a privacy and security nightmare](https://www.bleepingcomputer.com/news/security/smartwatches-for-children-are-a-privacy-and-security-nightmare/)
+- CNET (2021) [Life360 app is selling data from millions of families](https://www.cnet.com/tech/services-and-software/google-will-use-ai-to-determine-if-youre-lying-about-your-age/)
+- The Markup (2021) [The Popular Family Safety App Life360 Is Selling Precise Location Data on Its Tens of Millions of Users](https://themarkup.org/privacy/2021/12/06/the-popular-family-safety-app-life360-is-selling-precise-location-data-on-its-tens-of-millions-of-user)
+- Wired (2020) [Kids' Smartwatches Are a Security Nightmare Despite Years of Warnings](https://www.wired.com/story/kid-smartwatch-security-vulnerabilities/)
+- TechCrunch (2019) [Over 2 Million Kids’ GPS Watch Records Left Exposed](https://techcrunch.com/2019/12/18/cloud-flaws-millions-child-watch-trackers/)
+- Bitdefender (2019) [Kids’ Smartwatch Pulled off EU Market for Data Privacy Risks](https://www.bitdefender.com/en-gb/blog/hotforsecurity/kids-smartwatch-pulled-off-eu-market-data-privacy-risks)
+- Hunton (2019) [EU Recalls Children's Smartwatch Over Security Concerns](https://www.hunton.com/privacy-and-information-security-law/eu-recalls-childrens-smartwatch-over-security-concerns)
+- News for Kids (2019) [Children’s Smartwatches Can Be Dangerous](https://newsforkids.net/articles/2019/02/17/childrens-smartwatches-can-be-dangerous/)
+- Security Today (2019) [Millions of Children-Tracking Smartwatches Are At Risk Of Being Hacked](https://securitytoday.com/articles/2019/12/20/millions-of-smartwatches-are-at-risk-of-being-hacked.aspx)
+- NextTV (2017) [Smartwatches Can Endanger Kids](https://www.nexttv.com/news/groups-ftc-smartwatches-can-endanger-kids-415990)
+- Forbrukerrådet (2017) [Significant security flaws in smartwatches for children](https://www.forbrukerradet.no/side/significant-security-flaws-in-smartwatches-for-children/)
+- TechCrunch (2017) [Consumer report warns over safety of kids’ smartwatches](https://techcrunch.com/2017/10/19/consumer-report-warns-over-safety-of-kids-smartwatches/)
 
 [^VoiceClone]: This has already stopped being hypothetical. In 2023, [Jennifer DeStefano of Scottsdale, Arizona picked up a call](https://www.cnn.com/2023/04/29/us/ai-scam-calls-kidnapping-cec/index.html) and heard her 15-year-old daughter sobbing that she had been kidnapped; a man demanded a $1 million ransom. Her daughter was safe on a ski trip a few miles away. “I never doubted for one second it was her,” she later [testified to the US Senate](https://www.judiciary.senate.gov/imo/media/doc/2023-06-13%20PM%20-%20Testimony%20-%20DeStefano.pdf) (PDF). A device that streams a child’s voice to an under-secured server is raw material for exactly this call.
 
