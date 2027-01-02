@@ -62,7 +62,7 @@ Research reveals a stark reality. 65% of investment rounds fail to return the in
 
 ## Toward Virtue Metrics
 
-The antidote is to measure what matters.
+The antidote is to keep measuring, but to measure what matters.
 
 1. **Customer Retention.** Do people come back for a second good session?
 2. **Time to Value.** How quickly does a new user reach their first “aha”?
