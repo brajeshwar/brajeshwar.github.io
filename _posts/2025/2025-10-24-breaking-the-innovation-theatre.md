@@ -8,7 +8,7 @@ I know because I lived through that era. I even owned the domain `hackathon.co` 
 
 ## Rise of Innovation Theatre
 
-Fast forward to today. Hackathons are no longer underground rituals of code and caffeine. They’ve been absorbed into the corporate bloodstream as carefully managed PR events. Employees are summoned to “ideation labs,” whiteboards are rolled out, and slogans about “moonshots” are plastered on every wall. The outcome is predictable, a few PowerPoint decks, some half-working demos, and a press release bragging about innovation.
+Fast forward to today. Hackathons are no longer underground rituals of code and caffeine. They’ve been absorbed into the corporate bloodstream as carefully managed PR events. Employees are summoned to “ideation labs,” whiteboards are rolled out, and slogans about “moonshots” are plastered on every wall. The outcome is predictable: a few PowerPoint decks, some half-working demos, and a press release bragging about innovation.
 
 {:.aside .left}
 “Innovation is not about saying yes to everything. It’s about saying NO to all but the most crucial features.” — [Steve Jobs](https://en.wikipedia.org/wiki/Steve_Jobs)
@@ -45,6 +45,6 @@ So how do we step off the stage? The answer is boring, unsexy, and real. Focus o
 
 ## Return to the Garage
 
-Innovation theatre thrives because it looks glamorous. Real innovation is usually the opposite, messy, slow, and invisible until it isn’t. The garage, the basement, the spare bedroom are the places where the next real breakthroughs are born.  
+Innovation theatre thrives because it looks glamorous. Real innovation is usually the opposite: messy, slow, and invisible until it isn’t. The garage, the basement, the spare bedroom are the places where the next real breakthroughs are born.  
 
 Perhaps, the cure lies in rediscovering that spirit. Strip away the banners and hashtags, bring back the tinkering, and make space for failure again. Until then, hackathons will remain less about hacking and more about acting.
