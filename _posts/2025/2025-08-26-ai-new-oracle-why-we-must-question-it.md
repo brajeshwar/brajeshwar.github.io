@@ -44,18 +44,18 @@ If Delphi shaped wars and The Matrix Oracle shaped Neo’s destiny, today’s AI
 - Dependency: Ancient leaders outsourced decisions to priestesses. Characters in The Matrix deferred to the Oracle’s words. We risk doing the same with algorithms.  
 - Self-fulfilling prophecy: Belief in the Oracle’s words makes them real. Trust in AI recommendations nudges reality toward its outputs.  
 
-Whether marble temple, Hollywood script, or machine interface, the human pattern is the same, the hunger for certainty and the willingness to surrender judgment.
+Whether marble temple, Hollywood script, or machine interface, the human pattern is the same: the hunger for certainty and the willingness to surrender judgment.
 
 ## Why We Must Question the New Oracle
 
-The bigger risk is that we stop questioning. Just as Croesus trusted Delphi and Neo wrestled with the Oracle’s prophecy, we too can over-invest faith in a system that was never meant to be divine.
+The risk is not that AI lies, but that we stop questioning. Just as Croesus trusted Delphi and Neo wrestled with the Oracle’s prophecy, we too can over-invest faith in a system that was never meant to be divine.
 
 {:.aside .left}
 The most powerful oracle is not the one that tells us the future, but the one that pushes us to choose it wisely.
 
 AI hallucinates, embeds human bias, and reflects the limits of its training data. Yet it presents its outputs with the same calm confidence as an oracle’s riddle. That is precisely why vigilance matters.  
 
-History, myth, and cinema agree that oracles shape us by influence. If we let AI become an unquestioned oracle, we risk eroding critical thinking and surrendering responsibility for our choices.
+History, myth, and cinema agree that oracles shape us by influence, not by truth. If we let AI become an unquestioned oracle, we risk eroding critical thinking and surrendering responsibility for our choices.
 
 ## A Framework for Skeptical Engagement
 
@@ -67,7 +67,7 @@ Like Neo standing in the Oracle’s kitchen, we must learn to interpret, not obe
 4. **Preserve agency.** The Oracle told Neo what he needed to hear to act. AI should push us to think, not to surrender thought.  
 5. **Educate for literacy.** Understanding how AI works is the modern equivalent of learning to read scripture critically.  
 
-The Oracle in The Matrix never claimed to know the future. She nudged Neo toward choices that revealed who he already was. That’s the more useful model for AI, a partner and a mirror.  
+The Oracle in The Matrix never claimed to know the future. She nudged Neo toward choices that revealed who he already was. That’s the more useful model for AI: a partner, not a prophet, and a mirror, not a truth-teller.  
 
 Ancient oracles offered certainty and cost empires. The cinematic oracle offered riddles that made heroes. AI will offer both, depending on how we receive it.  
 
