@@ -41,7 +41,7 @@ Where *wabi-sabi* celebrates imperfection and *iki* finds grace in simplicity, [
 
 The word itself stems from the taste of something astringent, sharp at first, but rewarding with time. It’s the opposite of the immediate and the loud. A *shibui* space, like a well-aged wooden room or a muted textile, invites contemplation more than attention. It embodies a sense of calm completeness, nothing more to add, nothing less to take away.
 
-In design and life, shibui reminds us to pursue refinement through restraint. It is harmony born of presence, where beauty is left for you to discover.
+In design and life, shibui reminds us to pursue refinement through restraint. It is harmony born of presence, not minimalism for the sake of absence, and its beauty is left for you to discover.
 
 
 These key concepts of Japanese aesthetics reveal a profound relationship between nature, emotion, and the human experience, shaping culture and influencing artistic expressions throughout history.
