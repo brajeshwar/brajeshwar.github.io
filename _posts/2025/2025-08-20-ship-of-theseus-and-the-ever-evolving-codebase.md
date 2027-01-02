@@ -6,7 +6,7 @@ image: /static/2025/ship-of-theseus.webp
 
 If you’ve ever worked in software long enough, you’ve likely experienced a moment of existential dread. Is this even the same product we started with? Or did we just rebuild the whole thing, piece by piece, until nothing of the original remains?
 
-Welcome to the Ship of Theseus,[^ShipTheseus] tech edition. The philosophers asked, if every plank of a ship is replaced, is it still the same ship? We ask, if every line of code is rewritten, is it still the same product or just a confident doppelgänger with version control?
+Welcome to the Ship of Theseus,[^ShipTheseus] tech edition. The philosophers asked: if every plank of a ship is replaced, is it still the same ship? We ask: if every line of code is rewritten, is it still the same product or just a confident doppelgänger with version control?
 
 ## When a Codebase Becomes a Haunted House
 
