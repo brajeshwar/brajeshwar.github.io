@@ -32,7 +32,7 @@ There are three enduring reasons mailing lists never die.
 
 Mailing lists are also an infrastructure. Open-source projects, academic collaborations, political organizing, and even venture capital deal flow have relied on lists. They provide transparency, as anyone subscribed can follow the archive, and accountability, as words are preserved in searchable threads.  
 
-Some of the Internet’s most important cultural and technical debates took place on email lists, long before Twitter. Standards bodies like the [IETF](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force) and [W3C](https://en.wikipedia.org/wiki/World_Wide_Web_Consortium) depend on them to hash out the protocols that keep the Internet itself running.  
+Some of the Internet’s most important cultural and technical debates took place on email lists, not on Twitter. Standards bodies like the [IETF](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force) and [W3C](https://en.wikipedia.org/wiki/World_Wide_Web_Consortium) depend on them to hash out the protocols that keep the Internet itself running.  
 
 ## Lessons for Builders Today
 
