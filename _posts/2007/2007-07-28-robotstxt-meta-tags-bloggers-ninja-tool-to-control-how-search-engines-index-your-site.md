@@ -4,11 +4,11 @@ I've been doing some bit of my own research on how to weed out non-usable conten
 
 Meta Tags
 
-[Google](https://www.google.com/) have recently introduced a new META tag that will allow us to set when we want the page to be removed from the main Google Web Search results. For instance, if you want to remove a particular page after end of this year, then add the following Meta tag to your page (the date format is [RFC 850](https://www.ietf.org/rfc/rfc0850.txt));
+[Google](https://www.google.com/) have recently introduced a new META tag that will allow us to set when we want the page to be removed from the main Google Web Search results. If you want to remove a particular page after the end of this year, add the following Meta tag to your page (the date format is [RFC 850](https://www.ietf.org/rfc/rfc0850.txt));
 
 `META NAME="GOOGLEBOT" CONTENT="unavailable_after: 31-Dec-2007 24:00:00 GMT`
 
-However, the REP Meta tags works only for  HTML Pages. Nonetheless, Google gave us an option to control access to other documents - Adobe PDF Files, Video and Audio file and many other types. This thus extends the same flexibility for specifying per-URL tags to all other file type. You've to simply add any supported Meta tag to a new X-Robots-Tag directive in the HTTP Header used to serve the file.
+The REP Meta tags work only for HTML Pages, but Google gave us an option to control access to other documents - Adobe PDF Files, Video and Audio file and many other types. This thus extends the same flexibility for specifying per-URL tags to all other file type. You've to add any supported Meta tag to a new X-Robots-Tag directive in the HTTP Header used to serve the file.
 
 Here are some examples;
 
@@ -50,7 +50,7 @@ Disallow: /myimages_*/
 Disallow: /porn/*.jpg
 ```
 
-The Googlebot also has an allow tag to allow your files, folders to be crawled by it. This is particularly useful when used in combination with the Wildcard pattern matching scheme to create more complex robots.txt. Here, let's block a sub-folder on a site but allow some specific folders or files within that sub-folder. Let's assume that we have installed Wordpress inside a folder called "wp" at the root of the website. So, let's block the wp folder but allow the /wp/wp-content/uploads/ to be crawled.
+The Googlebot also has an allow tag to allow your files, folders to be crawled by it. This is useful when used in combination with the Wildcard pattern matching scheme to create more complex robots.txt. Here, let's block a sub-folder on a site but allow some specific folders or files within that sub-folder. Let's assume that we have installed Wordpress inside a folder called "wp" at the root of the website. So, let's block the wp folder but allow the /wp/wp-content/uploads/ to be crawled.
 
 ```
 User-Agent: Googlebot
@@ -58,7 +58,7 @@ Disallow: /wp/
 Allow: /wp/wp-content/uploads/
 ```
 
-You can do a even more complex Disallow/Allow pattern matching. Let say, if "?" indicates a session ID, we might like to exclude all URLs that contain them to avoid duplicate pages for the Googlebot. However, URLs that ends with a "?" may be the page that we want to include. In this scenario, we can block any URL that includes a "?" but not the one that specifically ends in "?"
+You can do a even more complex Disallow/Allow pattern matching. Let say, if "?" indicates a session ID, we might like to exclude all URLs that contain them to avoid duplicate pages for the Googlebot. But URLs that end with a "?" may be the page that we want to include. In this scenario, we can block any URL that includes a "?" but not the one that specifically ends in "?"
 
 ```
 User-Agent: Googlebot
