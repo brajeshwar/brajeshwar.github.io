@@ -20,7 +20,7 @@ The announcement did not land quietly. Many actors, writers, and industry observ
 
 [Whoopi Goldberg](https://www.imdb.com/name/nm0000155/) criticized the notion of parity between AI and human actors, “The problem … is that you are suddenly up against something that’s been generated with 5,000 other actors … our faces move differently, our bodies move differently.”
 
-Some worry that AI actors may exacerbate existing inequities in casting, undermine the livelihoods of living performers, and erase marginalized voices by synthesizing or aggregating features from multiple individuals. Others argue that AI creations could open doors, such as for inaccessible or dangerous shoots, background or supplementary characters, or for wholly digital storytelling spaces. Even optimists fear that if AI actors become economical and scalable, human actors will be relegated to a “premium” niche.
+Some worry that AI actors may exacerbate existing inequities in casting, undermine the livelihoods of living performers, and erase marginalized voices by synthesizing or aggregating features from multiple individuals. Others argue that AI creations could open doors, such as for inaccessible or dangerous shoots, background or supplementary characters, or for wholly digital storytelling spaces. Even optimists worry. If AI actors become economical and scalable, will human actors be relegated to a “premium” niche?
 
 ## Inevitable Trajectory
 
@@ -36,7 +36,7 @@ So, the proper framing is “when” and “how,” no longer “if.” AI actor
 
 Even in a future where AI actors are possible, human actors are unlikely to disappear entirely. There will likely be a bifurcation:
 
-- Mainstream, mass-market projects may incorporate AI characters, either in whole or hybrid roles.  
+- Mainstream, mass-market projects may increasingly incorporate AI characters, either in whole or hybrid roles.  
 - “Real” human actors will occupy a valued niche: where emotional depth, spontaneity, live presence, and human vulnerability matter most.
 
 Audiences will consciously or unconsciously continue to crave “real.” There is nostalgia built into our attachment to film stars, stage presence, backstage stories, and the vulnerability of flesh-and-blood beings. Human imperfection, serendipity, and mistakes are part of what makes art compelling.
