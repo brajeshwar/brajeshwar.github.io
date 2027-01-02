@@ -1,6 +1,6 @@
 # Manual Chores is Therapeutic for a Startup Founder’s Chaotic Life
 
-A startup founder’s calendar often feels like a battlefield: investor meetings stacked against product deadlines, endless pings from Slack, numbers that refuse to make sense, and fires that appear where least expected. It’s chaos wrapped in caffeine. Yet, in the middle of this noise, there are small, almost absurdly simple, sanctuaries. For me, they often arrive in the shape of manual chores.
+A startup founder’s calendar often feels like a battlefield, with investor meetings stacked against product deadlines, endless pings from Slack, numbers that refuse to make sense, and fires that appear where least expected. It’s chaos wrapped in caffeine. Yet, in the middle of this noise, there are small, almost absurdly simple, sanctuaries. For me, they often arrive in the shape of manual chores.
 
 The world of building startups demands velocity. Manual chores whisper slowness. They ask for nothing except presence. Dishwashing, sweeping, folding laundry, or tending a garden are not glamorous pursuits. But they are precisely the antidotes to the violent rush of entrepreneurial life.
 
@@ -19,20 +19,20 @@ As a founder, I’ve realized these cultural practices have lessons hidden insid
 
 ## Scandinavian Dishwashing: Architecture in Plates
 
-[Take the dishwasher.](/2024/dishwasher-eco-mode-runs-longer-but-saves-water-electricity/) Most people see it as a utilitarian machine. I see it as a Scandinavian architect might: a structure waiting for form and balance.
+[Take the dishwasher.](/2024/dishwasher-eco-mode-runs-longer-but-saves-water-electricity/) Most people see it as a utilitarian machine. I see it as a Scandinavian architect might, a structure waiting for form and balance.
 
 {:.aside .left}
 “In the silence of arranging dishes or folding clothes, a founder rediscovers the rhythm that startups often erase.”
 
-Each plate, each bowl, each spoon has its place. I stack them in quiet intention with edges aligned, sizes sorted, angles precise. It becomes a kind of architectural exercise, an aesthetic of order. In the silence of arranging dishes, I find the reflection of building a product: design, test, iterate, and find beauty in alignment.
+Each plate, each bowl, each spoon has its place. I stack them in quiet intention with edges aligned, sizes sorted, angles precise. It becomes a kind of architectural exercise, an aesthetic of order. In the silence of arranging dishes, I find the reflection of building a product, where you design, test, iterate, and find beauty in alignment.
 
-When the cycle ends and I unload the cleaned plates, there’s a sense of closure that many startup tasks never grant. Unlike product roadmaps that stretch into infinity, dishes grant a clean start. The ritual begins again tomorrow.[^ScandinavianDesign]
+When the cycle ends and I unload the cleaned plates, there’s a sense of closure that many startup tasks never grant. Product roadmaps stretch into infinity, but dishes grant a clean start. The ritual begins again tomorrow.[^ScandinavianDesign]
 
 ## Japanese Laundry: The Flow of Cycles
 
 Clothes, too, carry their lessons. Washing, drying, and folding clothes is, not just about cleanliness, it is about respecting cycles.
 
-In Japan, laundry is treated with care, almost reverence. There’s a mindfulness in folding a shirt so it sits flat, or in hanging fabric so it dries in sunlight. This rhythm mirrors the cycles of a startup: build, release, learn, repeat. A startup is rarely linear; it flows in seasons of chaos and calm.
+In Japan, laundry is treated with care, almost reverence. There’s a mindfulness in folding a shirt so it sits flat, or in hanging fabric so it dries in sunlight. This rhythm mirrors the cycles of a startup, which are build, release, learn, repeat. A startup is rarely linear; it flows in seasons of chaos and calm.
 
 Folding clothes teaches closure. Each fold is a decision, a line drawn between what is done and what remains undone. In a world where founders often carry unfinished work in their heads, the simple act of folding a towel offers a meditation on completeness.[^JapaneseLaundry]
 
@@ -49,7 +49,7 @@ For a founder, sweeping becomes a reminder that decluttering is never about reac
 
 A small garden, even if just a balcony with a few plants, is another classroom. Watering, pruning, and waiting remind me that growth is a seasonal process. Seeds do not rush. Plants do not check metrics. They grow in cycles of sunlight and shadow, with patience as their only secret.
 
-Startups often glamorize [overnight success](/2025/ten-years-overnight-success/), but gardening whispers a deeper truth: real growth takes time, and sometimes the most important action is simply waiting. [^EnglishGardening]
+Startups often glamorize [overnight success](/2025/ten-years-overnight-success/), but gardening whispers a deeper truth, that real growth takes time, and sometimes the most important action is waiting. [^EnglishGardening]
 
 <img class="full" src="/static/2025/japanese-tea-ceremony.webp" alt="Japanese Tea Ceremony" loading="lazy">
 
@@ -75,21 +75,21 @@ For a founder surrounded by chaos, this small act makes a significant difference
 
 There’s also a tactile relief in chores. The feeling of warm water on hands, the scent of freshly dried clothes, the scrape of a broom against the floor. They all pull me back into the physical world.
 
-A founder’s life is dominated by screens: dashboards, emails, chats, pitch decks. Manual chores cut that tether, even briefly. They restore connection to the physical, grounding the mind in sensations that algorithms cannot replicate.
+A founder’s life is dominated by screens, from dashboards, emails, and chats to pitch decks. Manual chores cut that tether, even briefly. They restore connection to the physical, grounding the mind in sensations that algorithms cannot replicate.
 
 ## Counterbalance to Startup Velocity
 
-The startup world glorifies speed. “Move fast and break things” became a mantra. However, speed without grounding can lead to burnout, distraction, and poor decision-making.
+The startup world glorifies speed. “Move fast and break things” became a mantra. But speed without grounding can lead to burnout, distraction, and poor decision-making.
 
 Chores move at their own pace. They cannot be rushed. They become the founder’s therapy, not in escaping responsibility, but in balancing it. Where the startup demands sprinting, chores demand walking. Where investors ask for growth, chores ask for patience.
 
 ## The Architecture of Inner Calm
 
-At the end of the day, manual chores are not tasks to outsource. They are architectures of inner calm.
+Manual chores are architectures of inner calm.
 
 Loading dishes like a Scandinavian architect. Washing clothes like a Japanese caretaker. Sweeping like a Zen monk. Gardening like an English steward. Brewing tea like a Chinese scholar. Folding with gratitude like Marie Kondo. Sharpening knives like a craftsman.
 
-Each ritual restores balance. Each one is a small reminder that building a company is not just about managing chaos, but also about cultivating order within oneself.
+Each ritual restores balance. Each one is a small reminder that building a company is as much about cultivating order within oneself.
 
 Startups are unpredictable. Chores are predictable. And somewhere between the two lies the founder’s resilience.
 
