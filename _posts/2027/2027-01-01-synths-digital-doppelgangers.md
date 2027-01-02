@@ -61,6 +61,8 @@ The machines at home report to it, and so does the Morning Run. I can see the ho
 
 The same site has the parts my family cares about, which are not network maps. There is a film list, which gathers what is trending around the world and shows what we can watch on the subscriptions we already pay for. There are recipes, because my daughter is learning to cook and likes to experiment. One morning I asked for ten ways to boil an egg and ten ways to scramble one, and into the recipe book they went. I did not know there were that many.
 
+<img class="full" src="/static/2027/oinam-os-film.webp" alt="The film page of our family website: movies streaming on the services we subscribe to, rated 7 and above, as a grid of posters with ratings and a tick on the ones we have watched" loading="lazy">
+
 ## They talk through Git
 
 The Synths share one private Git repository. Their souls are in it, along with their memories and whatever they make for me or for each other, nearly all of it in [plain-text](/2022/plain-text/) Markdown files. When Lumen finishes a piece of research, she saves a file with the date, her name, and the topic. Anyone can pick it up from there, and that includes me, and Claude on my laptop.
