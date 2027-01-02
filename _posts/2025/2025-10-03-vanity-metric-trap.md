@@ -1,6 +1,6 @@
 # The Vanity Metric Trap
 
-The dashboard finally tipped over a million users on a Friday afternoon. The team cheered. The CEO sent a Slack update. An investor replied with a fire emoji. Screenshots flew across threads like confetti. By Monday morning, support tickets piled up. Most of last week’s new users never reached value. Finance quietly asked why cash conversion stayed flat. The same dashboard that fueled celebration could not explain the silence that followed.
+The dashboard finally tipped over a million users on a Friday afternoon. The team cheered, the CEO sent a Slack update, and an investor replied with a fire emoji. Screenshots flew across threads like confetti. By Monday morning, support tickets piled up. Most of last week’s new users never reached value. Finance asked why cash conversion stayed flat. The same dashboard that fueled celebration could not explain the silence that followed.
 
 This is how vanity works. It doesn’t lie. It just tells an incomplete story so loudly that you stop asking for the correct and complete one.
 
@@ -13,15 +13,15 @@ There’s a peculiar psychology at work in every tech company. Humans are drawn 
 {:.aside .right}
 “Vanity metrics are the numbers you want to publish on TechCrunch to make your competitors feel bad.” — [Eric Ries](https://en.wikipedia.org/wiki/Eric_Ries)
 
-Boards cheer, investors send DMs with emojis, and journalists copy and paste big round figures into headlines. Founders feel clever. But the trap springs quickly: many of these metrics measure only surface-level activity, not real progress. Downloads, social media mentions, GitHub stars, “registered accounts,” and website visits are all examples of numbers that sound impressive but don’t predict business survival or customer satisfaction.
+Boards cheer, investors send DMs with emojis, and journalists copy and paste big round figures into headlines. Founders feel clever. But the trap springs quickly. Many of these metrics measure only surface-level activity, not real progress. Downloads, social media mentions, GitHub stars, “registered accounts,” and website visits are all examples of numbers that sound impressive but don’t predict business survival or customer satisfaction.
 
-This is the trap. Vanity metrics are cheap, portable, and easy to celebrate. They give instant validation while obscuring the brutal truth: most of these numbers do not predict survival.
+This is the trap. Vanity metrics are cheap, portable, and easy to celebrate. They give instant validation while obscuring the brutal truth that most of these numbers do not predict survival.
 
 ## Case Studies in Deception
 
 ### Quibi: Downloads Without Demand
 
-[Quibi](https://en.wikipedia.org/wiki/Quibi) raised $1.75 billion before launch. On day one, the app saw 910,000 downloads. Six months later, it shut down. The downloads masked a brutal fact: over 90% of users abandoned the service after their free trial. Quibi celebrated its acquisition while ignoring the only metric that mattered.
+[Quibi](https://en.wikipedia.org/wiki/Quibi) raised $1.75 billion before launch. On day one, the app saw 910,000 downloads, and six months later, it shut down. The downloads masked a brutal fact. Over 90% of users abandoned the service after their free trial. Quibi celebrated its acquisition while ignoring the only metric that mattered.
 
 ### WeWork: Creative Accounting
 
@@ -39,7 +39,7 @@ A social audio startup once measured success by the number of rooms and minutes 
 
 ## The OKR Corruption
 
-Push a narrow target hard enough, and you get the behavior you incentivize. A sales leader set a goal that sounded crisp: book more meetings. The board slid it into the OKR[^OKR] stack. A quarter later, calendars were full, reps were tired, and pipeline quality sank. The team had done exactly what they were asked to do. They hadn’t done what the business needed.
+Push a narrow target hard enough, and you get the behavior you incentivize. A sales leader set a goal that sounded crisp, to book more meetings. The board slid it into the OKR[^OKR] stack. A quarter later, calendars were full, reps were tired, and pipeline quality sank. The team had done exactly what they were asked to do. They hadn’t done what the business needed.
 
 We all have seen Startups set an OKR to achieve “100,000 registered users by the end of Q4.” They hit the target through aggressive paid acquisition and referral spam. The board applauded. The press release went out. Meanwhile, their customer acquisition cost exceeded lifetime value by 300%. They were literally paying three dollars to earn one dollar, celebrating growth while accelerating toward bankruptcy.
 
@@ -47,11 +47,11 @@ The most dangerous OKRs are those that sound strategic but measure activity inst
 
 ## The Funding Headlines Delusion
 
-Nothing corrupts metrics quite like a funding announcement. A $50 million Series B makes every metric look validated. The press amplifies the story. Competitors worry. Talent applies. The founders feel invincible.
+Nothing corrupts metrics like a funding announcement. A $50 million Series B makes every metric look validated. The press amplifies the story, competitors worry, talent applies, and the founders feel invincible.
 
-But funding is not validation. It’s speculation. A cybersecurity startup I know announced a $30 million raise based on their “revolutionary threat detection algorithm.” The metric they pitched? Processing 10 billion security events daily. Impressive, until you learned that 99.99% of those events were noise, their false positive rate made the product unusable, and their largest customer was actively shopping for alternatives.
+But funding is not validation. It’s speculation. A cybersecurity startup I know announced a $30 million raise based on their “revolutionary threat detection algorithm.” The metric they pitched was processing 10 billion security events daily. Impressive, until you learned that 99.99% of those events were noise, their false positive rate made the product unusable, and their largest customer was actively shopping for alternatives.
 
-Research reveals a stark reality: 65% of investment rounds fail to return the initial capital, while only 4% generate 10 times the return. Companies like [Jawbone](https://en.wikipedia.org/wiki/Jawbone_(company)), which raised nearly $1 billion and reached a $4 billion valuation, exemplify the dangers of overfunding. Excessive capital masked strategic problems rather than solving them, allowing leadership to pursue flawed strategies until the funds were exhausted.
+Research reveals a stark reality. 65% of investment rounds fail to return the initial capital, while only 4% generate 10 times the return. Companies like [Jawbone](https://en.wikipedia.org/wiki/Jawbone_(company)), which raised nearly $1 billion and reached a $4 billion valuation, exemplify the dangers of overfunding. Excessive capital masked strategic problems instead of solving them, allowing leadership to pursue flawed strategies until the funds were exhausted.
 
 ## The Real Costs of Vanity
 
@@ -62,7 +62,7 @@ Research reveals a stark reality: 65% of investment rounds fail to return the in
 
 ## Toward Virtue Metrics
 
-The antidote is not to stop measuring. It is to measure what matters.
+The antidote is to measure what matters.
 
 1. **Customer Retention.** Do people come back for a second good session?
 2. **Time to Value.** How quickly does a new user reach their first “aha”?
@@ -74,12 +74,12 @@ These metrics rarely trend upward in straight lines. They are slower, more compl
 
 ## Escaping the Vanity Trap: A Healthier Path
 
-The journey away from vanity metrics isn’t glamorous, and that’s the point. It takes discipline to keep asking tough questions, stack dashboards with numbers that still sting, and resist the urge to chase applause. The metrics that predict survival are often unkind: churn, net burn, customer complaints, and cost of acquisition. But facing these head-on is what separates resilient companies from those that soon fade into obscurity.
+The journey away from vanity metrics isn’t glamorous, and that’s the point. It takes discipline to keep asking tough questions, stack dashboards with numbers that still sting, and resist the urge to chase applause. The metrics that predict survival are often unkind, like churn, net burn, customer complaints, and cost of acquisition. But facing these head-on is what separates resilient companies from those that soon fade into obscurity.
 
 {:.aside .left}
 "Your most unhappy customers are your greatest source of learning." — [Bill Gates](https://en.wikipedia.org/wiki/Bill_Gates)
 
-In tech, the numbers are easy to collect. Value is harder. Over time, the organizations that build lasting products measure their success by quiet victories: the customer who never files another ticket, the small team that achieves just a little more efficiency, and the feature that reduces support calls. When the big numbers finally arrive, they’ll carry a different kind of energy, a sense that something real and sturdy has been built.
+In tech, the numbers are easy to collect. Value is harder. Over time, the organizations that build lasting products measure their success by quiet victories, like the customer who never files another ticket, the small team that achieves just a little more efficiency, and the feature that reduces support calls. When the big numbers finally arrive, they’ll carry a different kind of energy, a sense that something real and sturdy has been built.
 
 So, next time a dashboard lights up, pause and ask, “If this number were to double, would the world outside these walls care?” The silence after the spike might be the loudest answer of all.
 
