@@ -10,14 +10,14 @@ image: /static/2025/mission-impossible-AI.webp
 
 In a world increasingly shaped by AI (Artificial Intelligence), Mission Impossible reflects our collective anxieties and aspirations surrounding its destructive potential. 
 
-On the one hand, AI is deeply integrated into our daily lives, influencing everything from social media algorithms to the management of critical infrastructure. On the other hand, it raises significant concerns about oversight, control, and accountability.
+AI is integrated into our daily lives, influencing everything from social media algorithms to the management of critical infrastructure. But it also raises significant concerns about oversight, control, and accountability.
 
 {:.aside .right}
 “Every choice, every mission, has all led to this.”
 
 In the final two-part movie, Ethan Hunt and his IMF team face challenges amplified by the capabilities of an AI system. This isn’t the classic portrayal of a rogue robot apocalypse; instead, the film depicts the nuanced dangers of AI, where data manipulation, surveillance overreach, and algorithmic deception become new battlegrounds.
 
-The Entity is an AI capable of manipulating real-time information to obscure truths and create chaos. These issues parallel real-world fears of AI misuse, particularly in disinformation campaigns and cybersecurity threats that can disrupt economies and governments alike.
+The Entity is an AI capable of manipulating real-time information to obscure truths and create chaos. These issues parallel real-world fears of AI misuse, especially in disinformation campaigns and cybersecurity threats that can disrupt economies and governments alike.
 
 <img class="large" src="/static/2025/mission-impossible-the-final-reckoning.webp" alt="Mission: Impossible - The Final Reckoning" loading="lazy">
 
@@ -43,7 +43,7 @@ It all starts when Ethan Hunt becomes a fugitive after a mission to expose a mol
 
 Hunt confronts rogue IMF agent Sean Ambrose, who plans to release a lethal virus for profit. This mission highlights Hunt’s relentless determination, testing his ability to balance personal stakes against larger global threats. [Mission: Impossible II](https://en.wikipedia.org/wiki/Mission:_Impossible_2) (2000)
 
-Hunt faces off against Owen Davian, an arms dealer threatening global security. The stakes turn deeply personal as Davian kidnaps Ethan’s fiancée, Julia, blurring the line between professional duty and personal emotion. Ethan’s vulnerability becomes a critical factor in shaping his character. [Mission: Impossible III](https://en.wikipedia.org/wiki/Mission:_Impossible_III) (2006)
+Hunt faces off against Owen Davian, an arms dealer threatening global security. The stakes turn personal as Davian kidnaps Ethan’s fiancée, Julia, blurring the line between professional duty and personal emotion. Ethan’s vulnerability becomes a critical factor in shaping his character. [Mission: Impossible III](https://en.wikipedia.org/wiki/Mission:_Impossible_III) (2006)
 
 When the IMF is implicated in a devastating attack on the Kremlin, the agency is disbanded. Hunt and his small team operate covertly to stop nuclear war, emphasizing themes of loyalty and teamwork. This film strengthens Ethan’s reliance on allies despite increasing isolation. [Mission: Impossible – Ghost Protocol](https://en.wikipedia.org/wiki/Mission:_Impossible_–_Ghost_Protocol) (2011)
 
