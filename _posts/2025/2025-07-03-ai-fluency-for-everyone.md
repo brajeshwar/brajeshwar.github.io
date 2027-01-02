@@ -2,9 +2,9 @@
 
 It’s the 1980s, the office clicks-n-clacks with the clatter of typewriters, the faint smell of toner, and the occasional frustrated sigh of someone wrestling with a piece of software so complex it might as well have been written in Klingon.[^Klingon]
 
-The software? [WordStar](/2024/wordstar/). The challenge? Learning to wield it like a pro.
+The software is [WordStar](/2024/wordstar/), and the challenge is learning to wield it like a pro.
 
-Fast forward to the 1990s, and the office landscape shifts. Microsoft Office[^MSOffice] arrives like a Swiss Army knife,[^SwissArmyKnife] Word, Excel, PowerPoint, Outlook, all bundled to make the modern knowledge worker’s life easier. Suddenly, fluency in these tools is no longer just a neat trick but the baseline for getting hired, promoted, and respected.
+Fast forward to the 1990s, and the office shifts. Microsoft Office[^MSOffice] arrives like a Swiss Army knife,[^SwissArmyKnife] Word, Excel, PowerPoint, Outlook, all bundled to make the modern knowledge worker’s life easier. Suddenly, fluency in these tools is the baseline for getting hired, promoted, and respected.
 
 Today, in 2025, a new frontier is rising. Artificial Intelligence is no longer confined to sci-fi dreams or tech lab experiments; it’s the newest, hottest “software” you need to master. And AI fluency is fast becoming the Microsoft Office of our era.
 
@@ -20,7 +20,7 @@ Stories abound of early workers who spent months becoming WordStar wizards, thei
 
 If WordStar was the king of text, Lotus 1-2-3[^Lotus123] was the lord of numbers. Released in 1983, it quickly became the go-to spreadsheet software, especially for finance, accounting, and business analytics.
 
-Before Lotus, spreadsheets were paper-based nightmares or cumbersome software. Lotus introduced a revolutionary mix of calculation, graphing, and data management all in one place. Those macros were like dark magic: scripts that automated complex tasks with the push of a few keys.
+Before Lotus, spreadsheets were paper-based nightmares or cumbersome software. Lotus introduced a revolutionary mix of calculation, graphing, and data management all in one place. Those macros were like dark magic, scripts that automated complex tasks with the push of a few keys.
 
 Fluency in Lotus 1-2-3 meant you were the office’s secret weapon. Able to whip up forecasts, budgets, and “what-if” analyses, these pros made data-driven decisions look effortless.
 
@@ -62,28 +62,28 @@ AI can create text that sounds human, solve problems on the fly, or generate ide
 
 It’s not just coders or data scientists who need AI skills. Marketers, HR professionals, customer support reps, and even executives are expected to understand AI tools.
 
-[According to ZDNet](https://www.zdnet.com/article/employers-want-workers-with-ai-skills-but-what-exactly-does-that-mean/), hiring managers across sectors are desperate for candidates who can do more than “talk AI.” They want fluency: the ability to utilize AI to enhance workflows, generate insights, and drive innovation.
+[According to ZDNet](https://www.zdnet.com/article/employers-want-workers-with-ai-skills-but-what-exactly-does-that-mean/), hiring managers across sectors are desperate for candidates who can do more than “talk AI.” They want fluency, the ability to use AI to enhance workflows, generate insights, and drive innovation.
 
-Humanitarians AI states that AI fluency is [rapidly becoming a core hiring requirement](https://www.linkedin.com/pulse/rise-ai-fluency-core-hiring-requirement-humanitarians-ai-ydqje/), not just for tech jobs but for roles that rely on creativity, problem-solving, and effective communication.
+Humanitarians AI states that AI fluency is [rapidly becoming a core hiring requirement](https://www.linkedin.com/pulse/rise-ai-fluency-core-hiring-requirement-humanitarians-ai-ydqje/), even for roles outside tech that rely on creativity, problem-solving, and effective communication.
 
 ## Get Started
 
 Just like you needed training and practice for Office, AI fluency takes a combination of:
 
-- **Curiosity:** Willingness to experiment with different AI tools.
-- **Practice:** Building a habit of crafting clear, iterative prompts.
-- **Critical Thinking:** Questioning AI’s answers, spotting errors.
-- **Continuous Learning:** AI tools evolve fast; today’s skills can become outdated tomorrow.
+- Curiosity: Willingness to experiment with different AI tools.
+- Practice: Building a habit of crafting clear, iterative prompts.
+- Critical Thinking: Questioning AI’s answers, spotting errors.
+- Continuous Learning: AI tools evolve fast; today’s skills can become outdated tomorrow.
 
-Imagine being stuck in 2000 without knowing Excel or PowerPoint. You’d be sidelined. In 2030, that’s what not having AI fluency might look like: struggling to keep up with automated workflows, missing insights, or losing ground to competitors who harness AI for creative and operational advantage.
+Imagine being stuck in 2000 without knowing Excel or PowerPoint. You’d be sidelined. In 2030, that’s what not having AI fluency might look like, struggling to keep up with automated workflows, missing insights, or losing ground to competitors who harness AI for creative and operational advantage.
 
 ## But How
 
-- **Explore AI assistants:** Start with free tools like [ChatGPT](https://chatgpt.com), [Google Gemini](https://gemini.google.com), [Claude](https://claude.ai), [Perplexity](https://www.perplexity.ai), etc.
-- **Practice prompt/context engineering:** Try different ways to ask questions or give instructions.
-- **Learn AI integrations in your tools:** For example, Microsoft 365 Copilot, Google’s AI.
-- **Take online courses:** Platforms like [Coursera](https://www.coursera.org), [Udemy](https://www.udemy.com), [Maven](https://maven.com), and [OpenSesame](https://www.opensesame.com) offer AI fluency training.
-- **Join communities:** Hang out in online social communities focussed on AI that shares tips and hacks.
+- Explore AI assistants: Start with free tools like [ChatGPT](https://chatgpt.com), [Google Gemini](https://gemini.google.com), [Claude](https://claude.ai), [Perplexity](https://www.perplexity.ai), etc.
+- Practice prompt/context engineering: Try different ways to ask questions or give instructions.
+- Learn AI integrations in your tools: For example, Microsoft 365 Copilot, Google’s AI.
+- Take online courses: Platforms like [Coursera](https://www.coursera.org), [Udemy](https://www.udemy.com), [Maven](https://maven.com), and [OpenSesame](https://www.opensesame.com) offer AI fluency training.
+- Join communities: Hang out in online social communities focussed on AI that shares tips and hacks.
 
 Software fluency once meant knowing how to type faster, build spreadsheets, or craft presentations. AI fluency means learning how to think with machines and to turn them into collaborators and co-creators.
 
