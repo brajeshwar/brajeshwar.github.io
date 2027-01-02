@@ -34,7 +34,7 @@ True PMF is like tuning a stringed instrument. Too loose, and it’s floppy nois
 
 At the beginning, finding PMF looks more like a wandering monk searching for resonance than a business executive scaling operations. You don’t know the exact fit, so you must listen carefully. “Stillness is Action.” As you listen, you begin to discern where the harmony lies.
 
-- Talk to users directly: Have human conversations, and leave the surveys and dashboards for later.  
+- Talk to users directly: Have human conversations, not surveys or analytics dashboards.  
 - Notice the energy: See if their eyes light up when describing the problem, and if they chase you down for more access, even when the product is buggy.  
 - Measure depth, not breadth: Ten people who *love* your product beat a thousand who say it’s “kinda nice.”
 
