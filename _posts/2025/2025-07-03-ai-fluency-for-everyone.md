@@ -4,7 +4,7 @@ It’s the 1980s, the office clicks-n-clacks with the clatter of typewriters, th
 
 The software is [WordStar](/2024/wordstar/), and the challenge is learning to wield it like a pro.
 
-Fast forward to the 1990s, and the office shifts. Microsoft Office[^MSOffice] arrives like a Swiss Army knife,[^SwissArmyKnife] Word, Excel, PowerPoint, Outlook, all bundled to make the modern knowledge worker’s life easier. Suddenly, fluency in these tools is the baseline for getting hired, promoted, and respected.
+Fast forward to the 1990s, and the office shifts. Microsoft Office[^MSOffice] arrives like a Swiss Army knife,[^SwissArmyKnife] Word, Excel, PowerPoint, Outlook, all bundled to make the modern knowledge worker’s life easier. Suddenly, fluency in these tools goes from a neat trick to the baseline for getting hired, promoted, and respected.
 
 Today, in 2025, a new frontier is rising. Artificial Intelligence is no longer confined to sci-fi dreams or tech lab experiments; it’s the newest, hottest “software” you need to master. And AI fluency is fast becoming the Microsoft Office of our era.
 
