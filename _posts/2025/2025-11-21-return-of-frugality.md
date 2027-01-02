@@ -12,7 +12,7 @@ History keeps teaching the same lesson. Extravagance looks clever in booms, but 
 
 ## Why Frugality Returns in Cycles
 
-In flush times, investors reward speed over sustainability. Startups raise capital to grow faster than their competitors. Lavish offices, inflated headcounts, and “growth hacks” masquerade as strategy. Then comes the inevitable tightening. Capital dries up, valuations compress, and suddenly the companies that confused spending with progress face hard truths.
+In flush times, investors reward speed over sustainability. Startups raise capital not just to survive, but to grow faster than their competitors. Lavish offices, inflated headcounts, and “growth hacks” masquerade as strategy. Then comes the inevitable tightening. Capital dries up, valuations compress, and suddenly the companies that confused spending with progress face hard truths.
 
 Frugality, neglected in good times, always returns as necessity. Stoic thinkers would call this natural. [Marcus Aurelius](https://en.wikipedia.org/wiki/Marcus_Aurelius) reminded himself daily to “confine yourself to the present.” Frugality is the discipline of staying within the present’s limits.  
 
@@ -67,13 +67,13 @@ Frugality in today’s startups may look different, but it still follows the sam
 
 What was once unfashionable is becoming cool again. Extravagant perks now look out of touch. Venture capitalists talk about “disciplined growth.” Employees value stability over ping pong tables. The pendulum has swung.  
 
-In a world fatigued by hype cycles and layoffs, frugality is also branding. Companies that project thrift signal seriousness. They become the employers, vendors, and partners people trust.
+In a world fatigued by hype cycles and layoffs, frugality is survival, and it is also branding. Companies that project thrift signal seriousness. They become the employers, vendors, and partners people trust.
 
 ## The Stoic Founder’s Lens
 
 Frugality resonates with Stoic thought. [Seneca](https://en.wikipedia.org/wiki/Seneca_the_Younger) wrote, “It is not the man who has too little, but the man who craves more, that is poor.” A Stoic founder measures wealth by durability.  
 
-To live and build frugally is to focus on essentials, control appetite, and resist vanity. Nobody has to be deprived. It is the mastery of enough.  
+To live and build frugally is to focus on essentials, control appetite, and resist vanity. It does not mean deprivation. It means mastery of enough.  
 
 ## Enduring Wealth in Simplicity
 
@@ -82,4 +82,4 @@ To live and build frugally is to focus on essentials, control appetite, and resi
 
 Downturns end, bubbles reinflate, and hype returns. But the founders who have practiced frugality carry forward a durable muscle. They compound trust, reputation, and capital while others chase trends.
 
-Frugality is a timeless operating system. It reminds us that abundance may be cyclical, but restraint is always in season.
+Frugality is more than a reaction to scarcity. It is a timeless operating system. It reminds us that abundance may be cyclical, but restraint is always in season.
