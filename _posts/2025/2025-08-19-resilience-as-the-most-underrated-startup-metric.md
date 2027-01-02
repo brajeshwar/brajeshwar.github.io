@@ -51,11 +51,11 @@ Innovation speed makes you look smart. Resilience makes you survive.
 
 Think of startups as ultramarathons, not drag races. A drag race tests acceleration; an ultramarathon tests endurance. Most founders think they’re in a drag race because pitch decks glamorize hockey stick growth, blitzscaling, “10x in 6 months.” But you are also competing with time, markets, economic downturns, and your own exhaustion.  
 
-A few practical strategies for building resilience;
+Resilience is essential, and these are a few practical strategies to build it;
 
 1. **Run Scenario Planning Drills.** *What if we lose our biggest customer? What if fundraising takes 12 months instead of 6? What if our product fails in a significant market?* Document how you’d adapt. Just like firefighters run drills, startups should rehearse their crises before they happen.  
 2. **Practice Frugal Discipline.** Being frugal is about protecting survival. Avoid spending on optics: fancy offices, vanity hires, unnecessary press. Every dollar saved is one more day of life. Resilient companies extend their runway until the next opportunity arrives.  
-3. **Adopt a Stoic Founder Mindset.** The Stoics believed obstacles are pathways. Founders need that mindset, where failure is feedback. As Marcus Aurelius put it, “The impediment to action advances action. What stands in the way becomes the way.”  
+3. **Adopt a Stoic Founder Mindset.** The Stoics believed obstacles are pathways. Founders need that mindset. Failure isn’t fatal; it’s feedback. As Marcus Aurelius put it, “The impediment to action advances action. What stands in the way becomes the way.”  
 4. **Build a Culture of Survival.** Normalize setbacks. Celebrate the big wins, and also the fact that you *didn’t die this quarter.* Teach your team that endurance is as worthy as growth. Resilient cultures produce resilient people.  
 5. **Design Pivot Readiness.** Your product roadmap should always leave room for adaptation. Don’t hardwire your identity into one idea. Instead, build capabilities—technical, market, and human—that let you pivot when you must.  
 
@@ -69,17 +69,17 @@ Your North Star could go beyond “grow 30% quarter-over-quarter” and ask:
 - Maintain at least 18 months of runway.  
 - Keep team retention above 85% even during downturns.  
 
-That’s the Founder’s Compass, the ability to keep steering when the storm hits. It shifts focus from “how fast can we go?” to “how long can we last?”
+That’s the Founder’s Compass: beyond growth at all costs, the ability to keep steering when the storm hits. It shifts focus from “how fast can we go?” to “how long can we last?”
 
 ## Why Resilience Is the True Moat
 
 Every startup dreams of a moat. Most think of technology, network effects, or brand. But, “time is the greatest moat.”
 
-If you survive long enough, competitors quit, markets cycle back in your favor, and timing shifts. Resilience buys you time, and time compounds.  
+If you survive long enough, competitors quit, markets cycle back in your favor, technology evolves, and timing shifts. Resilience buys you time, and time compounds.  
 
 Think about [Amazon](https://www.amazon.com). In the early 2000s, it was mocked for its lack of profits. But Bezos wasn’t chasing speed; he was building resilience through relentless reinvestment. Today, Amazon is practically untouchable.
 
-Every founder loves to dream about the billion-dollar valuation, the acquisition headline, and the legacy. Getting there is about staying in the game when everyone else burns out.  
+Every founder loves to dream about the billion-dollar valuation, the acquisition headline, and the legacy. Getting there is less about sprinting faster than everyone else and more about staying in the game when everyone else burns out.  
 
 - Speed thrills but kills: Innovation speed looks sexy but is fragile without resilience.  
 - Resilience = longevity: Surviving downturns, pivots, and shocks is the ultimate predictor of success.  
