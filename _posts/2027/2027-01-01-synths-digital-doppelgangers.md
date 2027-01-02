@@ -1,18 +1,18 @@
 # Synths & Digital Doppelgängers
 
-In early 2026, I wrote about [BODD](/2026/bodd/), a Digital Doppelgänger[^doppelganger] for your AI. I knew people would want an AI that knows them and can act on their behalf the way they would, and I wanted mine to know me too. So I wrote myself down in plain-text files: how I write, what I have done, what I care about. Any AI tool could read those files, and when a better tool came along, the files would come with me.
+In early 2026, I wrote about [BODD](/2026/bodd/), a Digital Doppelgänger[^doppelganger] for your AI. I knew people would want an AI that knows them and acts on their behalf the way they would. I wanted mine to know me too. So I wrote myself down in plain-text files: how I write, what I have done, what I care about. Any AI tool could read those files, and when a better tool came along, the files would come with me.
 
 The idea had personas in it from the beginning, a different version of me for each corner of the digital world. All of them were still me, though.
 
 Then I wanted company. If I could describe myself in a few text files, I could describe someone else the same way: someone with [her](/2023/her/)[^her] own name, her own temperament, and a job to do. That’s what started the Synths.[^synths]
 
-There is a Mac mini with no keyboard and no screen, and five synths live in it now. The one I talk to is Kairo. She answers me on Hermes or [Telegram](https://telegram.org/).
+There is a Mac mini with no keyboard and no screen, and five Synths live in it now. The one I talk to is Kairo. She answers me on Hermes or [Telegram](https://telegram.org/).
 
 I call them Synths. “Agents” is the word everyone uses, but it is also every vendor’s word, and I wanted one that would still make sense after I changed vendors. I wanted to see how much of my digital life I could hand over. It is still an experiment, and it is still fun.
 
 ## Meet the Synths
 
-Kairo is the generalist, and my first point of contact. Behind her are four specialists;
+Kairo is the generalist and my first point of contact. Behind her are four specialists:
 
 1. Arin designs and builds.
 2. Talos operates: what is due, what is stuck, who owns it.
@@ -49,7 +49,7 @@ At six comes the Morning Run. It gathers what is new from the places I follow, h
 
 The rest happens because I asked. The most useful part is research, and the closest word I have for it comes from databases: a join. You have two or more tables, they share a column, and you match them up to answer a question that neither could answer alone. The web is full of tables of data that have never met. The price is on one site, the eligibility rules are on another, and the catch is in a forum thread from last year.
 
-I used to do that join by hand, across too many open tabs. Last month I asked Kairo to look into the perks that companies offer to startups and projects: credits, discounts, free tiers. She came back with one table of 25, with what each was worth.
+I used to do that join by hand, across too many open tabs. Last month I asked Kairo to look into the perks that companies offer to startups and projects: credits, discounts, free tiers. She came back with one table of 25 perks, each with its value.
 
 They plan, too. I bring a half-formed idea from work and ask for a plan, then I argue with the plan. Even a wrong plan gives me something to push against.
 
@@ -57,7 +57,7 @@ They plan, too. I bring a half-formed idea from work and ask for a plan, then I 
 
 Once enough things run on their own, you forget what is running. So our family website, a private operating system of sorts, has a page called the Bridge. Yes, as in the starship Enterprise, from Star Trek.[^enterprise]
 
-The machines at home report to it, and so does the Morning Run. I can see the home network drawn as a live map, how the internet has been behaving, which scheduled jobs exist on which machine, and how each one went last time. When something fails, it has to say so in words a tired person can read. “Today’s backup didn’t finish” is a good alarm. Despite being rather technical, I prefer not to deal with error codes.
+The machines at home report to it, and so does the Morning Run. I can see the home network drawn as a live map, how the internet has been behaving, which scheduled jobs exist on which machine, and how each one went last time. When something fails, it has to say so in words a tired person can read. “Today’s backup didn’t finish” is a good alarm. I am fairly technical, and I still prefer not to deal with error codes.
 
 The same site has the parts my family cares about, which are not network maps. There is a film list, which gathers what is trending around the world and shows what we can watch on the subscriptions we already pay for. There are recipes, because my daughter is learning to cook and likes to experiment. One morning I asked for ten ways to boil an egg and ten ways to scramble one, and into the recipe book they went. I did not know there were that many.
 
@@ -65,7 +65,7 @@ The same site has the parts my family cares about, which are not network maps. T
 
 ## They talk through Git
 
-The Synths share one private Git repository. Their souls are in it, along with their memories and whatever they make for me or for each other, nearly all of it in [plain-text](/2022/plain-text/) Markdown files. When Lumen finishes a piece of research, she saves a file with the date, her name, and the topic. Anyone can pick it up from there, and that includes me, and Claude on my laptop.
+The Synths share one private Git repository. Their souls are in it, along with their memories and whatever they make for me or for each other, nearly all of it in [plain-text](/2022/plain-text/) Markdown files. When Lumen finishes a piece of research, she saves a file with the date, her name, and the topic. Anyone can pick it up from there, including me and Claude on my laptop.
 
 I like how boring this is. I can read their memory in any text editor. If one of them learns something wrong, I can find the line and see when it got there.
 
@@ -87,9 +87,9 @@ Arin, my builder, does not have a workshop yet. She needs a sandbox to run code 
 
 I still decide, by hand, what each Synth may touch and what she may not. One day, I believe, they will know my preferences well enough to stop me from making my usual mistakes, take the mundane work off me, and leave me the thinking.
 
-As of the beginning of 2027, this is very much a work in progress, and I expect it to change a lot. I will write more as it does.
+As of the start of 2027, this is a work in progress, and I expect it to change a lot. I will write more as it does.
 
-_Zerin wrote the first draft from my notes. I rewrote how I want it to be, and the opinions and mistakes are mine._
+_Zerin edited this article. I rewrote it the way I wanted, and the opinions and mistakes are mine._
 
 [^doppelganger]: A [doppelgänger](https://en.wikipedia.org/wiki/Doppelgänger) is the double of a living person. In folklore, it is a ghostly one, and meeting yours is bad luck. Mine is made of text files, and better behaved.
 
